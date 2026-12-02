@@ -48,20 +48,49 @@ Each Tier 1 country's emissions come from its own national data.
 | South Korea | GHG data published with the Bank of Korea input-output tables [@bokUpdatedInputOutput2020] | 2018 | Matching the IO table |
 | United Kingdom | ONS atmospheric emissions accounts [@onsAtmosphericEmissionsGreenhouse2026] | 2023 | By industry |
 
-China's data are on a territorial basis, and the UK's on a residence basis. Japan's 3EID data are built on the same 2020 IO table and reconciled to Japan's national GHG inventory.
+China's data are on a territorial basis, except air and water transport, which are on a residence basis like its IO table. The UK's are on a residence basis. Japan's 3EID data are built on the same 2020 IO table and reconciled to Japan's national GHG inventory.
 
-**China** has no published emissions table matching its IO table, so we build one:
+**China** has no published emissions table matching its IO table, so we build one for 2023.
 
-- CO₂ from fossil fuels and cement sets the totals, from Our World in Data [@ritchieCO2GreenhouseGas2023], and is placed on sectors by each sector's physical fuel use from China's national energy statistics.
-- Power-sector CO₂ is set to match China's official 2023 grid emission factor [@meeAnnouncementRelease2025].
-- CH₄ and N₂O come from the Community Emissions Data System ({term}`CEDS`) [@hoeslyCEDSAggregate2025; @hoeslyHistorical17502014Anthropogenic2018], and farm CH₄ and N₂O from China's first Biennial Transparency Report [@chinaFirstBiennialTransparency2024].
-- Fluorinated gases come from China's first Biennial Transparency Report, brought forward to 2023 with {term}`EDGAR` trends [@crippaGHGEmissionsAll2025].
+*CO₂.* National CO₂ from fossil fuels and cement, from Our World in Data [@ritchieCO2GreenhouseGas2023], sets the total for each fuel. Each fuel's total is placed on sectors by physical fuel use where China publishes it, and by purchases in the IO table within each industry:
 
-Household fuel use is not separated in China's national totals, so its CO₂ is spread over the industries rather than left out.
+- Coal and natural gas follow each industry's tonnes and cubic meters from the National Bureau of Statistics [@nbsChinaEnergyStatistical2024]. Coal burned in companies' own power plants is moved from their parent industries to thermal power. Liquefied natural gas burned by heavy trucks, about two-thirds of transport's gas in 2023, goes to road freight.
+- Refineries' own fuel (refinery gas, petroleum coke, fuel oil, and crude) is taken from the energy statistics; the rest of oil follows purchases of refined products.
+- Fuel used as feedstock is not burned and is left out: crude bought outside refining from the energy statistics, and 5% of coal and 90% of chemicals' refined products from China's first Biennial Transparency Report (BTR1) [@chinaFirstBiennialTransparency2024].
+- Power-sector CO₂ is set to match China's official 2023 grid emission factor of 0.5306 kg CO₂/kWh [@meeAnnouncementRelease2025], with the difference taken from heat supply.
+- Lime production CO₂, which China's national CO₂ total does not show as a separate line, is added from BTR1. Lime made for sale goes to cement, lime, and plaster, and lime made on site goes to the industries that make it.
+- Aviation is on a residence basis: Chinese airlines' CO₂ on all routes, from the Civil Aviation Administration of China [@caacStatisticalBulletinCivil2024], in place of domestic flights. International shipping CO₂ of Chinese ship operators is added from the OECD's maritime transport CO₂ emissions, which give each voyage's CO₂ to the operator's country [@oecdMaritimeTransportCO22026].
+
+Households' coal and gas are separated in the energy statistics and left out of `B`. Households' oil, including private cars, is not separated, so its CO₂ is spread over the industries.
+
+*CH₄ and N₂O* come from the Community Emissions Data System ({term}`CEDS`) [@hoeslyCEDSAggregate2025; @hoeslyHistorical17502014Anthropogenic2018]. Coal mine methane goes to coal mining. Farm CH₄ and N₂O come from BTR1 for 2021, grown to 2023 by each category's {term}`EDGAR` trend [@crippaGHGEmissionsAll2025], and are split among the farm sectors by FAOSTAT emissions by animal and crop [@faoFAOSTATEmissionsTotals2025] and fertilizer nitrogen by crop.
+
+*Fluorinated gases* come from BTR1 for 2021, grown to 2023 with EDGAR trends. Process gases go to the sector that makes the product. Refrigerant and air-conditioning gases follow each industry's purchases of the equipment, as for the U.S., with the share for household equipment left out as final demand.
 
 **South Korea's** source covers six gases. The missing gas (NF₃) is estimated from the sector's CO₂ using the U.S. ratio.
 
 Each country's emissions are then mapped to the common sectors with {term}`structural reflection <Structural reflection>`, the same as its IO table. Each national total is kept.
+
+(china-in-other-years)=
+### China in other years
+
+China's emissions table is for 2023, like its IO table. For every other year from 2017 to 2024, each sector's emissions per dollar (`B`) moves by the change in its sector group's emissions per unit of volume, and its output moves by the same volume (see [](../io/country-tiers.md#china)). Each group's emissions (`B` × `q`) then follow that group's own emissions series.
+
+| Sector group | Gases | Emissions series | Volume |
+|---|---|---|---|
+| Electricity | CO₂ | Ember generation by fuel [@emberYearlyElectricityData2026] at IPCC 2006 direct emission factors [@egglestonIPCCGuidelinesNational2006] | Ember total generation |
+| Steel | CO₂ | BTR1 inventory for 2020 and 2021, moved to other years by steel's energy use from the National Bureau of Statistics | Crude steel output |
+| Paper | CO₂ | BTR1 for 2020 and 2021, moved by paper's energy use | Paper and paperboard output |
+| Non-metallic minerals | CO₂ | BTR1 for 2020 and 2021, moved by tonnes of clinker [@andrewGlobalCO2Emissions2026] | Cement output |
+| All other sectors | CO₂ | The rest of national CO₂: IEA fuel combustion plus CEDS non-combustion CO₂, less the groups above | Real GDP |
+| Farms | Non-CO₂ | FAOSTAT Tier 1 CH₄ and N₂O | FAOSTAT gross production value at constant prices |
+| Coal mining | Non-CO₂ | EDGAR coal mining fugitives (IPCC 1.B.1) [@crippaGHGEmissionsAll2025] | Coal output |
+| Waste | Non-CO₂ | EDGAR solid waste disposal, treatment, and incineration (4.A–4.C) | Municipal solid waste collected |
+| Water and sewerage | Non-CO₂ | EDGAR wastewater (4.D) | City water supply |
+| Electricity | Non-CO₂ | EDGAR power-plant CH₄ and N₂O (1.A.1.a) and electrical equipment SF₆ (2.G) | Ember total generation |
+| All other sectors | Non-CO₂ | EDGAR's other non-CO₂, less agriculture | Real GDP |
+
+Volumes are from the National Bureau of Statistics [@nbsNationalDataAnnual2026], Ember, FAOSTAT [@faoFAOSTATValueAgricultural2025], and the World Bank [@worldbankWorldDevelopmentIndicators2026]. A group whose emissions series lacks a gas takes the rest's intensity change for that gas. Ember's own emissions are lifecycle estimates, so only its generation is used. China's 2024 sector CO₂ for steel, paper, and minerals moves by its national CO₂ per real GDP, as the inventory and energy statistics do not yet reach 2024. Refining, chemicals, non-ferrous metals, and food stay in the rest: China's energy statistics include feedstock for refining and chemicals, and the non-ferrous series breaks in 2018. Steel, paper, and minerals have no separate non-CO₂ series, so they take the rest's non-CO₂ intensity on their own volumes.
 
 ## Tier 2: FIGARO and ICIO emissions data
 
@@ -127,7 +156,7 @@ Emissions data are published on different schedules, and the model uses the most
 | Tier 3 | 83 countries | 2018 |
 | Rest of world | | 2020–2023, from its four countries |
 
-Emissions stay at their data year. For the data year of each country's IO table, see [](../reference/methods-by-country.md).
+China's 2023 emissions are moved to each model year by sector group (see [](#china-in-other-years)). For the data year of each country's IO table, see [](../reference/methods-by-country.md).
 
 :::{important} Key assumptions
 :class: dropdown
@@ -135,7 +164,7 @@ Emissions stay at their data year. For the data year of each country's IO table,
 
 - **Assumption:** Each country's emissions from its data year still describe 2024 production.
 - **Why we make it:** Emissions data by sector, matched to each source's IO sectors, are published with a lag, in some cases of several years.
-- **How it affects results:** Where emissions per unit of output have fallen since the data year, for example as electricity grids get cleaner, factors may be too high. The gap is largest for South Korea and Tier 3 countries (2018) and for Japan and ICIO countries (2020).
+- **How it affects results:** Where emissions per unit of output have fallen since the data year, for example as electricity grids get cleaner, factors may be too high. The gap is largest for South Korea and Tier 3 countries (2018) and for Japan and ICIO countries (2020). China's emissions are moved to each year by sector group, so for China the assumption applies only within each group: sectors in the same group share one change in emissions per unit of volume.
 
 **ICIO countries take the U.S. gas mix**
 

@@ -42,7 +42,7 @@ Several sources report emissions as CO₂-equivalent using older GWPs from the F
 
 Emissions data are compiled on one of two bases, and the model uses each source as published:
 
-- **{term}`Territorial basis`:** emissions that occur within the country's borders. National GHG inventories use this basis, and so do the U.S. and China data.
+- **{term}`Territorial basis`:** emissions that occur within the country's borders. National GHG inventories use this basis, and so do the U.S. and China data, except that China's air and water transport are on a residence basis (see [](country-tiers.md#tier-1-national-sources)).
 - **{term}`Residence basis`:** emissions by the country's resident businesses, wherever they occur. Air emissions accounts use this basis, as do the {term}`FIGARO` and {term}`ICIO` emissions data. Emissions from a country's airlines and shipping companies abroad are counted for that country.
 
 The residence basis matches how IO tables define a country's economy, so it suits an IO model. The two bases differ most for countries with large international transport fleets or many visitors. See [](country-tiers.md) for the basis of each source.

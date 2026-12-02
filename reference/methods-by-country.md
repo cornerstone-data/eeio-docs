@@ -13,7 +13,7 @@ Planned for 2026: a filterable table with a clickable map, and per-country detai
 
 Each country's {term}`tier <Country tier>` sets which kind of IO table and emissions data it starts from. See [](../io/country-tiers.md) for the IO tables and [](../ee/country-tiers.md) for the emissions data.
 
-The data sources and years used can differ between the dollar years that factors are published for, so the table is given for each set of dollar years that share the same data.
+The data sources and years used can differ between the dollar years that factors are published for, so the table is given for each set of dollar years that share the same data. China's IO table and emissions are for 2023 and are moved to other years by price and by each sector group's volume and emissions (see [](../ee/country-tiers.md#china-in-other-years)).
 
 Tier 3 countries share one IO proxy table, a blend of Malaysia (30%) and Tunisia (40%) from the ICIO for 2020 and Mexico (30%) from FIGARO for 2023; the table gives 2020, the year of most of the blend. They also share one set of GHG proxy emissions, scaled to each country's fossil CO₂ total from {term}`EDGAR` (see [](../ee/country-tiers.md#tier-3-proxy-emissions)).
 
@@ -54,7 +54,7 @@ The release candidate's 2024, 2025, and 2026 factors are all built from the same
 | Central African Republic | CAF | 3 | Tier 3 IO proxy table | 2020 | Tier 3 GHG proxy emissions, scaled to national CO₂ total | 2018 |
 | Chad | TCD | 3 | Tier 3 IO proxy table | 2020 | Tier 3 GHG proxy emissions, scaled to national CO₂ total | 2018 |
 | Chile | CHL | 2 | ICIO, 2025 edition | 2020 | OECD GHG emissions for ICIO, 2025 edition | 2020 |
-| China | CHN | 1 | China National Bureau of Statistics IO table | 2023 | Built from OWID, CEDS, national energy statistics, and China's BTR1 | 2023 |
+| China | CHN | 1 | China National Bureau of Statistics IO table, moved to each year by price and sector volume | 2023 | Built from OWID, national energy statistics, MEE, CEDS, and China's BTR1; moved to each year by sector group | 2023 |
 | Colombia | COL | 2 | ICIO, 2025 edition | 2020 | OECD GHG emissions for ICIO, 2025 edition | 2020 |
 | Congo | COG | 3 | Tier 3 IO proxy table | 2020 | Tier 3 GHG proxy emissions, scaled to national CO₂ total | 2018 |
 | Costa Rica | CRI | 2 | ICIO, 2025 edition | 2020 | OECD GHG emissions for ICIO, 2025 edition | 2020 |
