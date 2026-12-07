@@ -26,7 +26,7 @@ CAN,Canada,2,"FIGARO, 2026 edition",2023,"FIGARO, from EDGAR with CEDS correctio
 CAF,Central African Republic,3,Tier 3 IO proxy table,2020,"Tier 3 GHG proxy emissions, scaled to national CO₂ total",2018
 TCD,Chad,3,Tier 3 IO proxy table,2020,"Tier 3 GHG proxy emissions, scaled to national CO₂ total",2018
 CHL,Chile,2,"ICIO, 2025 edition",2020,"OECD GHG emissions for ICIO, 2025 edition",2020
-CHN,China,1,China National Bureau of Statistics IO table,2023,"Built from OWID, CEDS, national energy statistics, and China's BTR1",2023
+CHN,China,1,"China National Bureau of Statistics IO table, moved to each year by price and sector volume",2023,"Built from OWID, national energy statistics, MEE, CEDS, and China's BTR1; moved to each year by sector group",2023
 COL,Colombia,2,"ICIO, 2025 edition",2020,"OECD GHG emissions for ICIO, 2025 edition",2020
 COG,Congo,3,Tier 3 IO proxy table,2020,"Tier 3 GHG proxy emissions, scaled to national CO₂ total",2018
 CRI,Costa Rica,2,"ICIO, 2025 edition",2020,"OECD GHG emissions for ICIO, 2025 edition",2020

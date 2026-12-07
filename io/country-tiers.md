@@ -47,9 +47,31 @@ Four countries have detailed national IO tables that we use directly.
 All four are symmetric IO tables, with the same sectors on rows and columns. Each one is prepared the same way:
 
 1. **Map to the common sectors.** A correspondence links each national sector to one or more of the 405 common sectors. Where one national sector covers several common sectors, it is split using the U.S. structure as weights ({term}`structural reflection <Structural reflection>`).
-2. **Split domestic and imported inputs** using the country's own domestic and import shares.
-3. **Convert to 2024 U.S. dollars.** Values are converted at the data year's average exchange rate, then brought to 2024 prices with a U.S. price index.
-4. **Keep the country's total output.** Total output by sector is anchored to the source table's gross output.
+2. **Split domestic and imported inputs** using the country's own domestic and import shares (for China, FIGARO's shares for China).
+3. **Convert to U.S. dollars.** Values are converted at the data year's average exchange rate, then moved to the model year's prices with the country's own price indexes, expressed in U.S. dollars. For China these are the National Bureau of Statistics producer price indexes for farm and industrial products, and its value-added deflators by industry for services [@nbsNationalDataAnnual2026].
+4. **Keep the country's total output.** Total output by sector is anchored to the source table's gross output in the data year.
+
+### China
+
+China's table needs more work than the other three, because some of its sectors are broader than the common sectors in ways the U.S. structure splits poorly.
+
+- **Splits by China's own output.** Inside four national sectors, China's own output shares replace the U.S. weights: farm sectors by FAOSTAT value of production [@faoFAOSTATValueAgricultural2025]; cement, lime, and plaster by China's economic census output; non-ferrous metals by census output, keeping aluminum rolling out of aluminum smelting; and ovens, fans, and packaging machinery, which also takes air-conditioning and refrigeration equipment, by census output.
+- **Aluminum smelting's electricity.** Aluminum smelting takes its share of the non-ferrous block's electricity purchases by kWh, with other inputs moved to its sibling sectors so that every row and column total stays the same.
+- **Electricity generation and delivery.** China's table separates power generation from the grid companies that sell to users. The model splits electricity into generation (221100) and delivery (42ELEC) for each year. Each buyer's kWh come from the National Energy Administration's consumption by residential and business users [@neaNationalElectricityConsumption2026], priced at the average on-grid price, net of VAT, for generation; the rest of each bill is delivery. Buyers the table shows buying from generators directly, mainly steel and non-ferrous metals, pay generation for that share in full. Line losses use the National Energy Administration's line-loss rate.
+
+**Other years.** China's table is for 2023, so for the other years from 2017 to 2024 it is moved by both price and volume. Prices move as in step 3. Total output, final demand, and exports move by each sector group's volume, the same volumes that its emissions are measured against (see [](../ee/country-tiers.md#china-in-other-years)). The input recipe (`A`) stays the 2023 table's.
+
+| Sector group | Volume | 2017 ÷ 2023 |
+|---|---|---|
+| Electricity | Total generation from Ember [@emberYearlyElectricityData2026] | 0.70 |
+| Steel | Crude steel output, National Bureau of Statistics | 0.85 |
+| Paper | Paper and paperboard output, National Bureau of Statistics | 0.83 |
+| Non-metallic minerals | Cement output, National Bureau of Statistics | 1.15 |
+| Coal mining | Coal output, National Bureau of Statistics | |
+| Waste | Municipal solid waste collected, National Bureau of Statistics | |
+| Water and sewerage | City water supply, National Bureau of Statistics | |
+| Farms | FAOSTAT gross production value at constant 2014–2016 prices | 0.90 |
+| All other sectors | Real GDP, World Bank [@worldbankWorldDevelopmentIndicators2026] | 0.73 |
 
 ## Tier 2: Coarse multi-regional tables
 
@@ -79,7 +101,7 @@ Before mapping, five of FIGARO's broad sectors are split into finer ones while k
 The 83 countries that are in neither Tier 1 nor Tier 2 have no usable published table. They are not part of the multi-region table; their factors are calculated one country at a time.
 
 - **Input recipe.** All 83 share one proxy table recipe, a weighted blend of three Tier 2 economies: Mexico (30%), Malaysia (30%), and Tunisia (40%).
-- **Imports.** Each country's own import share splits the proxy table into domestic and imported inputs, with the same share for every sector. The supply chains behind those imports are approximated with China's.
+- **Imports.** Each country's own import share splits the proxy table into domestic and imported inputs, with the same share for every sector. The supply chains behind those imports follow where the country buys each product from, using its BACI trade shares by origin across the 65 modeled countries and the rest of the world; products BACI does not cover take the country's mix across all goods.
 - **Emissions.** Direct emission intensities are scaled to the country's own emissions per unit of GDP, and electricity uses the country's own emission intensity.
 
 This proxy table is separate from the rest-of-world region in the multi-region table, which is built from different countries (see [](index.md)).
@@ -104,7 +126,7 @@ All tables are converted to 2024 U.S. dollars. Sector lists are reconciled in th
 
 **Tier 3 countries share one recipe**
 
-- **Assumption:** Tier 3 countries share one proxy table input recipe. Each country differs only in its overall import share, applied equally to every sector, and in its direct emission intensities, which are scaled to the country's emissions per unit of GDP, with its own electricity intensity. Their imported supply chains are approximated with China's.
+- **Assumption:** Tier 3 countries share one proxy table input recipe. Each country differs only in its overall import share, applied equally to every sector, and in its direct emission intensities, which are scaled to the country's emissions per unit of GDP, with its own electricity intensity.
 - **Why we make it:** These countries have no usable published IO table.
-- **How it affects results:** Differences in industry structure between Tier 3 countries are not captured, and imports from countries other than China are given China's supply chains. Factors for these countries carry more uncertainty than those for Tiers 0 to 2.
+- **How it affects results:** Differences in industry structure between Tier 3 countries are not captured. Factors for these countries carry more uncertainty than those for Tiers 0 to 2.
 :::
