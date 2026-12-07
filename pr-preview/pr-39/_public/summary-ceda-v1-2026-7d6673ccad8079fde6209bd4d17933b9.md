@@ -1,0 +1,91 @@
+---
+title: "Summary of changes vs. CEDA"
+subtitle: "Cornerstone EEIO v1-2026 (final version)"
+---
+
+:::{tip} Summary
+Cornerstone EEIO v1-2026 is the continuation of CEDA 2025. For global factors, the net change is [To add] in kg CO₂e per 2024 USD (production-weighted), driven by a combination of data and methodology changes. [Confirm the net change and whether to describe it as a median.]
+:::
+
+:::{figure} ../images/summary-vs-ceda-v1-2026.png
+:label: summary-vs-ceda-v1-2026
+:alt: Waterfall chart of the global emission factor. From CEDA 2025 at 0.6506, data updates add 8.4 percent and methodology changes remove 25.7 percent, ending at 0.5378 for Cornerstone EEIO v1-2026, 17.3 percent lower.
+:width: 80%
+
+**Cornerstone EEIO v1-2026 against CEDA 2025 (global).** Global production-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes.
+:::
+
+::::{important} Your footprint may not follow the median
+:class: dropdown
+A company's change depends on which sectors and countries its spend falls in. A small median can hide large moves in individual sectors, in both directions. [TO UPDATE: median change in a sample of 400 corporate footprints, and the histogram, for the final version.]
+::::
+
+## What drives the change for CEDA users
+
+Three changes drive most of the impact: the global data update, an update in the structural reflection method (ABSR) and sector specific benchmark informed improvements.
+
+The chart groups some changes. **Global data update** combines all data updates to the US, UK, China, Europe and other OECD countries. **Sector specific and benchmark informed improvements** combine improvements in the electricity sector, international transport and the fixes found by benchmarking with third party data.
+
+:::{figure} ../images/drivers-vs-ceda-v1-2026.png
+:label: drivers-vs-ceda-v1-2026
+:alt: Waterfall chart of the change in the global production-weighted emission factor from CEDA 2025 at 0.6506 to Cornerstone EEIO v1-2026 at 0.5378, 17.3 percent lower. Steps: US nowcasting and facility level data minus 1.4, bug fixes plus 0.8, global data update plus 8.4, country specific price index adjustments plus 1.7, ABSR minus 12.9, sector specific benchmark informed improvements minus 14.0.
+:width: 100%
+
+**Change in the global production-weighted emission factor from CEDA 2025 to Cornerstone EEIO v1-2026, by driver.** Percentages are changes relative to the CEDA 2025 baseline.
+:::
+
+### Global data update
+
+#### New data for Europe and main trading countries
+
+Cornerstone adopts the most recent release of FIGARO, Eurostat's official input-output and emissions dataset. FIGARO is more granular than the OECD dataset for Europe, is available as a time series through 2023, and is updated every year, matching Cornerstone's release cadence.
+
+This data update lowers European factors by about 20% in median. The most significant change is in electricity factors, which fall in every EU country. This change is driven by an increase in renewable energy and by an increase in energy prices due to the gas-supply shocks the Ukraine war has caused in Europe. For example, Germany's power factor fell by 60%, as renewables grew from 35% to over 50% of generation and wholesale power prices more than doubled.
+
+:::{figure} ../images/rc-germany-power.png
+:label: v1-2026-germany-power
+:alt: Bar showing that about 25% of the fall in Germany's power emission factor comes from a cleaner grid and about 75% from higher prices.
+:width: 100%
+
+**Germany's power emission factor falls by 60%.** About 25% of the change comes from a cleaner grid, as renewables grew from 35% to over 50% of generation, and about 75% from higher prices, as wholesale power prices more than doubled, from about €44 to €95 per MWh. Sources: Ember, Öko-Institut, SMARD, Vattenfall.
+:::
+
+### Auto-balanced structural reflection (ABSR)
+
+Structural reflection is the method CEDA uses to maintain the same sectoral granularity across all countries.
+
+The ABSR method is an improvement in this methodology. It achieves two goals that are hard to deliver together in a global model:
+
+- All countries share the same 405 sectors, so emission factors compare like for like.
+- Each economy balances production and consumption in terms of monetary transactions and emissions.
+
+:::{figure} ../images/absr-diagram.png
+:label: v1-2026-absr-diagram
+:alt: Diagram of the ABSR method. Countries A, B and C start with different numbers of sectors, so the sector granularity varies by country. ABSR disaggregates and balances each economy, giving every country the same 405 sectors, with row and column totals that check out.
+:width: 100%
+
+**How ABSR works.** ABSR disaggregates each country's economy into the same 405 sectors and balances it, so that production and consumption match in both money and emissions.
+:::
+
+## Sector-specific and benchmark informed improvements
+
+Cornerstone uses benchmark data built from about 1,000 sources to review the key sectors that drive about 50% of global emissions. Each review ends in one of three outcomes:
+
+- **Sharper benchmark.** Scope and price assumptions are aligned, so the external reference is directly comparable to the model. One example is US electricity: the benchmark covered only private utilities, while the model also includes state and local utilities. Aligning scope reduces the gap.
+- **Model improvement.** The gap is traced to a data source or an allocation method, and fixed with more data or a corrected implementation. One example is dairy in Brazil: the model was allocating methane from beef to dairy for lack of country-specific data. The model now uses Brazil's national accounts of emissions and output for this sector, reducing the gap.
+- **Known discrepancy.** The difference is documented, because of a limitation in how the model is built or a gap in the data. One example is US oil and gas: the benchmark roughly doubles methane using aerial and satellite measurements. The model uses the EPA inventory, as for every other sector. This is documented as a known discrepancy.
+
+In addition to the benchmark improvements, two sectors were significantly improved in this version of the model: electricity and international transportation.
+
+[See example on electricity changes].
+
+For the full list of data and methodology changes, see the [](change-log-v1-2026.md). For the equivalent summary against USEEIO, see [](summary-useeio-v1-2026.md).
+
+For even additional details or custom support on how to navigate the changes in your footprint, sign up for a demo of the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::
