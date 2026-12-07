@@ -25,9 +25,4 @@ In the multi-regional model, every row and column is a country–sector pair. `D
 | **`N`** | **Total emission factors** | `D × L`, or `M` summed over gases: CO₂e across the whole supply chain per dollar of purchases | kg CO₂e / \$ |
 | `A_margin` | Margin coefficients | Trade and transport margins paid to each margin sector per dollar of a commodity at producer price | \$ / \$ |
 | `φ` | Producer share of purchaser price | `1 ÷ (1 + Σ A_margin)`: converts producer-price factors to purchaser price | \$ / \$ |
-| `PI` | Price index | U.S. BEA chain-type price index for gross output, by sector (2017 = 100) | index |
-
-:::{note} Draft
-:class: dropdown
-Team to confirm the final list and whether any others (e.g., value added, `U`/`V` tables) should be introduced (plan §2.4). To be redesigned as one visual card.
-:::
+| `PI` | Price index | Each country's price index for each sector's output, in U.S. dollars: national producer prices where published, the Cornerstone price index for the U.S. (BEA's chain-type price indexes for gross output, with EIA retail prices for electricity) | index |
