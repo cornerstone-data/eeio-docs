@@ -3,14 +3,25 @@ title: "The IO model: overview"
 ---
 
 :::{tip} Summary
-Cornerstone uses standardized national input-output tables to represent production recipes and link them with global trade data, thus representing domestic and international supply chains.
+Cornerstone uses standardized national input-output tables to represent production recipes and link them with global trade data, thus representing domestic and international supply chains. The model is built once for each year from 2017 to 2024.
 :::
 
 ## Preparing the IO tables
 
-Every country enters the model as a national IO table, but countries don't all start from the same kind of table. The first step is to collect the best available table for each country and record where it came from: the source, version, year, valuation, and sector detail. Which table we start from depends on the country's {term}`tier <Country tier>`: the U.S. starts from {term}`Make and Use tables <Make/Use framework>` for 2024 that Cornerstone produces using BEA's methodology, after {term}`redefinitions <Redefinitions>` and following BEA's 2017 detailed schema, while other countries start from national statistical agency tables, {term}`FIGARO` or {term}`ICIO`, or a proxy table. See [](country-tiers.md) for what each tier starts from.
+Every country enters the model as a national IO table, but countries don't all start from the same kind of table. The first step is to collect the best available table for each country and record where it came from: the source, version, year, valuation, and sector detail. Which table we start from depends on the country's {term}`tier <Country tier>`: the U.S. starts from {term}`Make and Use tables <Make/Use framework>` that Cornerstone produces for each year using BEA's methodology, after {term}`redefinitions <Redefinitions>` and following BEA's 2017 detailed schema, while other countries start from national statistical agency tables, {term}`FIGARO` or {term}`ICIO`, or a proxy table. See [](country-tiers.md) for what each tier starts from.
 
 The detailed U.S. structure sets the model's common sector list, and it is used to split other countries' coarser sectors (see {term}`ABSR`). Sector lists and currencies are reconciled in the later steps: mapping to the common sector list, linking with trade data, and balancing.
+
+## One model for each year
+
+The Cornerstone EEIO is a series of models, one for each year from 2017 to 2024. Each model year is built from that year's data wherever it is published: the U.S. tables, the U.K. tables, the FIGARO and ICIO tables, and the bilateral trade data ({term}`BACI`).
+
+Some tables stop before 2024, or exist for one year only. China's table is for 2023, Japan's for 2020 and South Korea's for 2018. FIGARO's tables used here end in 2023, and the ICIO's in 2022. Where a table's year differs from the model year, the table is scaled to the model year in two ways:
+
+- **Price.** Each sector's values are moved to the model year's prices with the country's own price index, in U.S. dollars (see [](country-tiers.md#prices-and-exchange-rates)).
+- **Volume.** Each sector's output and final demand are moved by how much the economy grew in real terms: by the sector's own physical output where an official series exists, such as electricity generation or crude steel, and otherwise by real GDP.
+
+The input recipe (`A`) stays the table's own. So a scaled table has the model year's prices and amounts, but the data year's recipes. The data year used for each source and model year is listed in [](country-tiers.md#data-years).
 
 ## What's in the tables
 
@@ -70,6 +81,8 @@ For more details on the math behind it, contact [team@cornerstonedata.org](mailt
 
 Tables that are already symmetric, with the same sectors on rows and columns, skip step 2: their domestic and imported use are divided by output directly. This applies to the Tier 1 and Tier 2 tables.
 
+A few published tables record a negative purchase between two industries, such as one cell of the U.K. table. Negative inputs have no meaning as a recipe, so they are set to zero.
+
 ## Final demand for the national accounting balance
 
 Final demand in the Use table includes purchases of imports. To match domestic production, we need final demand for *domestic* products only. We call this `ynab`, the final demand for the national accounting balance: domestic final demand for domestic products (`ydom`) plus exports.
@@ -77,6 +90,16 @@ Final demand in the Use table includes purchases of imports. To match domestic p
 Here `ydom` is what households, government, and investment buy from domestic producers, and `yimp` is what they buy from abroad. Imports not bought by industries go to final users, so `yimp` is total imports less the row sums of `Uimp`. Exports are the country's own production, so they count toward `ynab` in full.
 
 With `ynab`, the model reproduces the country's commodity output: running `ynab` through the domestic supply chain (the Leontief inverse of `Adom`) gives back `q`. This is a check that the tables, `Adom`, and `ynab` are consistent.
+
+(the-common-sectors)=
+## The common sectors
+
+The common sector list follows BEA's 2017 detailed commodities after redefinitions, with Cornerstone's changes (see [](../releases/change-log-v1-2026.md#change-log-v1-2026-model-reconciliation)). Every country has the same 405 sectors in the model. Two changes for v1-2026 give this count:
+
+- **Electricity delivery is its own sector.** Electricity is split into generation and delivery (transmission, distribution, and retail supply), as in the U.S. tables. The split is made for the U.S., China, Japan, South Korea, the United Kingdom, and most Tier 2 countries (see [](country-tiers.md#electricity-generation-and-delivery)).
+- **Customs duties are not a sector.** BEA's tables carry customs duties as a row so that imports add up at the right value. Nobody buys or makes them, so they are left out of the model.
+
+The published factors have 405 sectors too, but not quite the same ones. Electricity is published as one factor per dollar of electricity bill, which combines generation and delivery in the shares each country's buyers pay for them. And waste management and remediation services (`562000`) are published as the output-weighted average of the seven detailed waste sectors, for spending that doesn't say which kind of waste service it bought.
 
 (absr)=
 ## From coarse tables to the common sectors (ABSR)
@@ -89,7 +112,7 @@ With `ynab`, the model reproduces the country's commodity output: running `ynab`
 
 Tier 2 tables have 50 to 64 sectors, and the model has 405. For example, FIGARO has one sector for computer, electronic, and optical products. The common sector list has separate sectors for computers, semiconductors, communications equipment, and more. {term}`ABSR` brings each Tier 2 table to the common sectors in two steps.
 
-1. **Structural reflection.** Each coarse sector is split into its common sectors, using the U.S. structure as weights ({term}`structural reflection <Structural reflection>`). The country's own table sets the total for each coarse sector; the U.S. tables set only how that total is shared. Emissions are split the same way, weighted by U.S. emission intensities (see [](../ee/index.md)).
+1. **Structural reflection.** Each coarse sector is split into its common sectors, using the U.S. structure as weights ({term}`structural reflection <Structural reflection>`). The country's own table sets the total for each coarse sector; the U.S. tables set only how that total is shared. Where the U.S. weights would give a detailed sector more inputs per dollar than it can carry, its inputs are scaled down to a cap. In Tier 1 tables, the inputs cut move to the other detailed sectors split from the same national sector, so the national sector keeps its table totals. Emissions are split the same way, weighted by U.S. emission intensities (see [](../ee/index.md)). For reflection, the U.S. electricity generation and delivery sectors are added back together, because most countries' coarse electricity sector includes both.
 2. **Balance.** Once all countries are linked through trade, the table is balanced with {term}`RAS` (step 4 [below](#from-single-country-tables-to-the-multi-region-model)). Each country's sales then add up to its output. Each country's domestic recipe (`Adom`) is held fixed. The adjustments go to imported inputs and final demand, where the source data are least certain.
 
 As a result, every country has the same 405 sectors, so factors compare like for like. Emissions traced through supply chains also add up to each country's production emissions (see [](../validation/index.md)).
@@ -110,9 +133,9 @@ The {term}`MRIO` direct requirements table. Each country's domestic inputs sit o
 Each country's tables say how much of its inputs are imported, but not where they come from. The multi-region model links the countries so that a supply chain can be followed across borders.
 
 1. **Put every country in one table.** The 65 countries in Tiers 0 to 2 each get their own block, so `A` is a 65 × 65 grid of country blocks, each 405 × 405 sectors. Each country's `Adom` sits on the diagonal. A country's column holds everything its industries buy; the rows say which country sold it.
-2. **Split imports by origin.** Each country's `Aimp` is spread down its column using bilateral trade data ({term}`BACI`): for each product, the share the country imports from each origin. Products the trade data don't cover, mostly services, use origin shares from {term}`FIGARO` or {term}`ICIO`. Imported final demand (`yimp`) is split the same way.
-3. **Add the rest of the world.** Imports from countries outside the table come from a rest-of-world region. Its domestic input structure is pooled from the tables of Colombia, Mexico, Türkiye, and Chile. It is added as one more block, making `A` a 66 × 66 grid of country blocks. This region is separate from the proxy table used for Tier 3 countries' own factors (see [](country-tiers.md)).
-4. **Balance.** {term}`RAS` balances the table, so each country's sales to all users, at home and abroad, add up to its output. RAS does not change any country's domestic recipe (`Adom`); it makes small adjustments to the import coefficients. Together with structural reflection, this step makes up the {ref}`ABSR <absr>` method.
+2. **Split imports by origin.** Each country's `Aimp` is spread down its column using bilateral trade data ({term}`BACI`) for the model year: for each product, the share the country imports from each origin. Trade data are classified by Harmonized System (HS) product codes, which are mapped to the common sectors with a correspondence built from U.S. Census import data. Products the trade data don't cover, mostly services, use origin shares from {term}`FIGARO` or {term}`ICIO`. Imported final demand (`yimp`) is split the same way. U.S. imports are valued without customs duties, freight, and insurance, so that they sit on the same basis as the producer-price recipes they are linked to (see [](country-tiers.md)).
+3. **Add the rest of the world.** Imports from countries outside the table come from a rest-of-world region, added as one more block, so `A` is a 66 × 66 grid of country blocks. The region is built from the ICIO's own tables for the economies that have no block of their own, such as Bangladesh, Egypt, Nigeria, Pakistan, Ukraine, and the United Arab Emirates, plus the ICIO's own rest of the world. They are pooled into one table, with trade among them counted as domestic. The region buys imports from the other 65 countries, as they buy from it, and is mapped to the common sectors with {term}`ABSR` like an ICIO country. It is separate from the proxy table used for Tier 3 countries' own factors (see [](country-tiers.md)).
+4. **Balance.** {term}`RAS` balances the table, so each country's sales to all users, at home and abroad, add up to its output. It adjusts imported intermediate inputs and final demand together. RAS does not change any country's domestic recipe (`Adom`); it makes small adjustments to the import coefficients. Together with structural reflection, this step makes up the {ref}`ABSR <absr>` method.
 5. **Solve.** The total requirements (`L`) are calculated for the whole table at once, so supply chains that cross several borders are captured in full (see [below](#total-requirements)).
 
 The other 83 of the model's 148 countries (Tier 3) are linked to this table more simply; see [](country-tiers.md).
@@ -135,14 +158,14 @@ The tiers here are rounds of suppliers in a supply chain. They are not the same 
 <!--
 ### What the model can and can't trace
 
-`L` follows supply chains through the 66 countries in the multi-region table. The 83 Tier 3 countries are not separate parts of that table, so supply chains can't be traced to them one by one.
+`L` follows supply chains through the 66 regions in the multi-region table. The 83 Tier 3 countries are not separate parts of that table, so supply chains can't be traced to them one by one.
 
 | Question | Can the model answer it? |
 |---|---|
 | How much of a U.S. product's supply chain is in China, Germany, or Korea? | Yes. Each of the 65 countries has its own part of the table. |
-| How much is in Kenya or Egypt specifically? | No. Imports from all Tier 3 countries are grouped into the rest-of-world region. |
-| Do the emissions traced to the rest of the world reflect those countries? | Not directly. The region's input recipe and emission intensities come from Colombia, Mexico, Türkiye, and Chile. |
-| Where do a Tier 3 country's own supply chains lead? | Only to its own economy and to its imports as a whole, which are approximated with China's supply chains. |
+| How much is in Kenya or Egypt specifically? | No. Imports from all countries outside the table are grouped into the rest-of-world region. |
+| Do the emissions traced to the rest of the world reflect those countries? | In part. The region's input recipe comes from the ICIO's tables for the economies outside the table, pooled; its emissions are their pooled national totals, split by U.S. intensities within each ICIO sector. |
+| Where do a Tier 3 country's own supply chains lead? | To its own economy, and to its imports, traced through the multi-region table by where it buys each product. |
 -->
 
 :::{important} Key assumptions
@@ -158,7 +181,7 @@ The tiers here are rounds of suppliers in a supply chain. They are not the same 
 - **Assumption:** In a Tier 2 country, each coarse sector shares its output, inputs, and emissions among its common sectors the same way the U.S. does.
 - **Why we make it:** The U.S. tables are the most detailed tables in the model. The country keeps its own total for each coarse sector, so the assumption affects only the split within that sector.
 - **How it affects results:** Where a country's mix within a coarse sector differs from the U.S. mix, the factors for its common sectors follow the U.S. mix. For example, a country that makes more consumer electronics and fewer semiconductors than the U.S. gets the U.S. split between the two.
-- **Alternatives or sensitivity tested:** Where better data exist, they replace the U.S. weights. Several of FIGARO's broad sectors, such as electricity, basic metals, mining, and agriculture, are split with dedicated data before ABSR (see [](country-tiers.md)). Third-party benchmarks review the sectors behind about 50% of global emissions (see [](../benchmarking/index.md)).
+- **Alternatives or sensitivity tested:** Where better data exist, they replace the U.S. weights. Several of the Tier 2 tables' broad sectors, such as electricity, gas, and heat; water and waste; basic metals; mining; and agriculture, are split with the country's own data before ABSR (see [](country-tiers.md)). Third-party benchmarks review the sectors behind about 50% of global emissions (see [](../benchmarking/index.md)).
 
 **Import proportionality**
 
@@ -166,18 +189,29 @@ The tiers here are rounds of suppliers in a supply chain. They are not the same 
 - **Why we make it:** Trade data record which countries trade each product, but not which industry buys the imports.
 - **How it affects results:** An industry that in reality buys mostly from one origin gets the national average mix instead. Where origins differ a lot in emission intensity, this can move that industry's factors.
 
-**The rest of the world looks like four proxy economies**
+**One HS correspondence for every year**
 
-- **Assumption:** The rest-of-world region stands in for every country outside the multi-region table, including all Tier 3 countries, as a source of imports. Its input recipe and emission intensities are pooled from Colombia, Mexico, Türkiye, and Chile. It buys nothing from other regions, so a supply chain that reaches it stays there.
-- **Why we make it:** Countries outside the table have no linked IO tables of their own, and these four are the lower-income OECD economies in the table.
-- **How it affects results:** Imports from Tier 3 countries carry the proxy economies' emission intensities rather than their own. Supply chains can't be traced to individual Tier 3 countries, or onward from the rest of the world to other regions.
+- **Assumption:** Trade data are mapped from HS products to the common sectors with one correspondence, weighted by U.S. imports in 2024, for every country and year.
+- **Why we make it:** Where an HS product maps to more than one sector, a weight is needed to share it. U.S. import data are the most detailed source that links HS products to the BEA sectors.
+- **How it affects results:** Where a country's mix within an HS product differs from the U.S. import mix, its import origins by sector follow the U.S. mix. The trade values themselves are each year's own.
 
+**The rest of the world is one pooled economy**
 
-**Data-year recipes, shares, and intensities still apply in 2024**
+- **Assumption:** The rest-of-world region stands in for every country outside the multi-region table, including all Tier 3 countries, as a source of imports. It is one pooled economy, built from the ICIO tables of the economies without a block of their own.
+- **Why we make it:** These countries don't have tables at the sector detail and quality of Tiers 0 to 2, and imports from each are too small to trace one by one.
+- **How it affects results:** Imports from Tier 3 countries carry the pooled region's emission intensities rather than their own. Supply chains can't be traced to individual Tier 3 countries.
 
-- **Assumption:** The IO tables, emissions, trade shares, and gap-fill shares come from different years (for example, 2024 trade data with IO tables and emissions from 2018 to 2023). We assume the input recipes, origin shares, and emission intensities from each source's data year still describe the 2024 economy. Each country's emissions are divided by its output from the same year; that output is re-priced to 2024 dollars with a U.S. price index, so its direct emission intensities are data-year intensities per 2024 dollar.
+**Data-year recipes and shares still apply in the model year**
+
+- **Assumption:** Where a source has no table for the model year, its latest table is scaled to the model year by price and volume, and its input recipes, origin shares, and gap-fill shares are taken as they are. For example, the 2024 model uses China's 2023 table, Japan's 2020 table, Korea's 2018 table, FIGARO's 2023 tables and the ICIO's 2022 tables.
 - **Why we make it:** National tables, multi-regional databases, and trade data are published on different schedules, and we use the most recent of each.
-- **How it affects results:** Where an economy's structure, trading partners, or emission intensity changed between the data year and 2024 (for example, a cleaner electricity grid), the model reflects the earlier pattern. Using one U.S. price index for every country means price changes elsewhere are not captured. The years used for each country are listed in [](../reference/methods-by-country.md).
+- **How it affects results:** Where an economy's structure, or what it buys from whom, changed between the data year and the model year, the model reflects the earlier pattern. Output and prices are the model year's, so each sector's size is right even where its recipe is older. How emissions are moved to the model year is described in [](../ee/index.md). The years used for each country are listed in [](country-tiers.md#data-years) and [](../reference/methods-by-country.md).
+
+**Each country's own prices**
+
+- **Assumption:** Each country's output is moved between years with its own price index for each sector, in U.S. dollars at published exchange rates. So the factors for each model year are per U.S. dollar of that year at each country's own prices, and a country's factors for different years can be compared in real 2024 dollars with that country's index.
+- **Why we make it:** Prices change at different rates in different countries and sectors, and exchange rates move too. A sector whose prices rise faster than the dollar buys less output per dollar, so its factor per dollar should fall by the same amount.
+- **How it affects results:** Where a country publishes few producer prices, most of its sectors move with its consumer prices and exchange rate, so their factors carry those countries' general inflation rather than each sector's own (see [](country-tiers.md#prices-and-exchange-rates)).
 :::
 
 
@@ -188,3 +222,10 @@ The tiers here are rounds of suppliers in a supply chain. They are not the same 
 -  How BEA builds the U.S. IO accounts [@beaConceptsMethodsUS2009]
 - Disaggregating IO tables with incomplete information [@lindnerDisaggregatingInputOutput2012]
 - How two global MRIO databases reach a common, detailed sector list: Eora [@lenzenBuildingEora2013] and EXIOBASE [@stadlerEXIOBASEDevelopingTime2018]
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::
