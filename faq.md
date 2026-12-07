@@ -9,7 +9,7 @@ Short answers to the questions we hear most about Cornerstone EEIO and spend-bas
 ## About Cornerstone EEIO
 
 :::{dropdown} What is the Cornerstone Sustainability Data Initiative, and how does it relate to USEEIO and CEDA?
-Cornerstone launched in August 2025 to bring USEEIO and CEDA together into one open, comprehensive dataset of Scope 3 spend-based emission factors. Cornerstone EEIO 2026 is the first release of that combined model, which builds on both USEEIO and CEDA. Today Cornerstone is the home of 3 additional datasets: eGRID, the GHG EF Hub and Orbae. Learn more at [cornerstonedata.org](https://cornerstonedata.org/), and see the [release candidate note](releases/rc.md) for what is in this release.
+Cornerstone launched in August 2025 to bring USEEIO and CEDA together into one open, comprehensive dataset of Scope 3 spend-based emission factors. Cornerstone EEIO v1-2026 is the first release of that combined model, which builds on both USEEIO and CEDA. Today Cornerstone is the home of 3 additional datasets: eGRID, the GHG EF Hub and Orbae. Learn more at [cornerstonedata.org](https://cornerstonedata.org/), and see the [release candidate note](releases/rc.md) for what is in this release.
 :::
 
 :::{dropdown} What is changing compared with USEEIO and CEDA?
@@ -27,7 +27,7 @@ Both. Data updates reflect real-world change, such as new economic, trade and em
 :::
 
 :::{dropdown} Why is it called a "release candidate"?
-Version 2026 is the first time CEDA and USEEIO are combined in one model, and the first time a time series of emission factors is released from either model. The two-phase release gives companies time to assess the impact on their most recent year of measurements while the time series is under development. The release candidate (2026-rc) is published on October 27, 2026. The full release (2026), with the 2017–2026 time series and the model matrices, follows in early December 2026. See [](releases/rc.md).
+Version 2026 is the first time CEDA and USEEIO are combined in one model, and the first time a time series of emission factors is released from either model. The two-phase release gives companies time to assess the impact on their most recent year of measurements while the time series is under development. The release candidate (v1-2026-rc) is published on October 27, 2026. The full release (2026), with the 2017–2026 time series and the model matrices, follows in early December 2026. See [](releases/rc.md).
 :::
 
 :::{dropdown} Will the 2024–2026 factors change between the release candidate and the final version?
@@ -35,7 +35,7 @@ We don't foresee significant changes, but some sector–country combinations cou
 :::
 
 :::{dropdown} When is the next update?
-Production releases are published every October so companies can plan for them. The next, Cornerstone EEIO 2027, will be released in October 2027. Cornerstone EEIO will stay methodologically stable for at least five years, so you have a consistent basis to rebaseline and set targets. See [](releases/index.md) and [](factors/whats-in-a-release.md#update-cadence).
+The 2027 update of Cornerstone EEIO v1 will be released in the fall of 2027. Each version of the model is updated with new data every year, and annual updates are published in the fall so companies can plan for them. Cornerstone EEIO v1 is supported for 5 years, with no large methodology changes, which provides a consistent time series from 2017 to at least 2030 to set targets and track progress. A new version of the model is released every 2 to 3 years, and previous versions continue to receive annual data updates for their full 5 years. See [](factors/update-cadence.md) and [](releases/index.md).
 :::
 
 :::{dropdown} Did the sectors change?
@@ -75,13 +75,13 @@ We do expect the majority of companies to be above the SBTi rebaselining thresho
 :::
 
 :::{dropdown} Can I keep using CEDA or USEEIO for 2026?
-We recommend using Cornerstone EEIO 2026 for 2026 measurements, since it supersedes both. If you have a reason to stay on a previous version, apply a price index to it, and explain the choice to your verifier. See [](releases/summary-ceda.md) and [](releases/summary-useeio.md) for what changed.
+We recommend using Cornerstone EEIO v1-2026 for 2026 measurements, since it supersedes both. If you have a reason to stay on a previous version, apply a price index to it, and explain the choice to your verifier. See [](releases/summary-ceda.md) and [](releases/summary-useeio.md) for what changed.
 :::
 
 :::{dropdown} I'd like to explain the switch to Cornerstone in my report. What do you recommend?
-State the source (Cornerstone EEIO 2026) and the years you are applying the model to.
+State the source (Cornerstone EEIO v1-2026) and the years you are applying the model to.
 
-Suggested wording: "The changes this year are due to adopting Cornerstone EEIO 2026. The Cornerstone model combines CEDA's global coverage with USEEIO's detailed US data into a single model that supersedes them both. This model was adopted as an improvement in data quality, as it provides a more current picture of the global economy."
+Suggested wording: "The changes this year are due to adopting Cornerstone EEIO v1-2026. The Cornerstone model combines CEDA's global coverage with USEEIO's detailed US data into a single model that supersedes them both. This model was adopted as an improvement in data quality, as it provides a more current picture of the global economy."
 
 For numbers you can cite, see [What changed](releases/rc.md#what-changed) in the release candidate note, [](releases/summary-ceda.md) and [](releases/summary-useeio.md).
 :::
@@ -147,7 +147,7 @@ Because the factors are a spend-based, cradle-to-gate footprint that does not co
 :::
 
 :::{dropdown} Which GWP version is used?
-IPCC AR6, 100-year time horizon. Sources that report in AR5 CO₂-equivalents are converted to AR6 gas by gas. Prior versions of USEEIO used earlier GWPs, so a share of the change versus those models comes from the GWP update. Cornerstone EEIO 2026 also fixes a double application of the AR5-to-AR6 conversion. See [](ee/index.md#gases-and-global-warming-potentials), the GWP tab described in [](factors/whats-in-a-release.md#auxiliary-tabs) and the bug fixes in the [](releases/change-log.md).
+IPCC AR6, 100-year time horizon. Sources that report in AR5 CO₂-equivalents are converted to AR6 gas by gas. Prior versions of USEEIO used earlier GWPs, so a share of the change versus those models comes from the GWP update. Cornerstone EEIO v1-2026 also fixes a double application of the AR5-to-AR6 conversion. See [](ee/index.md#gases-and-global-warming-potentials), the GWP tab described in [](factors/whats-in-a-release.md#auxiliary-tabs) and the bug fixes in the [](releases/change-log.md).
 :::
 
 ## Verification, licensing and support
@@ -159,9 +159,9 @@ Start with [](reference/methods-by-country.md), which lists the data and methods
 :::{dropdown} How do I cite Cornerstone EEIO?
 For the latest version, cite:
 
-Li, M., Young, B., Tobin, B., Vendries Algarin, J., Birney, C., Maldonado, Y., Steffen, M., Cashman, S., Davis, S., Ingwersen, W., & Suh, S. (2026). Cornerstone EEIO Spend-based GHG Emission Factors (Version 2026-rc) [Dataset]. Cornerstone Sustainability Data Initiative. <https://doi.org/10.5281/zenodo.23396891>
+Li, M., Young, B., Tobin, B., Vendries Algarin, J., Birney, C., Maldonado, Y., Steffen, M., Cashman, S., Davis, S., Ingwersen, W., & Suh, S. (2026). Cornerstone EEIO Spend-based GHG Emission Factors (Version v1-2026-rc) [Dataset]. Cornerstone Sustainability Data Initiative. <https://doi.org/10.5281/zenodo.23396891>
 
-To cite a specific release, give its version and release date, for example Cornerstone EEIO 2026-rc, released on October 27, 2026. See [](factors/whats-in-a-release.md#cover) and [](releases/index.md).
+To cite a specific release, give its version and release date, for example Cornerstone EEIO v1-2026-rc, released on October 27, 2026. See [](factors/whats-in-a-release.md#cover) and [](releases/index.md).
 :::
 
 :::{dropdown} What license are the factors under, and what attribution is required?
@@ -177,12 +177,12 @@ For more detail, or custom support on how the changes affect your footprint, you
 :::
 
 :::{dropdown} How do I report a possible error or ask a question?
-Post a comment in the [2026-rc feedback discussion](https://github.com/orgs/cornerstone-data/discussions/7) on GitHub. Please include the sector code, the country, the year and the tab (`PRO` or `PUR`), so we can reproduce it. For additional support, enquire about the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
+Post a comment in the [v1-2026-rc feedback discussion](https://github.com/orgs/cornerstone-data/discussions/7) on GitHub. Please include the sector code, the country, the year and the tab (`PRO` or `PUR`), so we can reproduce it. For additional support, enquire about the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
 :::
 
 +++
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026-rc
 :::

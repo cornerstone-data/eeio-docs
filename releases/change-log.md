@@ -3,7 +3,7 @@ title: "Change log"
 ---
 
 :::{tip} Summary
-This table summarizes all the data and methodology changes behind Cornerstone EEIO 2026, compared to both USEEIO v1.4 and CEDA 2025.
+This table summarizes all the data and methodology changes behind Cornerstone EEIO v1-2026, compared to both USEEIO v1.4 and CEDA 2025.
 :::
 
 ```{list-table}
@@ -104,5 +104,5 @@ For even additional details or custom support on how to navigate the changes in 
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026-rc
 :::

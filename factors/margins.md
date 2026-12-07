@@ -100,5 +100,5 @@ The USEEIO Supply Chain GHG Emission Factors were published per purchaser dollar
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026-rc
 :::

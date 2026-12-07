@@ -113,5 +113,5 @@ Published factors are rounded to three significant figures. Total GHGs is rounde
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026-rc
 :::

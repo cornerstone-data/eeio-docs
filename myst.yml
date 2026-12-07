@@ -49,6 +49,12 @@ project:
         - file: benchmarking/index.md
     - file: releases/index.md
       children:
+        - file: releases/2026.md
+          children:
+            - file: releases/summary-ceda-v1-2026.md
+            - file: releases/summary-useeio-v1-2026.md
+            - file: releases/summary-rc-v1-2026.md
+            - file: releases/change-log-v1-2026.md
         - file: releases/rc.md
           children:
             - file: releases/summary-useeio.md
@@ -57,6 +63,7 @@ project:
     - title: User guide
       children:
         - file: factors/whats-in-a-release.md
+        - file: factors/update-cadence.md
         - file: factors/user-guidance.md
         - file: faq.md
     - title: Reference
@@ -64,7 +71,6 @@ project:
         - file: reference/glossary.md
         - file: reference/notation.md
         - file: reference/methods-by-country.md
-        - file: reference/data-sources.md
 site:
   template: book-theme
   nav:

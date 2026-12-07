@@ -3,7 +3,7 @@ title: "Summary of changes vs. USEEIO"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO 2026 is the continuation of the USEEIO Supply Chain GHG Emission Factors v1.4. For US factors, the net change is on median −0.8% in kg CO₂e per 2024 USD (production-weighted), driven by a combination of data and methodology changes.
+Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emission Factors v1.4. For US factors, the net change is on median −0.8% in kg CO₂e per 2024 USD (production-weighted), driven by a combination of data and methodology changes.
 :::
 
 :::{figure} ../images/summary-vs-useeio.png
@@ -80,5 +80,5 @@ For even additional details or custom support on how to navigate the changes in 
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026-rc
 :::

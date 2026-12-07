@@ -2,11 +2,6 @@
 title: Glossary
 ---
 
-:::{note} Draft
-:class: dropdown
-Starter definitions drawn from the site plan; team to review and extend. Terms defined here can be linked from any page with `` {term}`MRIO` `` and show a hover definition.
-:::
-
 :::{glossary}
 ABSR
 : Auto-Balanced Structural Reflection. The method that expands a country's coarser IO table onto the model's common sector schema, using U.S. structure as weights, while keeping the country's accounts balanced.
@@ -79,5 +74,5 @@ Territorial basis
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026-rc
 :::

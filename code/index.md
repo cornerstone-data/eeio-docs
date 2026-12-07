@@ -32,5 +32,5 @@ Both pipelines are tested automatically on every change, and their main outputs 
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026-rc
 :::

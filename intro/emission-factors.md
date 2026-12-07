@@ -32,5 +32,5 @@ Plan §3.1.5 · target: **RC (Oct 27)**
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026-rc
 :::

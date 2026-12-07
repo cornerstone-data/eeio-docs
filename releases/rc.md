@@ -1,10 +1,10 @@
 ---
-title: "2026-rc (Release Candidate)"
+title: "v1-2026-rc (Release Candidate)"
 subtitle: "Release note · Release date: October 27, 2026"
 ---
 
 :::{tip} Summary
-The 2026-rc (Release Candidate) is the first stage of a phased approach to releasing Cornerstone EEIO 2026, the successor of USEEIO and CEDA. It publishes the model's primary data product: spend-based GHG emission factors, in kg CO₂e per USD, for 405 sectors across 148 countries, plus 21 regional averages and one global average. The factors are cradle-to-gate, use 2024 as the base year, and are available for 2024, 2025 and 2026 measurements.
+The v1-2026-rc (Release Candidate) is the first stage of a phased approach to releasing Cornerstone EEIO v1-2026, the successor of USEEIO and CEDA. It publishes the model's primary data product: spend-based GHG emission factors, in kg CO₂e per USD, for 405 sectors across 148 countries, plus 21 regional averages and one global average. The factors are cradle-to-gate, use 2024 as the base year, and are available for 2024, 2025 and 2026 measurements.
 
 This release candidate will be superseded in December by the full 2026 release, which will include a time series of emission factors from 2017 to 2026 and will be accompanied by the model matrices, in a format still to be decided.
 
@@ -25,14 +25,14 @@ We do not foresee significant changes, but some sector-country combinations coul
 :class: dropdown
 The time series (2017-2026) will use the same methodology for all years and only change the underlying data that represents each country’s economic structure and emissions data. For example, in the US each year of the dataset will use the US electricity grid emissivity for each year, capturing any decarbonization on this sector year over year.
 
-This is the first time that either USEEIO or CEDA releases a time series built this way. In the past CEDA has released a time series built with inflation adjustments for years prior and after the base year. Moving forward the Cornerstone EEIO will only apply inflation adjustments to the years after the base year, for which there is no reported data (e.g. 2025 and 2026 are inflation adjusted from the 2024 base year).
+This is the first time that either USEEIO or CEDA releases a time series built this way. In the past CEDA has released a time series built with inflation adjustments for years prior and after the base year. Cornerstone EEIO will use the economic and emission data for every year from 2017 up to 2024 and will only apply inflation adjustments to the last two years of the time series (2025 and 2026), for which there is no sufficient reported data.
 
 To learn more about the methodology behind Cornerstone EEIO refer to [the IO model](../io/index.md), [the GHG extension](../ee/index.md) and [](../factors/calculation.md).
 :::
 
 ## What changed
 
-Cornerstone EEIO 2026 combines USEEIO’s detailed picture of the US economy with CEDA’s global coverage and trade modeling, representing a step change improvement to both models.
+Cornerstone EEIO v1-2026 combines USEEIO’s detailed picture of the US economy with CEDA’s global coverage and trade modeling, representing a step change improvement to both models.
 
 Three groups of improvements sit behind the changes.
 
@@ -41,24 +41,6 @@ Three groups of improvements sit behind the changes.
 3. **A validation process that feeds back into the model.** Third-party benchmarks review the sectors behind about 50% of global emissions. Gaps are traced and fixed in the data or the method and documented when unresolved.
 
 Together these make the 2017–2026 time series possible.
-
-## Benchmarking results
-
-:::{figure} ../figures/diagrams/benchmark-2026-rc.png
-:label: fig-benchmark-2026-rc
-:alt: Donut chart titled How Cornerstone compares to third-party references. 69 percent of the 88 benchmarked sectors fall within 25 percent of the benchmark; 20 percent have a 25 to 50 percent gap; 10 percent have a gap of 50 percent or more.
-Share of the 88 benchmarked sectors. 69% fall within 25% of the benchmark; the rest have larger gaps.
-:::
-
-We benchmarked the direct emission factor (`D`) of 88 sectors, chosen because they drive a large share of emissions. Together they account for about 52% of global direct emissions in the model.
-
-| Measure | Sectors | Share of the 88 sectors | Share of global direct emissions |
-|---|---|---|---|
-| Within 25% of the benchmark | 61 | 69% | 46% |
-| Manually reviewed | 47 | 53% | 36% |
-| Manually reviewed, or within 25% of the benchmark | 78 | 89% | 50% |
-
-A sector counts as manually reviewed when someone investigated its gap and reached one of the three outcomes in [](../benchmarking/index.md): a sharper benchmark, a model improvement, or a documented difference. Sectors within 25% of the benchmark were not all reviewed in this depth, because the gap gave no reason to.
 
 ## Why do these improvements matter?
 
@@ -122,9 +104,22 @@ A company’s change depends on which sectors and countries its spend falls in. 
 
 For a more detailed summary of the changes against USEEIO or CEDA, please refer to [](summary-useeio.md) and [](summary-ceda.md). The full list of data and methodology changes is in the [](change-log.md). For even additional details or custom support on how to navigate the changes in your footprint, sign up for a demo of the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
 
+## Benchmarking results
+
+We benchmarked the direct emission factor (`D`) of 88 sectors, chosen because they drive a large share of emissions. Together they account for about 52% of global direct emissions in the model.
+
+| Measure | Sectors | Share of the 88 sectors | Share of global direct emissions |
+|---|---|---|---|
+| **Emission factors are either within 25% of the benchmark or manually reviewed.** These emission factors tend to be in well-studied and reported sectors such as electricity, iron and steel and aviation. | **78** | **89%** | **50%** |
+| &nbsp;&nbsp;&nbsp;↳ Within 25% of the benchmark | 61 | 69% | 46% |
+| &nbsp;&nbsp;&nbsp;↳ Higher than 25% of the benchmark but manually reviewed to document a known discrepancy in the industry | 17 | 19% | 4% |
+| **Insufficient data available to benchmark using the same scope.** These emission factors tend to be in poorly-studied sectors with no commonly used third-party data references such as waste water and grain farming. | **10** | **11%** | **2%** |
+
+A sector counts as manually reviewed when someone investigated its gap and reached one of the three outcomes in [](../benchmarking/index.md): a sharper benchmark, a model improvement, or a documented difference. Sectors within 25% of the benchmark were not all reviewed in this depth, because the gap gave no reason to.
+
 +++
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026-rc
 :::
