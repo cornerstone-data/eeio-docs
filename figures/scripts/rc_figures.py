@@ -8,7 +8,6 @@ background, no title and no source line on the image (those live in the figure c
 - rc-china-battery.png: China battery production. Totals are the slide labels. The split by
   battery type is read off the slide graphic, so it is approximate.
 - rc-germany-power.png: Germany's power factor, share of the change from a cleaner grid vs prices.
-- germany-power-v1-2026.png: the same for the final version (55% fall).
 - rc-us-parts-imports.png: estimated origin of the components of a US-assembled light truck, as one
   stacked bar. US + Canada together = 47%, the unweighted mean of the NHTSA AALA parts content for 87
   US-assembled light trucks, model year 2025 (as compiled on Wikipedia, "List of automobiles
@@ -103,7 +102,7 @@ def china():
     plt.close(fig)
 
 
-def germany(pct=60, name="rc-germany-power.png", transparent=False):
+def germany():
     fig, ax = plt.subplots(figsize=(8, 1.7), dpi=200)
     ax.barh(0, 25, color=DARK_TEAL, height=0.5)
     ax.barh(0, 75, left=25, color=LIGHT_TEAL, height=0.5)
@@ -111,10 +110,10 @@ def germany(pct=60, name="rc-germany-power.png", transparent=False):
     ax.text(62.5, 0, "~75%", ha="center", va="center", color=DARK_TEAL, fontweight="medium")
     ax.text(0, -0.5, "Cleaner grid", ha="left", va="top", color=DARK_TEAL, fontweight="medium")
     ax.text(100, -0.5, "Higher prices", ha="right", va="top", color="#3C8F77", fontweight="medium")
-    ax.text(0, 0.42, f"Share of the {pct}% fall in Germany's power factor", ha="left", va="bottom", color=MUTED, fontsize=10)
+    ax.text(0, 0.42, "Share of the 60% fall in Germany's power factor", ha="left", va="bottom", color=MUTED, fontsize=10)
     ax.set_xlim(0, 100); ax.set_ylim(-0.95, 0.85); ax.axis("off")
     fig.tight_layout()
-    fig.savefig(OUT / name, transparent=True) if transparent else fig.savefig(OUT / name, facecolor="white")
+    fig.savefig(OUT / "rc-germany-power.png", facecolor="white")
     plt.close(fig)
 
 
@@ -172,5 +171,5 @@ def parts_origin():
     print("light-truck component origin (%):", dict(zip(labels, floors)), "sum", sum(floors), "| imports incl. Canada:", round(imports_total, 1))
 
 
-comparison(); china(); germany(); germany(55, "germany-power-v1-2026.png", transparent=True); parts_origin()
+comparison(); china(); germany(); parts_origin()
 print("wrote", *(p.name for p in sorted(OUT.glob("rc-*.png"))))

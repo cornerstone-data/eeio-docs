@@ -21,10 +21,10 @@ A company's change depends on which sectors and countries its spend falls in. A 
 
 :::{figure} ../images/company-footprint-change-ceda-v1-2026.png
 :label: v1-2026-company-footprint-change-ceda
-:alt: Histogram of the change in the footprint of 400 companies against CEDA. Nearly all companies decrease, mostly between 0% and 30%, with a median of a 12% decrease. A few companies change by less than 1% or increase slightly.
+:alt: Histogram of the change in the footprint of 400 companies against CEDA 2025. Nearly all companies decrease, mostly between 0% and 30%, with a median of a 12% decrease. Three companies increase slightly.
 :width: 90%
 
-**Change in the footprint of 400 companies, Cornerstone EEIO v1-2026 against CEDA 2025.** Each bar groups companies by the percentage change in their total footprint. Bars outside the shaded ±20% band are in green. Bar heights are approximate.
+**Change in the footprint of 400 companies, Cornerstone EEIO v1-2026 against CEDA 2025.** Each bar groups companies by the percentage change in their total footprint, in 2.5-point bins. Bars outside the shaded ±20% band are in green.
 :::
 ::::
 

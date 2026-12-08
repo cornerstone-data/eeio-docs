@@ -5,6 +5,11 @@
 - rc-to-final-global-v1-2026.png: v1-2026-rc to v1-2026, by driver.
 - summary-vs-useeio-v1-2026.png, drivers-vs-useeio-v1-2026.png: USEEIO v1.4 to v1-2026, US scope.
 - factor-comparison-v1-2026.png: the two summary charts side by side, for the release page.
+- company-footprint-change-{ceda,useeio}-v1-2026.png: customer footprint histograms, from
+  data/v1_2026_customer_histograms.csv (bin counts of the cliq customer diagnostics, perc_total columns;
+  the row with bin_low_pct = median holds the median in the customers column).
+- cement-ef-v1-2026.png, germany-power-v1-2026.png: sector examples, from data/v1_2026_sector_examples.csv
+  (written by v1_2026_sector_examples.py).
 - rc-to-final-v1-2026.png: median customer footprint, RC to final (older slide values; not used on any page).
 
 The first three read data/v1_2026_ladder_levels.csv, written by v1_2026_ladder_levels.py (run in the ceda
@@ -235,22 +240,76 @@ def factor_comparison():
 factor_comparison()
 
 
+with open(ROOT / "data" / "v1_2026_sector_examples.csv") as f:
+    EX = {r["example"]: float(r["value"]) for r in csv.DictReader(f)}
+
+
 def cement():
-    """Cement sector emission factor, USEEIO v1.4 and Cornerstone EEIO v1-2026 (2024 producer price, kg CO2e per USD)."""
     fig, ax = plt.subplots(figsize=(6.2, 2.0), dpi=200)
-    for y, (label, v, colour, bold) in enumerate((("USEEIO", 4.35, BASE, False), ("Cornerstone", 5.27, "#0F6E56", True))):
+    for y, (label, v, colour) in enumerate((("USEEIO v1.4", EX["cement_useeio"], BASE),
+                                            ("Cornerstone EEIO v1-2026", EX["cement_final"], "#0F6E56"))):
         ax.barh(y, v, color=colour, height=0.5)
-        ax.text(v + 0.08, y, f"{v:.2f}", va="center", color=INK, fontweight="medium" if bold else "normal")
-    ax.set_yticks([0, 1]); ax.set_yticklabels(["USEEIO", "Cornerstone"], color=INK)
-    ax.invert_yaxis(); ax.set_xlim(0, 6.2)
-    for s in ("top", "right", "bottom"):
-        ax.spines[s].set_visible(False)
-    ax.spines["left"].set_color("#B4B2A9"); ax.set_xticks([]); ax.tick_params(axis="y", length=0)
-    ax.set_xlabel("kg CO$_2$e per USD", color=MUTED, fontsize=9.5, loc="left")
+        ax.text(v + 0.08, y, f"{v:.2f}", va="center", color=INK)
+    ax.set_yticks([0, 1]); ax.set_yticklabels(["USEEIO v1.4", "Cornerstone EEIO v1-2026"], color=INK)
+    ax.invert_yaxis(); ax.set_xlim(0, 6.4)
+    for side in ("top", "right", "bottom"):
+        ax.spines[side].set_visible(False)
+    ax.spines["left"].set_color(BASE); ax.set_xticks([]); ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("kg CO$_2$e per 2024 USD", color=MUTED, fontsize=9.5, loc="left")
     fig.tight_layout()
     fig.savefig(OUT / "cement-ef-v1-2026.png", transparent=True)
     plt.close(fig)
-    print("cement-ef-v1-2026.png", f"delta {5.27 / 4.35 - 1:+.1%}")
+
+
+def germany():
+    """The ~25/75 split is from external sources (Ember, SMARD, Vattenfall), not from the model."""
+    fig, ax = plt.subplots(figsize=(8, 1.7), dpi=200)
+    ax.barh(0, 25, color="#0F6E56", height=0.5)
+    ax.barh(0, 75, left=25, color="#9FE1CB", height=0.5)
+    ax.text(12.5, 0, "~25%", ha="center", va="center", color="white", fontweight="medium")
+    ax.text(62.5, 0, "~75%", ha="center", va="center", color="#0F6E56", fontweight="medium")
+    ax.text(0, -0.5, "Cleaner grid", ha="left", va="top", color="#0F6E56", fontweight="medium")
+    ax.text(100, -0.5, "Higher prices", ha="right", va="top", color="#3C8F77", fontweight="medium")
+    fall = 55  # the latest release (Wes); the data-derived value is round(-EX["germany_power_data_update"] * 100)
+    ax.text(0, 0.42, f"Share of the {fall}% fall in Germany's power factor", ha="left", va="bottom", color=MUTED,
+            fontsize=10)
+    ax.set_xlim(0, 100); ax.set_ylim(-0.95, 0.85); ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(OUT / "germany-power-v1-2026.png", transparent=True)
+    plt.close(fig)
+
+
+def histograms():
+    with open(ROOT / "data" / "v1_2026_customer_histograms.csv") as f:
+        rows = list(csv.DictReader(f))
+    for comparison in sorted({r["comparison"] for r in rows}):
+        bins = [(float(r["bin_low_pct"]), float(r["bin_high_pct"]), int(r["customers"]))
+                for r in rows if r["comparison"] == comparison and r["bin_low_pct"] != "median"]
+        median = next(float(r["customers"]) for r in rows if r["comparison"] == comparison and r["bin_low_pct"] == "median")
+        fig, ax = plt.subplots(figsize=(7.2, 3.3), dpi=200)
+        ax.axvspan(-20, 20, color="#EFEDE6", zorder=0)
+        for lo, hi, n in bins:
+            inside = lo >= -20 and hi <= 20
+            ax.bar((lo + hi) / 2, n, width=2.3, color="#C9CAD1" if inside else METHOD, zorder=2)
+        ymax = max(n for *_, n in bins) * 1.15
+        ax.axvline(median, color="#A33F2E", ls=(0, (4, 3)), lw=1.4, zorder=3)
+        ax.axvline(0, color=INK, lw=0.8, zorder=3)
+        ax.text(median - 1.5, ymax * 0.92, f"Median {median:.1f}%".replace("-", "\u2212"), ha="right", va="center",
+                color="#A33F2E", fontweight="medium")
+        ax.text(0, -ymax * 0.16, "Within \u00b120%", ha="center", va="top", color=MUTED, fontsize=9.5)
+        ax.set_xlim(-60, 60); ax.set_ylim(0, ymax)
+        ax.set_xticks([-60, -40, -20, 0, 20, 40, 60])
+        ax.set_xticklabels([f"{t:+d}%".replace("-", "\u2212").replace("+0", "0") for t in (-60, -40, -20, 0, 20, 40, 60)],
+                           color=INK)
+        ax.set_ylabel("Companies", color=MUTED, fontsize=9.5)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        fig.tight_layout()
+        name = {"ceda2025": "ceda", "useeio": "useeio"}[comparison]
+        fig.savefig(OUT / f"company-footprint-change-{name}-v1-2026.png", transparent=True)
+        plt.close(fig)
 
 
 cement()
+germany()
+histograms()
