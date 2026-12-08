@@ -8,8 +8,8 @@ The emission factors are the model's total emission factors (`N`): the CO₂e em
 
 :::{figure} ../figures/diagrams/ef-pipeline.svg
 :label: fig-ef-pipeline
-:alt: D and B, in CO2e, and L feed step 1. Step 1 calculates the total emission factors, M equals B times L by gas and N equals D times L in total. Step 2 forms regional averages and fills gaps. Step 3 re-prices to each year, 2024, 2025 and 2026, giving the producer-price factors. Step 4 multiplies by phi, the producer share of the purchaser price, giving the purchaser-price factors. Notes say steps 1 and 2 are in 2024 U.S. dollars at producer price, step 3 uses each country's own price index, step 4 uses U.S. trade and transport margins, and margin emissions are published separately.
-From the model matrices to the published factors. The base calculation is in 2024 dollars; each year's factors are re-priced from it. `φ` is the producer share of the purchaser price.
+:alt: D and B, in CO2e, and L feed step 1. Step 1 calculates the total emission factors, M equals B times L by gas and N equals D times L in total. Step 2 forms regional averages and fills gaps. Step 3 re-prices the 2024 factors to 2025 and 2026, giving the producer-price factors. Step 4 multiplies by phi, the producer share of the purchaser price, giving the purchaser-price factors. Notes say steps 1 and 2 are in U.S. dollars of the model year at producer price, step 3 uses each country's own price index, step 4 uses U.S. trade and transport margins, and margin emissions are published separately.
+From the model matrices to the published factors. Each model year from 2017 to 2024 is calculated in its own year's dollars; the 2025 and 2026 factors are re-priced from 2024. `φ` is the producer share of the purchaser price.
 :::
 
 ## From the model to total emission factors
@@ -23,7 +23,7 @@ The total emission factors take one step: multiplying by `L` traces each sector'
 
 For the 65 countries in Tiers 0 to 2 and the rest-of-world region, `L` is solved once for the whole multi-region table, so `M` follows supply chains across every border in the table. Each column of `N` is one commodity produced in one country, so a factor describes where a product is made, not where it is bought.
 
-The factors are per dollar of commodity output at producer price, in 2024 U.S. dollars, the model's base year. They include every upstream supplier, but not the trade and transport services between the producer and the buyer, which are handled in [](#purchaser-price) and [](margins.md).
+The factors are per dollar of commodity output at producer price, in U.S. dollars of the model year (2017 to 2024). They include every upstream supplier, but not the trade and transport services between the producer and the buyer, which are handled in [](#purchaser-price) and [](margins.md).
 
 The direct emission factors `D` are part of the model but are not published as a separate table.
 
@@ -33,7 +33,7 @@ The 83 Tier 3 countries are not part of the multi-region table, so their factors
 
 ## Regional and global averages
 
-The release has a factor for each of 21 regions and one global average (`GLOB`). For each sector and each gas, a regional factor is the average of its member countries' factors, weighted by each country's output of that sector in 2024 dollars (`q`):
+The release has a factor for each of 21 regions and one global average (`GLOB`). For each sector and each gas, a regional factor is the average of its member countries' factors, weighted by each country's output of that sector in the same year's dollars (`q`):
 
 `N_region = Σ (N_country × q_country) ÷ Σ q_country`
 

@@ -42,7 +42,7 @@ The final version (v1-2026), released on December 8, 2026, supersedes the releas
 :::
 
 :::{dropdown} When is the next update?
-The 2027 update of Cornerstone EEIO v1 will be released in the fall of 2027. Each version of the model is updated with new data every year, and annual updates are published in the fall so companies can plan for them. Cornerstone EEIO v1 is supported for 5 years, with no large methodology changes, which provides a consistent time series from 2017 to at least 2030 to set targets and track progress. A new version of the model is released every 2 to 3 years, and previous versions continue to receive annual data updates for their full 5 years. See [](factors/update-cadence.md) and [](releases/index.md).
+The 2027 update of Cornerstone EEIO v1 will be released in the fall of 2027. Each version of the model is updated with new data every year, and annual updates are published in the fall so companies can plan for them. Cornerstone EEIO v1 is supported for 5 years, with no large methodology changes, which provides a consistent time series from 2017 to at least 2030 to set targets and track progress. The years after the latest model year (2025 and 2026 in this release) show price changes only (see [](factors/calculation.md#reporting-years)). A new version of the model is released every 2 to 3 years, and previous versions continue to receive annual data updates for their full 5 years. See [](factors/update-cadence.md) and [](releases/index.md).
 :::
 
 :::{dropdown} Did the sectors change?
@@ -69,7 +69,7 @@ Yes. The new release is different from Open CEDA and from the USEEIO Supply Chai
 :::{dropdown} How much will my footprint change?
 It depends on which sectors and countries your spend falls in.
 
-- **Coming from CEDA 2025:** production-weighted factors for the 65 published countries fall by 16.4%. In a sample of 400 corporate footprints, the median company sees a 12% decrease.
+- **Coming from CEDA 2025:** production-weighted factors for the 65 published countries fall by 16.4%. In a sample of 355 corporate footprints, the median company sees a 12% decrease.
 - **Coming from the USEEIO Supply Chain GHG Emission Factors v1.4:** US production-weighted factors rise by 2.9%. In the same sample, the median company sees almost no change (a 0.1% decrease).
 
 A small median can hide large moves in individual sectors, in both directions. See [](releases/2026.md#how-do-the-emission-factors-change), [](releases/summary-ceda-v1-2026.md) and [](releases/summary-useeio-v1-2026.md).
@@ -174,7 +174,7 @@ The factors are published by the Cornerstone Sustainability Data Initiative unde
 :::
 
 :::{dropdown} What does a country's tier mean for how much I can rely on its factors?
-Countries are grouped in four tiers by the input-output data available for them. Tier 0 (US) has detailed annual tables, Tier 1 (China, Japan, South Korea, UK) uses detailed national tables, Tier 2 (60 countries) uses coarser multi-regional tables from FIGARO or ICIO, and Tier 3 (83 countries) has no usable table and uses a proxy table built from other countries. Factors for Tier 3 countries carry more uncertainty. See [](io/country-tiers.md) for the IO data, [](ee/country-tiers.md) for the emissions data and [](reference/methods-by-country.md).
+Countries are grouped in four tiers by the input-output data available for them. Tier 0 (US) has detailed annual tables, Tier 1 (China, Japan, South Korea, UK) uses detailed national tables, Tier 2 (60 countries) uses coarser multi-regional tables from FIGARO or ICIO, and Tier 3 (83 countries) has no table of its own in the model and uses a proxy table built from other countries. Factors for Tier 3 countries carry more uncertainty. See [](io/country-tiers.md) for the IO data, [](ee/country-tiers.md) for the emissions data and [](reference/methods-by-country.md).
 :::
 
 :::{dropdown} Can I get help applying the changes to my footprint?

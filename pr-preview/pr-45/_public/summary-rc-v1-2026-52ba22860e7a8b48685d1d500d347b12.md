@@ -19,7 +19,7 @@ Cornerstone EEIO v1-2026 builds on the v1-2026-rc (Release Candidate) published 
 
 As part of the validation process for the time-series and as a consequence of inspecting country and sector-specific trends, the development team found additional data sources that improve the quality of the model.
 
-For example, the UK released the most updated version of their input-output series after the release date of the Cornerstone EEIO v1-rc, so the final version now incorporates that data. Additionally, two sectors are worth highlighting with major improvements that impact all emission factors: electricity and air transportation. See below more details in the [](change-log-v1-2026.md).
+For example, the UK released the most updated version of their input-output series after the release date of the Cornerstone EEIO v1-2026-rc, so the final version now incorporates that data. Additionally, two sectors are worth highlighting with major improvements that impact all emission factors: electricity and air transportation. See below more details in the [](change-log-v1-2026.md).
 
 ```{list-table}
 :header-rows: 1

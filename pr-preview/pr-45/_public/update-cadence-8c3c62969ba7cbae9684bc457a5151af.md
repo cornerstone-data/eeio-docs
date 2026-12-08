@@ -3,7 +3,7 @@ title: "Update cadence"
 ---
 
 :::{tip} Summary
-Each version of Cornerstone EEIO is supported for 5 years. During that time, no large methodology changes are made to it, and it is updated every year with new data. Cornerstone EEIO v1 therefore provides a consistent time series from 2017 to at least 2030, which can be used to set targets and track progress against them.
+Each version of Cornerstone EEIO is supported for 5 years. During that time, no large methodology changes are made to it, and it is updated every year with new data. Cornerstone EEIO v1 therefore provides a consistent time series from 2017 to at least 2030, which can be used to set targets and track progress against them. The years after the latest model year (2025 and 2026 in this release) are re-priced from it, so they show price changes only, not real changes in emission intensity (see [](calculation.md#reporting-years)).
 
 To incorporate advances in the science, new versions are released every 2 to 3 years. Moving to a new version is optional: previous versions continue to be supported, and receive annual data updates, for their full 5 years.
 :::
