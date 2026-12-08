@@ -172,3 +172,10 @@ Iran and Lebanon use the U.S. price index, the Cornerstone price index, in place
 | Viet Nam | VNM | 2 | ICIO, 2025 edition | Model year; 2022 for 2023–2024 | OECD GHG emissions for ICIO, 2025 edition | Model year; 2022, scaled, for 2023–2024 |
 
 <!-- END country-table -->
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::

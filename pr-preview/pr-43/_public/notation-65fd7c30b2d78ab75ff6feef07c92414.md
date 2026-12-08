@@ -26,3 +26,10 @@ In the multi-regional model, every row and column is a country–sector pair. `D
 | `A_margin` | Margin coefficients | Trade and transport margins paid to each margin sector per dollar of a commodity at producer price | \$ / \$ |
 | `φ` | Producer share of purchaser price | `1 ÷ (1 + Σ A_margin)`: converts producer-price factors to purchaser price | \$ / \$ |
 | `PI` | Price index | Each country's price index for each sector's output, in U.S. dollars: national producer prices where published, the Cornerstone price index for the U.S. (BEA's chain-type price indexes for gross output, with EIA retail prices for electricity) | index |
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::

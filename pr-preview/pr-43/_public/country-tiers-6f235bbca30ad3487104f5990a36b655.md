@@ -269,3 +269,10 @@ For the data year of each country's IO table, see [](../reference/methods-by-cou
 
 See [Validation](#validation-hub).
 :::
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::

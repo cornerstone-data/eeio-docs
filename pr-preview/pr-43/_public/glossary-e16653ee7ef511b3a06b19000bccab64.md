@@ -93,3 +93,10 @@ Structural reflection
 Territorial basis
 : Emissions accounting that counts emissions occurring within a country's borders, as national GHG inventories do.
 :::
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::
