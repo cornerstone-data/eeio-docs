@@ -62,7 +62,7 @@ Each model year uses its own year's tables, in that year's prices. The 2019 fact
 - **Balance.** All parts are balanced together so that supply equals use for every product, and inputs plus value added equal output for every industry. The totals are held to BEA's annual summary tables, which cover about 70 sectors.
 - **Make and Use form, and redefinitions.** The balanced tables are converted to Make and Use tables at producer prices. Each product's imports are spread over its buyers in proportion to what they buy. BEA's 2017 redefinitions are then applied to each year's own tables.
 
-All BEA inputs are from its 2026 annual update, released in September 2026. In 2017, BEA's benchmark year, the estimated tables closely reproduce BEA's published tables. The main exception is electricity, whose output starts from EIA's revenue in every year.
+All BEA inputs are from its 2026 annual update, released in September 2026. In 2017, BEA's benchmark year, the estimated tables closely reproduce BEA's published detailed Supply and Use tables (402 commodities by 402 industries). After balancing, the median cell differs from BEA's by 1% to 2% in each part of the tables: final demand, value added, intermediate use, domestic output, and the import, margin, and tax columns of the Supply table. Weighted by value, the difference is under 3% in each part, and each part's grand total is within 0.1% of BEA's. Balancing trades a little cell-level agreement for exact accounting identities. The main exception is electricity, whose output starts from EIA's revenue in every year.
 
 | Model year | What sets the detail beyond BEA's annual totals |
 |---|---|
@@ -73,10 +73,10 @@ All BEA inputs are from its 2026 annual update, released in September 2026. In 2
 
 **Why after redefinitions?** Many establishments make secondary products. A hotel runs a restaurant, for example, or a manufacturer does its own repair work. Redefinitions move these secondary products, and the inputs used to make them, to the industry where they are the primary product. Each industry's input recipe then describes the product it is named for more closely, which makes for cleaner emission factors.
 
-**From BEA's sectors to the common sectors.** BEA's detailed tables have 402 industries. The Cornerstone EEIO has 405 common sectors. The differences are:
+**From BEA's sectors to the common sectors.** BEA's detailed tables have 402 industries and 402 commodities. The Cornerstone EEIO has 405 common sectors. The differences are:
 
 - **Waste management** is split into seven sectors, and **aluminum** into primary aluminum and processed aluminum products.
-- **Electricity** is split into generation and delivery. Each buyer's electricity bill is divided into the electricity it uses, priced at the wholesale price, and delivery through the grid. Delivery is its own sector. Federal and state and local electric utilities are part of electricity, and public and private transit are one sector.
+- **Electricity** is split into generation and delivery. Each buyer's electricity bill is divided into the electricity it uses, priced at the wholesale price, and delivery through the grid. Delivery is its own sector. Federal and state and local government electric utilities are part of electricity generation, and state and local government passenger transit is part of transit and ground passenger transportation.
 - **Accounting rows are removed.** Scrap, noncomparable imports, the rest-of-world adjustment, and customs duties are records of the accounts, not products anyone buys. An industry that produces scrap has all its purchases and emissions charged to its main products.
 
 Published factors give one electricity factor per dollar of electricity bill. When other countries' coarser sectors are split using the U.S. structure, U.S. electricity delivery is added back into electricity, because most countries' electricity includes delivery.
