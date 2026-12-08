@@ -164,7 +164,7 @@ Start with [](reference/methods-by-country.md), which lists the data and methods
 :::{dropdown} How do I cite Cornerstone EEIO?
 For the latest version, cite:
 
-Li, M., Young, B., Tobin, B., Vendries Algarin, J., Birney, C., Maldonado, Y., Steffen, M., Cashman, S., Davis, S., Ingwersen, W., & Suh, S. (2026). Cornerstone EEIO Spend-based GHG Emission Factors (Version v1-2026) [Dataset]. Cornerstone Sustainability Data Initiative. <https://doi.org/10.5281/zenodo.23396891> [Update with the final DOI.]
+Li, M., Young, B., Tobin, B., Vendries Algarin, J., Birney, C., Maldonado, Y., Steffen, M., Cashman, S., Davis, S., Ingwersen, W., & Suh, S. (2026). Cornerstone EEIO Spend-based GHG Emission Factors (Version v1-2026) [Dataset]. Cornerstone Sustainability Data Initiative. <https://doi.org/10.5281/zenodo.24951731>
 
 To cite a specific release, give its version and release date, for example Cornerstone EEIO v1-2026, released on December 8, 2026. See [](factors/whats-in-a-release.md#cover) and [](releases/index.md).
 :::

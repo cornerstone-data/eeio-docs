@@ -3,7 +3,7 @@ title: "What's in a release"
 ---
 
 :::{tip} Summary
-The Cornerstone EEIO model is released in numbered versions, each with annual data updates; see [](update-cadence.md). The emission factors are the primary data product of each release, covering 405 sectors across 148 countries, 21 regions and one global average. This page describes the emission factor workbook; how the factors are calculated is in [](calculation.md). To download the latest version, check out [Zenodo](https://zenodo.org/doi/10.5281/zenodo.23396891).
+The Cornerstone EEIO model is released in numbered versions, each with annual data updates; see [](update-cadence.md). The emission factors are the primary data product of each release, covering 405 sectors across 148 countries, 21 regions and one global average. This page describes the emission factor workbook; how the factors are calculated is in [](calculation.md). To download the latest version, check out [Zenodo](https://zenodo.org/doi/10.5281/zenodo.24951731).
 :::
 
 ## The release

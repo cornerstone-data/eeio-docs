@@ -3,7 +3,7 @@ title: Releases
 ---
 
 :::{tip} Summary
-Each Cornerstone EEIO release is a version of the model together with the data products published from it. For Cornerstone EEIO v1-2026, the primary data product is the set of spend-based GHG emission factors. This page lists each release, the data products it publishes, and its release note and change log. Download the data from [Zenodo](https://zenodo.org/doi/10.5281/zenodo.23396891).
+Each Cornerstone EEIO release is a version of the model together with the data products published from it. For Cornerstone EEIO v1-2026, the primary data product is the set of spend-based GHG emission factors. This page lists each release, the data products it publishes, and its release note and change log. Download the data from [Zenodo](https://zenodo.org/doi/10.5281/zenodo.24951731).
 :::
 
 ## The model and its data products
