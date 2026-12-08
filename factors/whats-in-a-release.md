@@ -3,12 +3,12 @@ title: "What's in a release"
 ---
 
 :::{tip} Summary
-The Cornerstone EEIO model is updated annually and versioned with the year of the release, so Cornerstone EEIO 2026 is released in 2026 and the 2027 version will be released in 2027. Every year, the releases will be publicly available in October. The emission factors are the primary data product of each release, covering 405 sectors across 148 countries, 21 regions and one global average. This page describes the emission factor workbook; how the factors are calculated is in [](calculation.md). To download the latest version, check out [Zenodo](https://zenodo.org/doi/10.5281/zenodo.23396891).
+The Cornerstone EEIO model is released in numbered versions, each with annual data updates; see [](update-cadence.md). The emission factors are the primary data product of each release, covering 405 sectors across 148 countries, 21 regions and one global average. This page describes the emission factor workbook; how the factors are calculated is in [](calculation.md). To download the latest version, check out [Zenodo](https://zenodo.org/doi/10.5281/zenodo.24951731).
 :::
 
 ## The release
 
-The 2026-rc emission factors are published as one Excel workbook that contains: a cover, a data dictionary, a producer-price tab and a purchaser-price tab for each year the data is available for, and five auxiliary tabs.
+The Cornerstone EEIO emission factors are published as one Excel workbook that contains: a cover, a data dictionary, a producer-price tab and a purchaser-price tab for each year the data is available for, and five auxiliary tabs.
 
 ### Cover
 
@@ -57,13 +57,11 @@ The data dictionary and five other tabs support the data tabs. The data dictiona
 | Sector Descriptions | The 405 sectors with their Code, Name and Description. Cornerstone recommends using this description to map spend categories to emission factors. |
 | Locations | Every location used in the model, with the columns Location, Location Name, Region, Region Name and Has Country EFs (whether the location has its own country factors). It lists 249 locations, 148 of which have country factors. |
 
-## Update cadence
-
-The Cornerstone EEIO follows an annual update cycle. Every year we release a version named after the release year, so Cornerstone 2027 will be released in 2027. Releases are publicly available every October so companies can plan accordingly. Cornerstone EEIO 2026 will stay methodologically stable for at least the next five years, giving companies a consistent basis to rebaseline and set new targets.
+Read more about the update cadence of the model, including how long each version is supported, in [](update-cadence.md).
 
 +++
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026
 :::

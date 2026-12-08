@@ -1,1 +1,1 @@
-Documentation for the Cornerstone EEIO model, from the [Cornerstone Sustainability Data Initiative](https://cornerstonedata.org). [Share feedback on 2026-rc](https://github.com/orgs/cornerstone-data/discussions/7).
+Documentation for the Cornerstone EEIO model, from the [Cornerstone Sustainability Data Initiative](https://cornerstonedata.org). [Share feedback on v1-2026-rc](https://github.com/orgs/cornerstone-data/discussions/7).

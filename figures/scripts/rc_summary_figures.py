@@ -3,20 +3,20 @@
 Redrawn from the Doc "Change log" working draft so they read cleanly in the text: white background,
 no title and no source line on the image (those live in the figure caption).
 
-- summary-vs-useeio.png: US emission factor, USEEIO v1.4 to Cornerstone 2026, split into data updates
+- rc-summary-vs-useeio.png: US emission factor, USEEIO v1.4 to Cornerstone 2026, split into data updates
   and methodology changes (+0.4% and -1.2%; 0.2474 to 0.2454, -0.8% net).
-- summary-vs-ceda.png: global emission factor, CEDA 2025 to Cornerstone 2026 (+5.8% and -27.5%;
+- rc-summary-vs-ceda.png: global emission factor, CEDA 2025 to Cornerstone 2026 (+5.8% and -27.5%;
   0.6942 to 0.5324, -23.3% net). The methodology bar is drawn to the stated end value.
-- company-footprint-change-ceda.png: the same histogram against CEDA (median -14.0%); bar heights read
+- rc-company-footprint-change-ceda.png: the same histogram against CEDA (median -14.0%); bar heights read
   off the draft, so approximate.
-- drivers-vs-ceda.png: the drivers of the change against CEDA (percentages from the draft; the steps sum
+- rc-drivers-vs-ceda.png: the drivers of the change against CEDA (percentages from the draft; the steps sum
   to -23.2% against the -23.3% net, and the last step is drawn to land on the end value).
-- company-footprint-change.png: distribution of the change in the footprint of 400 corporate
+- rc-company-footprint-change.png: distribution of the change in the footprint of 400 corporate
   footprints against USEEIO (median -1.3%). Bar heights are relative and were read off the draft's
   histogram, so they are approximate; the y-axis is not labelled.
-- drivers-vs-useeio.png: the drivers of the change against USEEIO (percentages from the draft). The
+- rc-drivers-vs-useeio.png: the drivers of the change against USEEIO (percentages from the draft). The
   steps do not sum to the net change stated in the draft; the last step is not forced to land on it.
-- cement-ef.png: cement emission factor, USEEIO vs Cornerstone (4.35 and 5.21, values from the draft).
+- rc-cement-ef.png: cement emission factor, USEEIO vs Cornerstone (4.35 and 5.21, values from the draft).
 
 Run from the repo root (needs matplotlib):
     uv run --with matplotlib python figures/scripts/rc_summary_figures.py
@@ -141,7 +141,7 @@ def drivers_useeio():
              ("Nowcasting &\nfacility reported\ndata", -5.8, METHOD, 2), ("Trade\nimpact", 8.6, METHOD, 3),
              ("Benchmark-\ninformed\nimprovements", 0.2, METHOD, None)]
     bands = ((0.5, 3.5, "US MODEL", "#F1EEE8"), (3.5, 5.5, "GLOBAL MODEL (US PORTION)", "#E8EEEE"))
-    drivers("drivers-vs-useeio.png", "Baseline\nUSEEIO v1.4", 0.2474, 0.2454, "−0.8%", steps, bands, (0.215, 0.262))
+    drivers("rc-drivers-vs-useeio.png", "Baseline\nUSEEIO v1.4", 0.2474, 0.2454, "−0.8%", steps, bands, (0.215, 0.262))
 
 
 def drivers_ceda():
@@ -151,7 +151,7 @@ def drivers_ceda():
              ("Europe & other\nglobal data", -1.8, DATA, 2), ("ABSR", -11.0, METHOD, 3),
              ("Benchmark-\ninformed\nimprovements", -17.2, METHOD, 4)]
     bands = ((0.5, 3.5, "US MODEL", "#F1EEE8"), (3.5, 9.5, "GLOBAL MODEL", "#E8EEEE"))
-    drivers("drivers-vs-ceda.png", "Baseline\nCEDA 2025", 0.6942, 0.5324, "−23.3%", steps, bands, (0.50, 0.80), 8.5, force_last=True)
+    drivers("rc-drivers-vs-ceda.png", "Baseline\nCEDA 2025", 0.6942, 0.5324, "−23.3%", steps, bands, (0.50, 0.80), 8.5, force_last=True)
 
 
 def cement():
@@ -166,18 +166,18 @@ def cement():
     ax.spines["left"].set_color("#B4B2A9"); ax.set_xticks([]); ax.tick_params(axis="y", length=0)
     ax.set_xlabel("kg CO$_2$e per USD", color=MUTED, fontsize=9.5, loc="left")
     fig.tight_layout()
-    fig.savefig(OUT / "cement-ef.png", facecolor="white")
+    fig.savefig(OUT / "rc-cement-ef.png", facecolor="white")
     plt.close(fig)
 
 
-summary("summary-vs-useeio.png", "USEEIO\nv1.4 (US)", 0.2474, [("Data\nupdates", 0.4, DATA), ("Methodology\nchanges", -1.2, METHOD)], 0.2454, "−0.8%")
-summary("summary-vs-ceda.png", "CEDA\n2025", 0.6942, [("Data\nupdates", 5.8, DATA), ("Methodology\nchanges", -27.5, METHOD)], 0.5324, "−23.3%")
-histogram("company-footprint-change.png", -1.3,
+summary("rc-summary-vs-useeio.png", "USEEIO\nv1.4 (US)", 0.2474, [("Data\nupdates", 0.4, DATA), ("Methodology\nchanges", -1.2, METHOD)], 0.2454, "−0.8%")
+summary("rc-summary-vs-ceda.png", "CEDA\n2025", 0.6942, [("Data\nupdates", 5.8, DATA), ("Methodology\nchanges", -27.5, METHOD)], 0.5324, "−23.3%")
+histogram("rc-company-footprint-change.png", -1.3,
           [(-16.3, 16), (-13.9, 19), (-11.3, 52), (-8.9, 93), (-6.2, 111), (-3.8, 100), (-1.5, 272), (1.2, 152),
            (3.6, 55), (6.2, 31), (8.6, 16), (11.3, 16), (13.7, 13), (16.0, 7), (18.7, 10)],
           [(-48.9, 1), (-33.8, 1), (-28.8, 4), (-24.0, 4), (-21.4, 7), (21.1, 4), (23.6, 7), (31.3, 1), (36.2, 1),
            (38.7, 1), (43.8, 1), (46.3, 1), (68.8, 1), (76.3, 1)], -4, 300, 330)
-histogram("company-footprint-change-ceda.png", -14.0,
+histogram("rc-company-footprint-change-ceda.png", -14.0,
           [(-18.7, 231), (-16.3, 244), (-11.5, 211), (-9.0, 184), (-6.5, 184), (-4.0, 132), (-1.4, 310),
            (1.2, 5), (6.0, 5), (8.5, 5)],
           [(-38.8, 19), (-36.5, 12), (-34.2, 12), (-31.4, 19), (-28.9, 72), (-26.6, 98), (-24.0, 164), (-21.5, 164)],
