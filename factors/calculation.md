@@ -8,7 +8,7 @@ The emission factors are the model's total emission factors (`N`): the CO₂e em
 
 :::{figure} ../figures/diagrams/ef-pipeline.svg
 :label: fig-ef-pipeline
-:alt: D and B, in CO2e, and L feed step 1. Step 1 calculates the total emission factors, M equals B times L by gas and N equals D times L in total. Step 2 forms regional averages and fills gaps. Step 3 re-prices to each year, 2024, 2025 and 2026, giving the producer-price factors. Step 4 multiplies by phi, the producer share of the purchaser price, giving the purchaser-price factors. Notes say steps 1 and 2 are in 2024 U.S. dollars at producer price, step 3 uses U.S. price indexes, step 4 uses U.S. trade and transport margins, and margin emissions are published separately.
+:alt: D and B, in CO2e, and L feed step 1. Step 1 calculates the total emission factors, M equals B times L by gas and N equals D times L in total. Step 2 forms regional averages and fills gaps. Step 3 re-prices to each year, 2024, 2025 and 2026, giving the producer-price factors. Step 4 multiplies by phi, the producer share of the purchaser price, giving the purchaser-price factors. Notes say steps 1 and 2 are in 2024 U.S. dollars at producer price, step 3 uses each country's own price index, step 4 uses U.S. trade and transport margins, and margin emissions are published separately.
 From the model matrices to the published factors. The base calculation is in 2024 dollars; each year's factors are re-priced from it. `φ` is the producer share of the purchaser price.
 :::
 
@@ -29,7 +29,7 @@ The direct emission factors `D` are part of the model but are not published as a
 
 ## Tier 3 countries
 
-The 83 Tier 3 countries are not part of the multi-region table, so their factors are calculated one country at a time, from the proxy table and proxy emissions described in [](../io/country-tiers.md#tier-3-proxy-tables) and [](../ee/country-tiers.md#tier-3-proxy-emissions). Each country's domestic inputs carry its own direct emission intensities through its domestic total requirements, `(I − Adom)⁻¹`. Its imported inputs carry China's total emission factors from the multi-region table. The two parts are added to give the country's `M`.
+The 83 Tier 3 countries are not part of the multi-region table, so their factors are calculated one country at a time, from the proxy table and proxy emissions described in [](../io/country-tiers.md#tier-3-proxy-tables) and [](../ee/country-tiers.md#tier-3-proxy-emissions). Each country's domestic inputs carry its own direct emission intensities through its domestic total requirements, `(I − Adom)⁻¹`. Its imported inputs carry the total emission factors of the countries it imports them from: each imported product takes the country's import origins in BACI trade data [@gaulierBACIInternationalTrade2010] over the multi-region table's countries and rest of world, and products BACI does not cover take the country's import origins for all goods. The two parts are added to give the country's `M`.
 
 ## Regional and global averages
 
@@ -46,15 +46,15 @@ A few country–sector combinations have a total factor of exactly zero, because
 (reporting-years)=
 ## From the base year to each reporting year
 
-Every source in the model is first brought to 2024 dollars: values are converted to U.S. dollars at the data year's exchange rate and re-priced to 2024 with a U.S. price index (see [](../io/country-tiers.md)). The model therefore produces 2024 factors, per 2024 dollar.
+The model is built for each year from 2017 to 2024, and each model year's factors are per dollar of that year. Every source is converted to U.S. dollars at the data year's exchange rate and moved to the model year with each country's own price index (see [](../io/country-tiers.md#prices-and-exchange-rates)).
 
-The factors for 2025 and 2026 are re-priced from the 2024 factors, sector by sector:
+There is no model for 2025 or 2026. Their factors are re-priced from the 2024 factors, country by country and sector by sector:
 
 `N_t = N_2024 × PI(2024) ÷ PI(t)`
 
 where `PI` is the sector's price index and `t` is the year. When a sector's prices rise, each dollar buys less of its output, so the factor per dollar falls. The emissions behind the factors are the same; only the dollar they are expressed in changes. Each year's factors are therefore in current dollars of that year.
 
-The price index is the U.S. Bureau of Economic Analysis chain-type price index for gross output by industry (2017 = 100), mapped to the 405 sectors. The 2026 value is the average of the quarters published at the time of the release. Sectors without their own index keep a constant price. The same U.S. index is applied to every country, region and the global average.
+Each country uses its own price index, the one that moves its tables between model years, in U.S. dollars. For 2025 it is that index's 2025 value. For 2026, which the index does not reach, each country's 2025 level moves by its consumer price inflation forecast in the IMF World Economic Outlook [@imfWorldEconomicOutlook2026] and by its exchange rate against the dollar, the year-to-date mean from Open Exchange Rates [@oxrExchangeRates2026]. The United States uses the Cornerstone price index, the BEA price index for gross output by industry with EIA retail electricity prices, whose 2026 value is the mean of the quarters published at the time of the release; Iran and Lebanon also use it. Regional and global averages are formed from the re-priced country factors, weighted by output in the same year's dollars.
 
 (purchaser-price)=
 ## From producer to purchaser price
@@ -65,7 +65,7 @@ A purchaser pays more than the producer receives: wholesale, retail and transpor
 
 Here `A_margin` holds the margins paid on each commodity, in dollars of margin per dollar of the commodity at producer price, one row per margin sector, and `φ` is the producer share of the purchaser price.
 
-- **Margins come from the U.S.** `A_margin` is built from U.S. margin data, on the industry-average margins paid by industries and business investment. The same `φ` is applied to every country, region and the global average (see the [key assumptions](../io/country-tiers.md#currency) for the IO tables).
+- **Margins come from the U.S.** `A_margin` is built from U.S. margin data, on the industry-average margins paid by industries and business investment. The same `φ` is applied to every country, region and the global average (see the [key assumptions](../io/country-tiers.md#prices-and-exchange-rates) for the IO tables).
 - **Services and electricity have `φ = 1`.** They carry no trade margins, so their producer- and purchaser-price factors are the same.
 - **Each year has its own `φ`.** The margin coefficients are re-priced to each year with the price indexes of the margin sector and of the commodity, so `φ` changes slightly from year to year.
 
@@ -83,11 +83,11 @@ Published factors are rounded to three significant figures. Total GHGs is rounde
 - **Why we make it:** Input-output tables and emissions data for 2025 and 2026 are not yet available for any country.
 - **How it affects results:** Real changes after 2024, such as a cleaner electricity grid or a shift in where inputs are bought, are not captured in the 2025 and 2026 factors.
 
-**One U.S. price index for every country**
+**2026 prices are projected**
 
-- **Assumption:** Each sector's U.S. price change applies to that sector in every country.
-- **Why we make it:** Consistent sector-level price indexes in U.S. dollars are not available for every country and year.
-- **How it affects results:** Where prices in a country moved differently from U.S. prices, or its exchange rate against the dollar changed, its factors for 2025 and 2026 could be too high or too low.
+- **Assumption:** In 2026, every sector in a country follows the country's forecast consumer price inflation and its exchange rate to date.
+- **Why we make it:** Sector price indexes for 2026 are not yet published outside the United States.
+- **How it affects results:** Where a sector's prices move differently from the country's consumer prices in 2026, such as fuels or metals, its 2026 factor is too high or too low. The 2026 factors will be revised when the next release adds that year's prices.
 
 **U.S. margins in purchaser prices**
 
