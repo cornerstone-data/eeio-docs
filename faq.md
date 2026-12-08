@@ -58,7 +58,7 @@ Yes. The new release is different from Open CEDA and from the USEEIO Supply Chai
 :::{dropdown} How much will my footprint change?
 It depends on which sectors and countries your spend falls in.
 
-- **Coming from CEDA 2025:** production-weighted factors for the 65 published countries fall by 16.4%. In a sample of 400 corporate footprints, the median company sees a 14% decrease. [TO UPDATE: median from the v1-2026-rc.]
+- **Coming from CEDA 2025:** production-weighted factors for the 65 published countries fall by 16.4%. In a sample of 400 corporate footprints, the median company sees a 12% decrease.
 - **Coming from the USEEIO Supply Chain GHG Emission Factors v1.4:** US production-weighted factors rise by 2.9%. In the same sample, the median company sees a 1.3% decrease. [TO UPDATE: median from the v1-2026-rc.]
 
 A small median can hide large moves in individual sectors, in both directions. See [](releases/2026.md#how-do-the-emission-factors-change), [](releases/summary-ceda-v1-2026.md) and [](releases/summary-useeio-v1-2026.md).

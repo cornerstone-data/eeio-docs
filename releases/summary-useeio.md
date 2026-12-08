@@ -40,7 +40,7 @@ Three changes drive ~95% of the impact: model reconciliation, nowcasting and fac
 
 ### Model reconciliation
 
-The USEEIO and CEDA teams reviewed 18 differences between the two models for the US. For each, they adopted one model's approach or proposed an improvement. The differences can be categorized into 3 types: sectors schema, treatment of economic data and GHG attribution. For details on the differences, see the [model reconciliation section](#change-log-model-reconciliation) of the change log.
+The USEEIO and CEDA teams reviewed 17 differences between the two models for the US. For each, they adopted one model's approach or proposed an improvement. The differences can be categorized into 3 types: sectors schema, treatment of economic data and GHG attribution. For details on the differences, see the [model reconciliation section](#change-log-model-reconciliation) of the change log.
 
 One example of these differences is using the BEA after redefinition input output tables instead of the before redefinition tables. A detailed explanation of why this is the approach can be found on GitHub [here](https://github.com/cornerstone-data/methods/discussions/3).
 
@@ -62,7 +62,7 @@ Cornerstone EEIO also uses facility-level reported emissions data from the US EP
 
 USEEIO treated the US as a closed economy: every product used in the US was assumed to be made in the US. Cornerstone uses trade data to model each import in the country that produced it. Many imports come from more emissions-intensive economies such as China and India, so US factors tend to rise by 10 to 30% on average. This is the main upward pressure and the main reason for the change for USEEIO users.
 
-One example is light trucks and utility vehicles. The US factor rises by ~24%, mostly because many of their components are now modeled as imports from the countries that make them. Public data suggests that about 60% of the components of a US-assembled light truck are imported, with Mexico the largest source, followed by Europe and Canada (see {numref}`us-parts-imports`).
+One example is light trucks and utility vehicles. The US factor rises by ~50%, mostly because many of their components are now modeled as imports from the countries that make them. Public data suggests that about 60% of the components of a US-assembled light truck are imported, with Mexico the largest source, followed by Europe and Canada (see {numref}`us-parts-imports`).
 
 :::{figure} ../images/rc-us-parts-imports.png
 :label: us-parts-imports

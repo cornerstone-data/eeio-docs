@@ -57,19 +57,19 @@ with open(ROOT / "data" / "v1_2026_useeio_levels.csv") as f:
     US = {r["run"]: float(r["N_usa"]) for r in csv.DictReader(f)}
 N_USA = {k: float(ROWS[k]["N_usa"]) for k in ORDER}
 USEEIO = US["useeio_v1_4"]
-US_BENCHMARK = sum(N_USA[b] - N_USA[a] for a, b in [("v07_g5", "v07_g6"), ("g6", "g7"), ("g7", "g8")])
+US_BENCHMARK = sum(N_USA[b] - N_USA[a] for a, b in [("v07_g5", "v07_g6")])  # benchmark adjustments only; the electricity split and international transport sit in Trade impact
 USEEIO_BARS = [
     ("Model\nreconciliation", US["g1"] - USEEIO, "m"),
     ("US data", US["g2"] - US["g1"], "d"),
     ("Nowcasting and\nfacility reported\ndata", US["g4"] - US["g2"], "m"),
     ("Trade impact", N_USA["g12"] - US["g4"] - US_BENCHMARK, "m"),
-    ("Benchmark\ninformed\nimprovements", US_BENCHMARK, "m"),
+    ("Sector-specific and\nbenchmark informed\nimprovements", US_BENCHMARK, "m"),
 ]
 
 # Buckets. The RC chart uses the CEDA chart's buckets; ABSR has no bar there because it came before the RC.
 RC_BARS = [
     ("Model\nreconciliation", ["g10", "g12"], "m"),
-    ("Data updates\n(US and non-US)", ["g2", "g3", "g5", "g6", "g11"], "d"),
+    ("Global data\nupdates", ["g2", "g3", "g5", "g6", "g11"], "d"),
     ("Bug fixes", ["g1", "g9"], "m"),
     ("Price indexes\nand FX", ["g4"], "m"),
     ("Sector-specific and\nbenchmark informed\nimprovements", ["g7", "g8"], "m"),
@@ -77,7 +77,7 @@ RC_BARS = [
 assert sorted(s for _, steps, _ in RC_BARS for s in steps) == sorted(f"g{i}" for i in range(1, 13)), "RC_BARS"
 CEDA_BARS = [
     ("Model\nreconciliation", ["u2", "u4", "u5", "v07_g0", "g10", "g12"], "m"),
-    ("Data updates\n(US and non-US)", ["u3", "v07_g2", "v07_g3", "v07_g4", "rc1", "g2", "g3", "g5", "g6", "g11"], "d"),
+    ("Global data\nupdates", ["u3", "v07_g2", "v07_g3", "v07_g4", "rc1", "g2", "g3", "g5", "g6", "g11"], "d"),
     ("Bug fixes", ["v07_g1", "g1", "g9"], "m"),
     ("ABSR", ["v07_g5"], "m"),
     ("Price indexes\nand FX", ["g4"], "m"),
@@ -91,7 +91,7 @@ def bars_of(spec):
     return [(label, sum(STEP[s] for s in steps), kind) for label, steps, kind in spec]
 
 
-def waterfall(path, start_label, start, bars, ylim, size, show_pct, bands=(), ylabel=None):
+def waterfall(path, start_label, start, bars, ylim, size, show_pct, bands=(), ylabel=None, transparent=True):
     """Anchor bar, one floating bar per bucket, closing bar, dashed connectors.
 
     bands: (label, first bar, last bar) shaded behind the floating bars, numbered from 1.
@@ -136,7 +136,7 @@ def waterfall(path, start_label, start, bars, ylim, size, show_pct, bands=(), yl
     where = {"loc": "lower right", "bbox_to_anchor": (1, 1.0)} if bands else {"loc": "upper left"}
     ax.legend(handles=handles, ncol=len(handles), frameon=False, fontsize=10, labelcolor=INK, **where)
     fig.tight_layout()
-    fig.savefig(OUT / path, facecolor="white", bbox_inches="tight")
+    fig.savefig(OUT / path, transparent=True, bbox_inches="tight") if transparent else fig.savefig(OUT / path, transparent=True, bbox_inches="tight")
     plt.close(fig)
     print(path, f"{start:.4f} -> {end:.4f}", [(lab.replace("\n", " "), round(v, 4)) for lab, v, _ in bars])
 
@@ -146,7 +146,7 @@ def summary():
     by_kind = {}
     for _, v, kind in bars_of(CEDA_BARS):
         by_kind[kind] = by_kind.get(kind, 0.0) + v
-    bars = [("Data\nupdates", by_kind["d"], "d"), ("Methodology changes\nand fixes", by_kind["m"], "m")]
+    bars = [("Data\nupdates", by_kind["d"], "d"), ("Methodology\nchanges", by_kind["m"], "m")]
     waterfall("summary-vs-ceda-v1-2026.png", "CEDA\n2025", CEDA, bars, (0.50, 0.77), (7, 4.8), True)
 
 
@@ -199,7 +199,7 @@ def rc_to_final():
     ax.legend(handles, ["Data update", "Methodology"], loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=2,
               frameon=False, fontsize=10, labelcolor=INK, borderaxespad=0.2)
     fig.tight_layout()
-    fig.savefig(OUT / "rc-to-final-v1-2026.png", facecolor="white", bbox_inches="tight")
+    fig.savefig(OUT / "rc-to-final-v1-2026.png", transparent=True, bbox_inches="tight")
     plt.close(fig)
     print("data source improvements bucket:", bucket)
 
@@ -213,13 +213,13 @@ waterfall("summary-vs-useeio-v1-2026.png", "Baseline\nUSEEIO v1.4", USEEIO,
           [("Data\nupdates", US_KIND["d"], "d"), ("Methodology\nchanges", US_KIND["m"], "m")],
           (0.215, 0.262), (7, 4.8), True, ylabel=US_LABEL)
 waterfall("drivers-vs-ceda-v1-2026.png", "CEDA\n2025", CEDA, bars_of(CEDA_BARS), (0.50, 0.77), (11, 5.4), True)
-waterfall("rc-to-final-global-v1-2026.png", "v1-2026-rc", START_RC, bars_of(RC_BARS), (0.50, 0.59), (10, 5.2), False)
+waterfall("rc-to-final-global-v1-2026.png", "v1-2026-rc", START_RC, bars_of(RC_BARS), (0.50, 0.59), (10, 5.2), False, transparent=True)
 rc_to_final()
 
 
 def factor_comparison():
     """The two summary charts side by side, for the release page."""
-    panels = [("Against CEDA 2025 (65 published countries)", "summary-vs-ceda-v1-2026.png"),
+    panels = [("Against CEDA (Global)", "summary-vs-ceda-v1-2026.png"),
               ("Against USEEIO v1.4 (US)", "summary-vs-useeio-v1-2026.png")]
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.4), dpi=300)
     for ax, (title, name) in zip(axes, panels):
@@ -227,9 +227,30 @@ def factor_comparison():
         ax.set_title(title, color=INK, fontsize=12, loc="left")
         ax.axis("off")
     fig.tight_layout()
-    fig.savefig(OUT / "factor-comparison-v1-2026.png", facecolor="white", bbox_inches="tight")
+    fig.savefig(OUT / "factor-comparison-v1-2026.png", transparent=True, bbox_inches="tight")
     plt.close(fig)
     print("factor-comparison-v1-2026.png")
 
 
 factor_comparison()
+
+
+def cement():
+    """Cement sector emission factor, USEEIO v1.4 and Cornerstone EEIO v1-2026 (2024 producer price, kg CO2e per USD)."""
+    fig, ax = plt.subplots(figsize=(6.2, 2.0), dpi=200)
+    for y, (label, v, colour, bold) in enumerate((("USEEIO", 4.35, BASE, False), ("Cornerstone", 5.27, "#0F6E56", True))):
+        ax.barh(y, v, color=colour, height=0.5)
+        ax.text(v + 0.08, y, f"{v:.2f}", va="center", color=INK, fontweight="medium" if bold else "normal")
+    ax.set_yticks([0, 1]); ax.set_yticklabels(["USEEIO", "Cornerstone"], color=INK)
+    ax.invert_yaxis(); ax.set_xlim(0, 6.2)
+    for s in ("top", "right", "bottom"):
+        ax.spines[s].set_visible(False)
+    ax.spines["left"].set_color("#B4B2A9"); ax.set_xticks([]); ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("kg CO$_2$e per USD", color=MUTED, fontsize=9.5, loc="left")
+    fig.tight_layout()
+    fig.savefig(OUT / "cement-ef-v1-2026.png", transparent=True)
+    plt.close(fig)
+    print("cement-ef-v1-2026.png", f"delta {5.27 / 4.35 - 1:+.1%}")
+
+
+cement()
