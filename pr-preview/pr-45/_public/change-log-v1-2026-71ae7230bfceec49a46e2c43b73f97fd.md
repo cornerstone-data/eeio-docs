@@ -62,7 +62,8 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
     - USEEIO and CEDA teams reviewed 17 differences between the models for the US and either adopted one of the model's approaches or proposed an improvement. The differences can be categorized into 3 types: sectors schema, treatment of economic data and GHG attribution. For details on the differences, see the [model reconciliation section](#change-log-v1-2026-model-reconciliation) below.
     - Rebuilt the rest of the world from its own input-output tables, and scaled gross output and final demand from each country's IO data year to 2024.
   -
-    - **vs. CEDA and RC:** Model reconciliation
+    - **vs. CEDA:** Model reconciliation
+    - **vs. RC:** Global reconciliation
     - **vs. USEEIO:** Model reconciliation
 * - Methodology improvements
   - Auto-balancing structural reflection (ABSR)
@@ -78,7 +79,8 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
     - Estimated detailed US IO tables for 2017 to 2024 in the BEA format. The estimates start from the BEA 2017 benchmark tables, are anchored to BEA's annual summary tables, and use other primary sources.
     - Combined facility reported data (EPA GHGRP) with survey data (EIA MECS) to allocate the combustion emissions of manufacturing sectors. Facility data leads where its coverage is high.
   -
-    - **vs. CEDA and RC:** Model reconciliation
+    - **vs. CEDA:** Model reconciliation
+    - **vs. RC:** Global reconciliation
     - **vs. USEEIO:** Nowcasting and facility reported data
 * - Methodology improvements
   - Bug fixes
@@ -123,7 +125,8 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
     - Removed import duties and freight and insurance charges from US imports, to match the duty-free value of foreign imports. The freight and insurance charges are not yet reassigned to transport sectors.
     - Removed the customs duties sector (4200ID) from the schema, because it is a valuation row, not a product.
   -
-    - **vs. CEDA and RC:** Model reconciliation
+    - **vs. CEDA:** Model reconciliation
+    - **vs. RC:** Global reconciliation
     - **vs. USEEIO:** Trade impact
 ```
 
