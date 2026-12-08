@@ -49,7 +49,7 @@ These are the sources they are built from.
 
 | Source | Used for | Countries/tier | Edition or vintage | Data years | Citation |
 |---|---|---|---|---|---|
-| Eurostat and JRC, FIGARO inter-country supply, use and IO tables | IO tables; China's domestic and import shares; Mexico's part of the Tier 3 proxy; import origins for products BACI does not cover | 40 Tier 2 countries; China; Tier 3 | 2026 edition | 2017–2023 (2023 for 2024) | [@eurostatFIGAROEUInterCountry2026; @remondtiedrezEUInterCountrySupply2019] |
+| Eurostat and JRC, FIGARO inter-country supply, use and IO tables | IO tables; domestic/import split of China's national table; Mexico's part of the Tier 3 proxy; import origins for products BACI does not cover | 40 Tier 2 countries; China; Tier 3 | 2026 edition | 2017–2023 (2023 for 2024) | [@eurostatFIGAROEUInterCountry2026; @remondtiedrezEUInterCountrySupply2019] |
 | OECD, Inter-Country Input-Output (ICIO) tables | IO tables; rest-of-world region; Malaysia's and Tunisia's part of the Tier 3 proxy | 20 Tier 2 countries; rest of world; Tier 3 | 2025 edition | 2017–2022 (2022 for 2023 and 2024) | [@oecdInterCountryInputOutput2025] |
 | National Bureau of Statistics of China, national IO table | China's IO table | China (Tier 1) | 2023 table | 2023 (moved to other years) | [@nbsInputOutputTablesChina2023] |
 | Ministry of Internal Affairs and Communications, Input-Output Tables for Japan | Japan's IO table | Japan (Tier 1) | 2020 table | 2020 (moved to other years) | [@micInputOutputTables2024] |
