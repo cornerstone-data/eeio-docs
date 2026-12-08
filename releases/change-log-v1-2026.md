@@ -140,7 +140,7 @@ The USEEIO and the US portion of CEDA had 17 methodological differences. Corners
 | **Aluminum** ([#9](https://github.com/cornerstone-data/methods/discussions/9)) | Primary and secondary separate | Merged | **USEEIO: separate** |
 | **Home appliances** ([#24](https://github.com/cornerstone-data/methods/discussions/24)) | One sector, as BEA | Four sectors | **USEEIO: one sector** |
 | **Accounting-only commodities** ([#1](https://github.com/cornerstone-data/methods/discussions/1)) | Kept in tables (inferred) | Removed, output recalculated | **CEDA: remove** (customs duties, 4200ID, also removed) |
-| **Used and secondhand goods** ([#6](https://github.com/cornerstone-data/methods/discussions/6)) | Kept (S00402) | [TO CONFIRM] | **USEEIO: keep** |
+| **Used and secondhand goods** ([#6](https://github.com/cornerstone-data/methods/discussions/6)) | Kept (S00402) | Removed, output recalculated | **USEEIO: keep** |
 
 ### Economic data
 

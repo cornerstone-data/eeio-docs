@@ -91,9 +91,9 @@ Every country's emissions go through the same steps, once for each model year fr
 :::
 
 :::{seealso} Checks we run
-- Splitting and allocation keep each country's source totals, so its total emissions in the model match its source data in the data year.
+- Splitting and allocation keep each country's source totals, so its total emissions in the model match its source data in the data year. The exceptions are the sources that [](country-tiers.md) replaces on purpose, such as Indonesia's coal-mine methane.
 - Where a FIGARO country's power CO₂ is scaled by its own series, the rest of its CO₂ is scaled so the country's total stays on its national series.
-- U.S. totals by gas match the national inventory.
+- U.S. totals by gas match the national inventory, except for the two documented changes: power plant emissions come from eGRID, and CO₂ from international flights and shipping is added from the OECD.
 
 See [Validation](#validation-hub).
 :::

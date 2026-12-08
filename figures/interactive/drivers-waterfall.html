@@ -53,21 +53,9 @@ const D = {
            ["Europe & other<br>global data",-1.8,"d","FIGARO 2023 where available, otherwise OECD 2020."],
            ["ABSR",-11.0,"m","Auto-balanced structural reflection: same 405 sectors, balanced in money and emissions."],
            ["Benchmark-<br>informed",-17.2,"m","Fixes found by reviewing key sectors against about 1,000 third-party sources."]]
-  },
-  ceda2026: {
-    base:["CEDA<br>2025", 0.6506], end:0.5378, net:"−17.3%", lo:0.50, hi:0.73, force:true,
-    endLab:"Cornerstone EEIO<br>v1-2026", endName:"Cornerstone EEIO v1-2026",
-    note:"kg CO₂e per 2024 USD, global production-weighted average.",
-    bands:[],
-    steps:[["US nowcasting &<br>facility level data",-1.43,"m","Annual 2017–2024 US tables, the time-series update and EPA GHGRP facility-reported emissions."],
-           ["Bug<br>fixes",0.80,"m","Model fixes, farm, Census HS mapping, RoW rebuild, AR5 to AR6 conversion and UK table loading."],
-           ["Global data<br>update",8.41,"d","UK 2023 tables, BACI 2024 trade data, China 2023 input-output tables and emissions, and FIGARO 2023 where available (otherwise OECD 2020), plus updated CO₂ sources and Tier 1 CO₂ volumes."],
-           ["Country specific<br>price index<br>adjustments",1.71,"m","Methodology change."],
-           ["ABSR",-12.86,"m","Auto-balanced structural reflection: disaggregates each country's economy into the same 405 sectors and balances it in money and emissions."],
-           ["Sector specific benchmark<br>informed improvements",-13.96,"m","Electricity split, international transport and fixes found by reviewing key sectors against about 1,000 third-party sources. Sized so the total lands on the net change."]]
   }
 };
-const svg =document.getElementById("chart"), tip = document.getElementById("tip"), NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("chart"), tip = document.getElementById("tip"), NS = "http://www.w3.org/2000/svg";
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt = p => Math.abs(p) < .05 ? "~0%" : (p>0?"+":"−")+Math.abs(p).toFixed(1)+"%";
 function el(n, a, parent, txt){ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(txt!==undefined) e.textContent=txt; (parent||svg).appendChild(e); return e; }
@@ -89,7 +77,7 @@ function draw(key){
     el("line",{x1:cx(k)+bw/2,x2:cx(k+1)-bw/2,y1:y(level),y2:y(level),stroke:css("--base"),"stroke-dasharray":"3 3"}); level=nx; });
   const last=d.steps.length;
   el("line",{x1:cx(last)+bw/2,x2:cx(last+1)-bw/2,y1:y(level),y2:y(level),stroke:css("--base"),"stroke-dasharray":"3 3"});
-  cols.push({i:last+1,lo:d.lo,hi:d.end,c:"--end",top:d.end.toFixed(4)+"\n"+d.net+" net",lab:d.endLab||"Cornerstone<br>2026",tip:[d.endName||"Cornerstone 2026",d.end.toFixed(4)+" kg CO₂e per USD ("+d.net+" net)"]});
+  cols.push({i:last+1,lo:d.lo,hi:d.end,c:"--end",top:d.end.toFixed(4)+"\n"+d.net+" net",lab:"Cornerstone<br>2026",tip:["Cornerstone 2026",d.end.toFixed(4)+" kg CO₂e per USD ("+d.net+" net)"]});
   cols.forEach(c=>{ const g=el("g",{class:"col"}); const h=Math.max(y(c.lo)-y(c.hi),1.5);
     el("rect",{class:"b",x:cx(c.i)-bw/2,y:y(c.hi),width:bw,height:h,fill:css(c.c),rx:2},g);
     const col = c.c=="--data"||c.c=="--meth" ? css(c.c) : css("--ink");
@@ -101,7 +89,7 @@ function draw(key){
     g.addEventListener("mouseleave",()=>{ svg.classList.remove("hov"); g.classList.remove("on"); tip.style.opacity=0; }); });
   document.getElementById("note").textContent=d.note;
 }
-const Q = new URLSearchParams(location.search).get("d"), KEY = D[Q] ? Q : "useeio";
+const KEY = new URLSearchParams(location.search).get("d") === "ceda" ? "ceda" : "useeio";
 draw(KEY);
 addEventListener("resize", () => draw(KEY));
 </script>

@@ -23,6 +23,9 @@ project:
         - 'https://zenodo.org/records/24951731'
     - rule: doi-link-valid
       severity: ignore
+      keys:
+        - 'https://doi.org/10.5281/zenodo.24951731'
+        - '10.5281/zenodo.24951731'
   exclude:
     - README.md
     - CONTRIBUTING.md

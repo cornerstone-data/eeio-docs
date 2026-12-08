@@ -270,7 +270,7 @@ def germany():
     ax.text(62.5, 0, "~75%", ha="center", va="center", color="#0F6E56", fontweight="medium")
     ax.text(0, -0.5, "Cleaner grid", ha="left", va="top", color="#0F6E56", fontweight="medium")
     ax.text(100, -0.5, "Higher prices", ha="right", va="top", color="#3C8F77", fontweight="medium")
-    fall = 55  # the latest release (Wes); the data-derived value is round(-EX["germany_power_data_update"] * 100)
+    fall = round(-EX["germany_power_data_update"] * 100)
     ax.text(0, 0.42, f"Share of the {fall}% fall in Germany's power factor", ha="left", va="bottom", color=MUTED,
             fontsize=10)
     ax.set_xlim(0, 100); ax.set_ylim(-0.95, 0.85); ax.axis("off")

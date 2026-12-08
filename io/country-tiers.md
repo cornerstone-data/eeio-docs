@@ -3,7 +3,7 @@ title: "IO sources by country tier"
 ---
 
 :::{tip} Summary
-Countries are grouped into tiers by the IO data available for them, from the most detailed and annually updated (Tier 0) to countries with no usable published table (Tier 3). Each model year from 2017 to 2024 uses that year's tables where they are published, and scales the latest table to the model year where they are not.
+Countries are grouped into tiers by the IO data available for them, from the most detailed and annually updated (Tier 0) to countries without a table of their own in the model (Tier 3). Each model year from 2017 to 2024 uses that year's tables where they are published, and scales the latest table to the model year where they are not.
 :::
 
 :::{figure} ../figures/diagrams/country-tiers-map.svg
@@ -43,8 +43,6 @@ The model is built once for each year from 2017 to 2024. Each model year reads t
 | {term}`BACI` trade data, release V202601 | All | Model year | Model year | Model year | Model year |
 
 FIGARO publishes a table for 2024, but its emissions end in 2023. Its 2024 model year uses the 2023 table, so that each country's output and emissions come from the same year. The ICIO's 2025 edition ends in 2022.
-
-## Tier 0: Detailed, annual IO tables
 
 ## Tier 0: Detailed, annual IO tables
 
@@ -203,7 +201,7 @@ Before reflection, the U.S. generation and delivery sectors are added back toget
 
 ## Tier 3: Proxy tables
 
-The 83 countries that are in neither Tier 1 nor Tier 2 have no usable published table. They are not part of the multi-region table; their factors are calculated one country at a time.
+The 83 countries that are in neither Tier 1 nor Tier 2 do not have a table of their own in the model. They are not part of the multi-region table; their factors are calculated one country at a time. Some of them, such as Bangladesh, Egypt and Nigeria, are in the ICIO. Their ICIO tables are used only inside the rest-of-world region (see [](index.md)), not for their own factors.
 
 - **Input recipe.** All 83 share one proxy table recipe, a weighted blend of three Tier 2 economies: Mexico (30%), Malaysia (30%), and Tunisia (40%). The blend takes the three countries' input recipes from the multi-region table for the same model year, after ABSR and balancing, so it matches the recipes behind their own factors.
 - **Prices.** The proxy table is moved from the three countries' prices to each Tier 3 country's own prices, sector by sector, with the price indexes described [below](#prices-and-exchange-rates).
@@ -275,7 +273,7 @@ Coverage differs a lot between countries. Producer prices cover nearly every sec
 **Tier 3 countries share one recipe**
 
 - **Assumption:** Tier 3 countries share one proxy table input recipe. Each country differs only in its prices, its overall import share, applied equally to every sector, and its direct emission intensities, which are scaled to the country's emissions per unit of GDP, with its own electricity intensity.
-- **Why we make it:** These countries have no usable published IO table.
+- **Why we make it:** These countries do not have a table of their own in the model.
 - **How it affects results:** Differences in industry structure between Tier 3 countries are not captured. Factors for these countries carry more uncertainty than those for Tiers 0 to 2.
 :::
 
