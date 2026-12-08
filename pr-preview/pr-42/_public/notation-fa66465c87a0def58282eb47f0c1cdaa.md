@@ -31,3 +31,10 @@ In the multi-regional model, every row and column is a country–sector pair. `D
 :class: dropdown
 Team to confirm the final list and whether any others (e.g., value added, `U`/`V` tables) should be introduced (plan §2.4). To be redesigned as one visual card.
 :::
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::
