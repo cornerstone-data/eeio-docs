@@ -191,3 +191,10 @@ China's 2023 emissions are moved to each model year by sector group (see [](#chi
 
 See [Validation](#validation-hub).
 :::
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::
