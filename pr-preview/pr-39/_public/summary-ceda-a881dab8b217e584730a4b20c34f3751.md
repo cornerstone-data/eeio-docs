@@ -6,7 +6,7 @@ title: "Summary of changes vs. CEDA"
 Cornerstone EEIO v1-2026 is the continuation of CEDA 2025. For global factors, the net change is on median −23.3% in kg CO₂e per 2024 USD (production-weighted), driven by a combination of data and methodology changes.
 :::
 
-:::{figure} ../images/summary-vs-ceda.png
+:::{figure} ../images/rc-summary-vs-ceda.png
 :label: summary-vs-ceda
 :alt: Waterfall chart of the global emission factor. From CEDA 2025 at 0.6942, data updates add 5.8% and methodology changes remove 27.5%, ending at 0.5324 for Cornerstone 2026, 23.3% lower.
 :width: 80%
@@ -18,7 +18,7 @@ Cornerstone EEIO v1-2026 is the continuation of CEDA 2025. For global factors, t
 :class: dropdown
 A company's change depends on which sectors and countries its spend falls in. A small median can hide large moves in individual sectors, in both directions. From a sample of 400 corporate footprints, the median company will experience a decrease of 14%.
 
-:::{figure} ../images/company-footprint-change-ceda.png
+:::{figure} ../images/rc-company-footprint-change-ceda.png
 :label: company-footprint-change-ceda
 :alt: Histogram of the change in the footprint of 400 companies against CEDA. Nearly all companies decrease, mostly between 0% and 40%, with a median of a 14% decrease. A few companies change by less than 1% or increase slightly.
 :width: 90%
