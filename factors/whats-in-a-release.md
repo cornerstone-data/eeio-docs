@@ -3,12 +3,12 @@ title: "What's in a release"
 ---
 
 :::{tip} Summary
-The Cornerstone EEIO model is released in numbered versions, each with annual data updates; see [](update-cadence.md). The emission factors are the primary data product of each release, covering 405 sectors across 148 countries, 21 regions and one global average. This page describes the emission factor workbook; how the factors are calculated is in [](calculation.md). To download the latest version, check out [Zenodo](https://zenodo.org/doi/10.5281/zenodo.24951731).
+The Cornerstone EEIO model is released in numbered versions, each with annual data updates; see [](update-cadence.md). The emission factors are the primary data product of each release, covering 405 sectors across 148 countries, 21 regions and one global average. This page describes the emission factor workbook and the separate US margins factors; how the factors are calculated is in [](calculation.md). To download the latest version, check out [Zenodo](https://zenodo.org/doi/10.5281/zenodo.24951731).
 :::
 
-## The release
+## Spend-based Emission Factors
 
-The Cornerstone EEIO emission factors are published as one Excel workbook that contains: a cover, a data dictionary, a producer-price tab and a purchaser-price tab for each year the data is available for, and five auxiliary tabs.
+The Cornerstone EEIO emission factors are published in two Excel workbooks: the main emission factors, and the [US margins factors](#us-margins-factors). The main workbook contains: a cover, a data dictionary, a producer-price tab and a purchaser-price tab for each year the data is available for, and five auxiliary tabs.
 
 ### Cover
 
@@ -56,6 +56,15 @@ The data dictionary and five other tabs support the data tabs. The data dictiona
 | NAICS to Cornerstone mapping | The correspondence between NAICS 2017 codes and Cornerstone codes, with the columns NAICS 2017 Code, NAICS Name, Cornerstone Code, Cornerstone Name and Weight. When a NAICS industry is split across several Cornerstone codes, the weights show each share and add up to 1. |
 | Sector Descriptions | The 405 sectors with their Code, Name and Description. Cornerstone recommends using this description to map spend categories to emission factors. |
 | Locations | Every location used in the model, with the columns Location, Location Name, Region, Region Name and Has Country EFs (whether the location has its own country factors). It lists 249 locations, 148 of which have country factors. |
+
+(us-margins-factors)=
+### US margins factors
+
+Margin factors are published in their own workbook, separate from the main one. They give the gate-to-shelf emissions of the wholesale, retail and transportation services that deliver a good to its buyer, in kg CO₂e per USD at purchaser price. They cover U.S. commodities only, for each year from 2017 to 2026.
+
+The workbook has a cover, a data dictionary and one `{YEAR}PUR` tab per year. Each row is one U.S. commodity, with its total margin factor and the wholesale, retail and transportation parts.
+
+A margin factor can be added to the U.S. purchaser-price factor for the same good and year. Do not add it to a producer-price factor, or when you count transport and distribution separately. See [](margins.md) for the columns and the method.
 
 Read more about the update cadence of the model, including how long each version is supported, in [](update-cadence.md).
 
