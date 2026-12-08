@@ -78,6 +78,7 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
   -
     - Removed import duties and freight and insurance charges from US imports, to match the duty-free value of foreign imports. The freight and insurance charges are not yet reassigned to transport sectors.
     - Removed the customs duties sector (4200ID) from the schema, because it is a valuation row, not a product.
+```
 
 (change-log-v1-2026-model-reconciliation)=
 ## Model reconciliation
