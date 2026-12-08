@@ -44,14 +44,6 @@ Cornerstone adopts the most recent economic data released by the Chinese Nationa
 
 For example, China's battery factor rises by ~30% driven by a change in the composition of battery production in China. From 2020 to 2023, battery production more than tripled, but more importantly it shifted to require more lithium-ion and less lead-acid as inputs. This is because the majority of the market growth in batteries is in EVs and grid storage, which require lithium-ion. Lithium-ion needs lithium chemicals and power-hungry cell factories, being more carbon intensive per dollar than lead-acid batteries, driving the emission factor up.
 
-:::{figure} ../images/rc-china-battery.png
-:label: summary-china-battery
-:alt: Stacked bar chart of China battery production. In 2020, output was 382 GWh, mostly lead-acid. In 2023, output was 1,183 GWh, mostly lithium-ion.
-:width: 65%
-
-**China battery production, 2020 and 2023.** Output in GWh. The split by battery type is approximate. Sources: NBS input-output tables 2020 and 2023; MIIT; China lead-acid battery industry statistics.
-:::
-
 ### New data for Europe
 
 Cornerstone adopts the most recent release of FIGARO, Eurostat's official input-output and emissions dataset. FIGARO is more granular than the OECD dataset for Europe, is available as a time series through 2023, and is updated every year, matching Cornerstone's release cadence.
