@@ -26,6 +26,17 @@ Examples with numbers are in [What changed](releases/2026.md#what-changed) in th
 Both. Data updates reflect real-world change, such as new economic, trade and emissions data. Methodology changes reflect modeling improvements, such as modeling US imports by origin and the auto-balanced structural reflection (ABSR) method. See the [](releases/change-log-v1-2026.md) and, for the size of each driver, [](releases/summary-ceda-v1-2026.md#what-drives-the-change-for-ceda-users) and [](releases/summary-useeio-v1-2026.md#what-drives-the-change-for-useeio-users).
 :::
 
+:::{dropdown} What is ABSR, and is it standard practice?
+ABSR (auto-balanced structural reflection) gives every country the same 405 sectors. The 60 Tier 2 countries start from tables with only 50 to 64 sectors. ABSR takes two steps:
+
+1. **Structural reflection.** Each coarse sector is split into finer sectors, using the detailed US structure as weights. The country keeps its own total production and emissions for that sector.
+2. **Balance.** The global table is balanced, so each country's sales add up to its output.
+
+As a result, factors compare like for like across countries, and emissions stay consistent along supply chains.
+
+Both steps are standard IO techniques. Splitting is known as disaggregation [@lindnerDisaggregatingInputOutput2012], and RAS is the standard balancing method [@millerInputoutputAnalysisFoundations2022]. Global databases such as Eora [@lenzenBuildingEora2013] and EXIOBASE [@stadlerEXIOBASEDevelopingTime2018] use similar steps to reach one detailed table. Cornerstone makes two choices of its own. The US tables supply the detail, because they are the most detailed tables in the model. Each country's domestic recipe stays fixed during the balance. See [](io/index.md#absr) and [](io/country-tiers.md).
+:::
+
 :::{dropdown} I used the release candidate (v1-2026-rc). What changed in the final version?
 The final version (v1-2026), released on December 8, 2026, supersedes the release candidate published on October 27, 2026. It adds the 2017–2026 time series and raises the global weighted average emission factor by 8%. Five groups of changes explain the difference: model reconciliation, global data updates, bug fixes, price indexes and exchange rates, and sector-specific and benchmark informed improvements, which include the global electricity correction and the international transport harmonization. If you reported with the release candidate, use the final version to calculate and compare your years. See [](releases/summary-rc-v1-2026.md) for the size of each change and [](releases/2026.md).
 :::
