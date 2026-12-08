@@ -4,15 +4,15 @@ subtitle: "Cornerstone EEIO v1-2026 (final version) against v1-2026-rc"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO v1-2026 builds on the v1-2026-rc (Release Candidate) published on October 27, 2026. For global factors, the final version raises the global weighted average emission factor by [XX%], from 0.5105 to 0.5832 kg CO₂e per 2024 USD. Four changes explain the difference: global data source improvements for the time series, country and sector specific price index adjustments, global electricity correction and the international transport method harmonization.
+Cornerstone EEIO v1-2026 builds on the v1-2026-rc (Release Candidate) published on October 27, 2026. For global factors, the final version raises the global weighted average emission factor by 8.0%, from 0.5117 to 0.5527 kg CO₂e per 2024 USD. Four changes explain the difference: global data source improvements for the time series, country and sector specific price index adjustments, global electricity correction and the international transport method harmonization.
 :::
 
 :::{figure} ../images/rc-to-final-global-v1-2026.png
 :label: summary-rc-to-final-global-v1-2026
-:alt: Waterfall chart of the global weighted average emission factor. From 0.5105 for the v1-2026-rc, global data source improvements for the time series subtract 0.0027, country and sector specific price index adjustments add 0.0098 and global electricity correction adds 0.0656, ending at 0.5832 for Cornerstone EEIO v1-2026.
+:alt: Waterfall chart of the global weighted average emission factor. From 0.5117 for the v1-2026-rc, global data source improvements for the time series add 0.0123, country and sector specific price index adjustments add 0.0112, global electricity correction adds 0.0152 and international transport adds 0.0023, ending at 0.5527 for Cornerstone EEIO v1-2026.
 :width: 100%
 
-**Global weighted average emission factor, v1-2026-rc to v1-2026.** kg CO₂e per 2024 USD. Percentages in the data labels are relative to the published CEDA v8.1 value. The first step is sized so that the steps add up to the net change, because the individual steps are rounded.
+**Global weighted average emission factor, v1-2026-rc to v1-2026.** kg CO₂e per 2024 USD. The first step is sized so that the steps add up to the net change, because the individual steps are rounded.
 :::
 
 ## What drives the change from the Release Candidate
@@ -55,10 +55,3 @@ Besides the data and methodology changes, between the release candidate and the 
 For the full list of data and methodology changes, see the [](change-log-v1-2026.md). For the summaries against the other models, see [](summary-ceda-v1-2026.md) and [](summary-useeio-v1-2026.md).
 
 For even additional details or custom support on how to navigate the changes in your footprint, sign up for a demo of the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
-
-+++
-
-:::{div}
-:class: page-status
-Applies to: v1-2026
-:::

@@ -9,7 +9,7 @@ Short answers to the questions we hear most about Cornerstone EEIO and spend-bas
 ## About Cornerstone EEIO
 
 :::{dropdown} What is the Cornerstone Sustainability Data Initiative, and how does it relate to USEEIO and CEDA?
-Cornerstone launched in August 2025 to bring USEEIO and CEDA together into one open, comprehensive dataset of Scope 3 spend-based emission factors. Cornerstone EEIO v1-2026 is the first release of that combined model, which builds on both USEEIO and CEDA. Today Cornerstone is the home of 3 additional datasets: eGRID, the GHG EF Hub and Orbae. Learn more at [cornerstonedata.org](https://cornerstonedata.org/), and see the [release candidate note](releases/rc.md) for what is in this release.
+Cornerstone launched in August 2025 to bring USEEIO and CEDA together into one open, comprehensive dataset of Scope 3 spend-based emission factors. Cornerstone EEIO v1-2026 is the first release of that combined model, which builds on both USEEIO and CEDA. Today Cornerstone is the home of 3 additional datasets: eGRID, the GHG EF Hub and Orbae. Learn more at [cornerstonedata.org](https://cornerstonedata.org/), and see the [release note](releases/2026.md) for what is in this release.
 :::
 
 :::{dropdown} What is changing compared with USEEIO and CEDA?
@@ -19,19 +19,15 @@ Three groups of changes:
 2. **Newer data for Europe, the UK and China, and better gap-filling for other countries.**
 3. **A validation process that feeds back into the model.** Third-party benchmarks review the sectors behind about 50% of global emissions.
 
-Examples with numbers are in [What changed](releases/rc.md#what-changed) in the release candidate note. The full list is in the [](releases/change-log.md). Side-by-side summaries are in [](releases/summary-useeio.md) and [](releases/summary-ceda.md).
+Examples with numbers are in [What changed](releases/2026.md#what-changed) in the release note. The full list is in the [](releases/change-log-v1-2026.md). Side-by-side summaries are in [](releases/summary-useeio-v1-2026.md) and [](releases/summary-ceda-v1-2026.md).
 :::
 
 :::{dropdown} Are the changes driven by methodology or by real-world change?
-Both. Data updates reflect real-world change, such as new economic, trade and emissions data. Methodology changes reflect modeling improvements, such as modeling US imports by origin and the auto-balanced structural reflection (ABSR) method. See the [](releases/change-log.md) and, for the size of each driver, [](releases/summary-ceda.md#what-drives-the-change-for-ceda-users) and [](releases/summary-useeio.md#what-drives-the-change-for-useeio-users).
+Both. Data updates reflect real-world change, such as new economic, trade and emissions data. Methodology changes reflect modeling improvements, such as modeling US imports by origin and the auto-balanced structural reflection (ABSR) method. See the [](releases/change-log-v1-2026.md) and, for the size of each driver, [](releases/summary-ceda-v1-2026.md#what-drives-the-change-for-ceda-users) and [](releases/summary-useeio-v1-2026.md#what-drives-the-change-for-useeio-users).
 :::
 
-:::{dropdown} Why is it called a "release candidate"?
-Version 2026 is the first time CEDA and USEEIO are combined in one model, and the first time a time series of emission factors is released from either model. The two-phase release gives companies time to assess the impact on their most recent year of measurements while the time series is under development. The release candidate (v1-2026-rc) is published on October 27, 2026. The full release (2026), with the 2017–2026 time series and the model matrices, follows in early December 2026. See [](releases/rc.md).
-:::
-
-:::{dropdown} Will the 2024–2026 factors change between the release candidate and the final version?
-We don't foresee significant changes, but some sector–country combinations could move because of improvements made while developing the time series. If you need numbers for reporting or rebaselining, wait for the final version. See [](releases/rc.md) for what to expect from the time series.
+:::{dropdown} I used the release candidate (v1-2026-rc). What changed in the final version?
+The final version (v1-2026), released on December 8, 2026, supersedes the release candidate published on October 27, 2026. It adds the 2017–2026 time series and raises the global weighted average emission factor, mainly because of a global electricity correction, global data source improvements for the time series and country and sector specific price index adjustments. If you reported with the release candidate, use the final version to calculate and compare your years. See [](releases/summary-rc-v1-2026.md) for the size of each change and [](releases/2026.md).
 :::
 
 :::{dropdown} When is the next update?
@@ -41,18 +37,16 @@ The 2027 update of Cornerstone EEIO v1 will be released in the fall of 2027. Eac
 :::{dropdown} Did the sectors change?
 Yes, slightly. Cornerstone EEIO uses 405 sectors, based on the BEA input-output commodity codes. When the USEEIO and CEDA teams reconciled their US models, they resolved the differences in sector definitions as follows.
 
-**Changes compared to USEEIO**
+| Sector | USEEIO | CEDA | Cornerstone EEIO |
+|---|---|---|---|
+| Waste | 7 sectors: 562111, 562HAZ, 562212, 562213, 562910, 562920, 562OTH | 1 sector: 562000 | 8 sectors: the 7 USEEIO sectors, plus the aggregated sector 562000 |
+| Aluminum | 2 sectors: 331313 (primary), 33131B (processed) | 1 merged sector: 331313 | 2 sectors: 331313, 33131B |
+| Home appliances | 1 sector: 335220 | 4 sectors: 335221, 335222, 335224, 335228 | 1 sector: 335220 |
+| Customs duties | 4200ID | 4200ID | Not included |
 
-- Electric utilities are aggregated into one sector (221100). USEEIO split them across three.
-- Government and private transit are aggregated into one sector. USEEIO kept them separate.
+Compared with the release candidate, customs duties (4200ID) is no longer a sector, and aggregated waste (562000) is a sector again.
 
-**Changes compared to CEDA**
-
-- Waste is split into seven sectors. CEDA had a single waste sector.
-- Aluminum is split into primary and secondary sectors. CEDA merged them.
-- Home appliances are one sector, as in the BEA tables. CEDA had four.
-
-See the [model reconciliation](releases/change-log.md#change-log-model-reconciliation) section of the change log for all 18 differences.
+See the [model reconciliation](releases/change-log-v1-2026.md#change-log-v1-2026-model-reconciliation) section of the change log for all 18 differences.
 :::
 
 :::{dropdown} Did the file format change?
@@ -64,18 +58,20 @@ Yes. The new release is different from Open CEDA and from the USEEIO Supply Chai
 :::{dropdown} How much will my footprint change?
 It depends on which sectors and countries your spend falls in.
 
+[TO UPDATE: confirm the figures below against the final version. They are from the v1-2026-rc.]
+
 - **Coming from CEDA 2025:** global production-weighted factors fall by 23.3%. In a sample of 400 corporate footprints, the median company sees a 14% decrease.
 - **Coming from the USEEIO Supply Chain GHG Emission Factors v1.4:** US factors change by −0.8% overall. In the same sample, the median company sees a 1.3% decrease.
 
-A small median can hide large moves in individual sectors, in both directions. See [](releases/rc.md#how-do-the-emission-factors-change), [](releases/summary-ceda.md) and [](releases/summary-useeio.md).
+A small median can hide large moves in individual sectors, in both directions. See [](releases/2026.md#how-do-the-emission-factors-change), [](releases/summary-ceda-v1-2026.md) and [](releases/summary-useeio-v1-2026.md).
 :::
 
 :::{dropdown} I was using CEDA or USEEIO. Do I need to rebaseline or restate previous years?
-We do expect the majority of companies to be above the SBTi rebaselining threshold, but every company will have a different experience and ultimately whether to restate is a decision under your own company's policy and your target framework. This year, the release of the time series is designed for exactly this purpose. Because every year from 2017 to 2026 is built with one methodology, you can recalculate prior years on a consistent basis and compare them. See [](releases/rc.md) for what to expect from the time series, and [](releases/summary-ceda.md) and [](releases/summary-useeio.md) for how much your factors may move.
+We do expect the majority of companies to be above the SBTi rebaselining threshold, but every company will have a different experience and ultimately whether to restate is a decision under your own company's policy and your target framework. This year, the release of the time series is designed for exactly this purpose. Because every year from 2017 to 2026 is built with one methodology, you can recalculate prior years on a consistent basis and compare them. See [](releases/2026.md) for what to expect from the time series, and [](releases/summary-ceda-v1-2026.md) and [](releases/summary-useeio-v1-2026.md) for how much your factors may move.
 :::
 
 :::{dropdown} Can I keep using CEDA or USEEIO for 2026?
-We recommend using Cornerstone EEIO v1-2026 for 2026 measurements, since it supersedes both. If you have a reason to stay on a previous version, apply a price index to it, and explain the choice to your verifier. See [](releases/summary-ceda.md) and [](releases/summary-useeio.md) for what changed.
+We recommend using Cornerstone EEIO v1-2026 for 2026 measurements, since it supersedes both. If you have a reason to stay on a previous version, apply a price index to it, and explain the choice to your verifier. See [](releases/summary-ceda-v1-2026.md) and [](releases/summary-useeio-v1-2026.md) for what changed.
 :::
 
 :::{dropdown} I'd like to explain the switch to Cornerstone in my report. What do you recommend?
@@ -83,7 +79,7 @@ State the source (Cornerstone EEIO v1-2026) and the years you are applying the m
 
 Suggested wording: "The changes this year are due to adopting Cornerstone EEIO v1-2026. The Cornerstone model combines CEDA's global coverage with USEEIO's detailed US data into a single model that supersedes them both. This model was adopted as an improvement in data quality, as it provides a more current picture of the global economy."
 
-For numbers you can cite, see [What changed](releases/rc.md#what-changed) in the release candidate note, [](releases/summary-ceda.md) and [](releases/summary-useeio.md).
+For numbers you can cite, see [What changed](releases/2026.md#what-changed) in the release note, [](releases/summary-ceda-v1-2026.md) and [](releases/summary-useeio-v1-2026.md).
 :::
 
 ## Using the factors
@@ -112,7 +108,7 @@ The factors cover upstream emissions up to the point of purchase, so they apply 
 :::
 
 :::{dropdown} Why does the same sector have very different factors in different countries?
-Three reasons: the emissions intensity of each country (for example its electricity grid), the economic structure of the sector in that country, and the trade structure, meaning where its inputs are imported from. Factors for a sector in countries with detailed data differ for real reasons, but see the tier question below for countries with less data. For worked examples, see [](releases/rc.md#new-data-for-china) and [](releases/rc.md#new-data-for-europe).
+Three reasons: the emissions intensity of each country (for example its electricity grid), the economic structure of the sector in that country, and the trade structure, meaning where its inputs are imported from. Factors for a sector in countries with detailed data differ for real reasons, but see the tier question below for countries with less data. For worked examples, see [](releases/2026.md#new-data-for-china) and [](releases/2026.md#new-data-for-europe).
 :::
 
 ## Boundaries and reporting
@@ -147,21 +143,21 @@ Because the factors are a spend-based, cradle-to-gate footprint that does not co
 :::
 
 :::{dropdown} Which GWP version is used?
-IPCC AR6, 100-year time horizon. Sources that report in AR5 CO₂-equivalents are converted to AR6 gas by gas. Prior versions of USEEIO used earlier GWPs, so a share of the change versus those models comes from the GWP update. Cornerstone EEIO v1-2026 also fixes a double application of the AR5-to-AR6 conversion. See [](ee/index.md#gases-and-global-warming-potentials), the GWP tab described in [](factors/whats-in-a-release.md#auxiliary-tabs) and the bug fixes in the [](releases/change-log.md).
+IPCC AR6, 100-year time horizon. Sources that report in AR5 CO₂-equivalents are converted to AR6 gas by gas. Prior versions of USEEIO used earlier GWPs, so a share of the change versus those models comes from the GWP update. Cornerstone EEIO v1-2026 also fixes a double application of the AR5-to-AR6 conversion. See [](ee/index.md#gases-and-global-warming-potentials), the GWP tab described in [](factors/whats-in-a-release.md#auxiliary-tabs) and the bug fixes in the [](releases/change-log-v1-2026.md).
 :::
 
 ## Verification, licensing and support
 
 :::{dropdown} How do I trace a factor back to its data sources and methods?
-Start with [](reference/methods-by-country.md), which lists the data and methods behind every country. The [IO model](io/index.md) and [GHG extension](ee/index.md) pages describe the method step by step, and the [](releases/change-log.md) lists what changed against USEEIO and CEDA. Methodology decisions are discussed openly on [GitHub](https://github.com/cornerstone-data/methods/discussions). Benchmark results are in [](benchmarking/index.md).
+Start with [](reference/methods-by-country.md), which lists the data and methods behind every country. The [IO model](io/index.md) and [GHG extension](ee/index.md) pages describe the method step by step, and the [](releases/change-log-v1-2026.md) lists what changed against USEEIO and CEDA. Methodology decisions are discussed openly on [GitHub](https://github.com/cornerstone-data/methods/discussions). Benchmark results are in [](benchmarking/index.md).
 :::
 
 :::{dropdown} How do I cite Cornerstone EEIO?
 For the latest version, cite:
 
-Li, M., Young, B., Tobin, B., Vendries Algarin, J., Birney, C., Maldonado, Y., Steffen, M., Cashman, S., Davis, S., Ingwersen, W., & Suh, S. (2026). Cornerstone EEIO Spend-based GHG Emission Factors (Version v1-2026-rc) [Dataset]. Cornerstone Sustainability Data Initiative. <https://doi.org/10.5281/zenodo.23396891>
+Li, M., Young, B., Tobin, B., Vendries Algarin, J., Birney, C., Maldonado, Y., Steffen, M., Cashman, S., Davis, S., Ingwersen, W., & Suh, S. (2026). Cornerstone EEIO Spend-based GHG Emission Factors (Version v1-2026) [Dataset]. Cornerstone Sustainability Data Initiative. <https://doi.org/10.5281/zenodo.23396891> [Update with the final DOI.]
 
-To cite a specific release, give its version and release date, for example Cornerstone EEIO v1-2026-rc, released on October 27, 2026. See [](factors/whats-in-a-release.md#cover) and [](releases/index.md).
+To cite a specific release, give its version and release date, for example Cornerstone EEIO v1-2026, released on December 8, 2026. See [](factors/whats-in-a-release.md#cover) and [](releases/index.md).
 :::
 
 :::{dropdown} What license are the factors under, and what attribution is required?
@@ -177,12 +173,5 @@ For more detail, or custom support on how the changes affect your footprint, you
 :::
 
 :::{dropdown} How do I report a possible error or ask a question?
-Post a comment in the [v1-2026-rc feedback discussion](https://github.com/orgs/cornerstone-data/discussions/7) on GitHub. Please include the sector code, the country, the year and the tab (`PRO` or `PUR`), so we can reproduce it. For additional support, enquire about the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
-:::
-
-+++
-
-:::{div}
-:class: page-status
-Applies to: v1-2026-rc
+Post a comment in the [feedback discussion](https://github.com/orgs/cornerstone-data/discussions/7) on GitHub. Please include the sector code, the country, the year and the tab (`PRO` or `PUR`), so we can reproduce it. For additional support, enquire about the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
 :::

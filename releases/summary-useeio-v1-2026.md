@@ -4,12 +4,12 @@ subtitle: "Cornerstone EEIO v1-2026 (final version)"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emission Factors v1.4. For US factors, the net change is on median [−0.8%] in kg CO₂e per 2024 USD (production-weighted), driven by a combination of data and methodology changes.
+Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emission Factors v1.4. For US factors, the net change is +2.0% (production-weighted), from 0.2312 to 0.2359 kg CO₂e per 2024 USD, driven by a combination of data and methodology changes.
 :::
 
-:::{figure} ../images/summary-vs-useeio.png
+:::{figure} ../images/summary-vs-useeio-v1-2026.png
 :label: v1-2026-summary-vs-useeio
-:alt: Waterfall chart of the US emission factor. From USEEIO v1.4 at 0.2474, data updates add 0.4% and methodology changes remove 1.2%, ending at 0.2454 for Cornerstone EEIO v1-2026, 0.8% lower.
+:alt: Waterfall chart of the US emission factor. From USEEIO v1.4 at 0.2312, data updates remove 8.3 percent and methodology changes add 10.4 percent, ending at 0.2359 for Cornerstone EEIO v1-2026, 2.0 percent higher.
 :width: 80%
 
 **Cornerstone EEIO v1-2026 against USEEIO v1.4 (US).** US production-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes.
@@ -30,14 +30,14 @@ A company's change depends on which sectors and countries its spend falls in. A 
 
 ## What drives the change for USEEIO users
 
-Three changes drive ~95% of the impact: model reconciliation, nowcasting and facility-reported data, and the modeling of imports. [TO CONFIRM for the final version, including whether the time-series update and other changes since the v1-2026-rc move these drivers.]
+Three changes drive most of the impact: the modeling of imports (trade impact), model reconciliation and the global data update. The chart groups some changes. **Global data update** combines all data updates to the UK, China, Europe and other OECD countries, the CO₂ sources and Tier 1 CO₂ volumes, the waste data and the import valuation, as they reach the US through imported inputs. **Bug fixes** combine model fixes, the farm and Census HS mapping fixes and the rebuild of the rest of the world. **Sector-specific & benchmark informed improvements** combine improvements in the electricity sector, international transport and the fixes found by benchmarking with third party data.
 
-:::{figure} ../images/drivers-vs-useeio.png
+:::{figure} ../images/drivers-vs-useeio-v1-2026.png
 :label: v1-2026-drivers-vs-useeio
-:alt: Waterfall chart of the change in the US production-weighted emission factor from USEEIO v1.4 at 0.2474 to Cornerstone EEIO v1-2026 at 0.2454, 0.8 percent lower, by driver: model reconciliation, US data, nowcasting and facility data, trade impact and benchmark-informed improvements.
+:alt: Waterfall chart of the change in the US production-weighted emission factor from USEEIO v1.4 at 0.2312 to Cornerstone EEIO v1-2026 at 0.2359, 2.0 percent higher. Steps: global data update minus 8.3 percent, trade impact plus 13.6, model reconciliation minus 9.4, sector-specific and benchmark informed improvements plus 2.3, US nowcasting and facility level data plus 2.3, ABSR plus 1.6, country specific price index adjustments plus 0.5, bug fixes minus 0.4.
 :width: 100%
 
-**Change in the US production-weighted emission factor from USEEIO v1.4 to Cornerstone EEIO v1-2026, by driver.** Percentages are changes relative to the USEEIO baseline. [TO UPDATE: chart is from the v1-2026-rc; replace with the final version drivers.]
+**Change in the US production-weighted emission factor from USEEIO v1.4 to Cornerstone EEIO v1-2026, by driver.** Percentages are changes relative to the USEEIO baseline. The sector-specific & benchmark informed step is sized so the steps add up to the net change, because the individual steps are rounded.
 :::
 
 ### Model reconciliation
@@ -77,10 +77,3 @@ One example is light trucks and utility vehicles. The US factor rises by ~24%, m
 For the full list of data and methodology changes, see the [](change-log-v1-2026.md). For the equivalent summary against CEDA, see [](summary-ceda-v1-2026.md).
 
 For even additional details or custom support on how to navigate the changes in your footprint, sign up for a demo of the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
-
-+++
-
-:::{div}
-:class: page-status
-Applies to: v1-2026
-:::

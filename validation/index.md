@@ -81,10 +81,3 @@ The published emission factors are read directly from the pinned release build. 
 ### Beyond validation
 
 Validation shows that the model was built as designed. Whether the results agree with independent evidence, such as sector studies and other databases, is the job of [benchmarking](../benchmarking/index.md).
-
-+++
-
-:::{div}
-:class: page-status
-Applies to: v1-2026-rc
-:::

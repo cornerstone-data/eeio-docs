@@ -23,8 +23,10 @@ BASE, END = "#B4B2A9", "#5F5E5A"
 DATA, METHOD = "#D85A30", "#1D9E75"
 plt.rcParams.update({"font.family": ["Helvetica", "Arial", "DejaVu Sans"], "font.size": 11})
 
-START, END_VALUE, NET = 0.6506, 0.5378, "−17.3%"
-STEPS = [("Data\nupdates", 8.4, DATA), ("Methodology\nchanges", -25.7, METHOD)]
+# CEDA v8.1 0.6511 (rc2 slide), v1-2026 0.5527; net -0.0984 (-15.1%). Bars are drawn from absolute steps
+# (kg CO2e per 2024 USD); labels show each step as a percentage of the CEDA value.
+START, END_VALUE, NET = 0.6511, 0.5527, "−15.1%"
+STEPS = [("Data\nupdates", 0.0668, DATA), ("Methodology\nchanges", -0.1652, METHOD)]
 
 
 def main():
@@ -34,10 +36,10 @@ def main():
     ax.text(0, START * 1.015, f"{START:.4f}", ha="center", va="bottom", color=INK, fontweight="medium")
     xs, labels = [0], ["CEDA\n2025"]
     for i, (label, pct, colour) in enumerate(STEPS, start=1):
-        new = END_VALUE if i == len(STEPS) else level + START * pct / 100
+        new = END_VALUE if i == len(STEPS) else level + pct
         lo, hi = min(level, new), max(level, new)
         ax.bar(i, hi - lo, bottom=lo, color=colour, width=0.6)
-        ax.text(i, hi * 1.015, f"{pct:+.1f}%".replace("-", "−"), ha="center", va="bottom", color=colour,
+        ax.text(i, hi * 1.015, f"{pct / START * 100:+.1f}%".replace("-", "−"), ha="center", va="bottom", color=colour,
                 fontweight="medium")
         ax.plot([i - 0.7, i - 0.3], [level, level], color=BASE, lw=0.9, ls=(0, (3, 3)))
         level = new
@@ -68,16 +70,23 @@ def main():
 
 def drivers():
     """Drivers waterfall; same steps as dataset ceda2026 in figures/interactive/drivers-waterfall.html."""
-    # Global production-weighted average, CEDA to rc2 (2024), from the CEDA->rc1 and rc1->rc2 waterfalls.
-    # Absolute steps (kg CO2e per 2024 USD): nowcasting -0.0093; bug fixes -0.0020 (rc1) + model fixes 0.0032
-    # + farm 0.0001 + Census HS 0.0002 + RoW rebuild 0.0037 = +0.0052; global data update = UK/trade 0.0004
-    # + China 0.0518 + Tier 2 gap-fill 0.0015 + CO2 sources 0.0063 + Tier 1 CO2 volumes -0.0053 = +0.0547;
-    # price index +0.0111; ABSR -0.0837 (-12.9%); benchmark informed improvements = electricity split 0.0151
-    # + international transport 0.0023 + benchmark plug -0.1082 (lands the total on -0.1128) = -0.0908 (-14.0%).
-    steps = [("US nowcasting &\nfacility level data", -1.4, METHOD), ("Bug\nfixes", 0.8, METHOD),
-             ("Global data\nupdate", 8.4, DATA),
-             ("Country specific\nprice index\nadjustments", 1.7, METHOD),
-             ("ABSR", -12.9, METHOD), ("Sector specific benchmark\ninformed improvements", -14.0, METHOD)]
+    # Global production-weighted average N, CEDA v8.1 (0.6511) to v1-2026 (0.5527), from the CEDA->rc1 slide
+    # (0.6539 -> 0.5114; its steps are rescaled onto the rc2 slide's 0.6511 -> 0.5117 by the benchmark bucket)
+    # and the rc1->rc2 slide. Absolute steps, kg CO2e per 2024 USD:
+    # US nowcasting & facility level data = time-series update -0.0095;
+    # bug fixes = rc1 -0.0020 + model fixes 0.0037 + farm 0.0001 + Census HS 0.0000 + RoW rebuild 0.0039 = +0.0057;
+    # global data update = UK/trade 0.0004 + China 0.0518 + Tier 2 gap-fill 0.0004 + CO2 sources 0.0054
+    #   + Tier 1 CO2 -0.0053 + waste -0.0042 + import valuation 0.0183 = +0.0668;
+    # price index (prices and FX) +0.0112; ABSR -0.0825;
+    # sector-specific & benchmark informed improvements = v0.7 g0 footing + benchmark adj. + code drift
+    # + electricity split 0.0152 + international transport 0.0023, sized so the total lands on -0.0984: -0.0901.
+    # Order: global data update first, then the methodology changes by size.
+    steps = [("Global data\nupdate", 0.0668, DATA),
+             ("Sector-specific & benchmark\ninformed improvements", -0.0901, METHOD),
+             ("ABSR", -0.0825, METHOD),
+             ("Country specific\nprice index\nadjustments", 0.0112, METHOD),
+             ("US nowcasting &\nfacility level data", -0.0095, METHOD),
+             ("Bug\nfixes", 0.0057, METHOD)]
     bands = ()
     ylim = (0.50, 0.73)
     fig, ax = plt.subplots(figsize=(13, 5.4), dpi=300)
@@ -90,10 +99,10 @@ def drivers():
     level = START
     xs, labels = [0], ["CEDA\n2025"]
     for i, (label, pct, colour) in enumerate(steps, start=1):
-        new = END_VALUE if i == len(steps) else level + START * pct / 100
+        new = END_VALUE if i == len(steps) else level + pct
         lo, hi = min(level, new), max(level, new)
         ax.bar(i, max(hi - lo, span * 0.002), bottom=lo, color=colour, width=0.6, zorder=2)
-        text = "~0%" if abs(pct) < 0.05 else f"{pct:+.1f}%".replace("-", "−")
+        text = f"{pct / START * 100:+.1f}%".replace("-", "−")
         ax.text(i, hi + span * 0.012, text, ha="center", va="bottom", color=colour, fontweight="medium")
         ax.plot([i - 0.7, i - 0.3], [level, level], color=BASE, lw=0.9, ls=(0, (3, 3)), zorder=1)
         level = new
@@ -181,17 +190,19 @@ def rc_to_final():
 
 def rc_to_final_global():
     """Global weighted average emission factor (N), v1-2026-rc to v1-2026, in kg CO2e per 2024 USD (rc2 waterfall slide:
-    CEDA v8.1 0.6476, v1.0-rc1 step -0.1371 so rc1 = 0.5105, rc2 = 0.5832). Same buckets as rc_to_final(). The
-    slide's rounded steps sum to +0.0726 against a +0.0727 net, so the "Global data source improvements for the
-    time series" bucket (time-series update -0.0072, model fixes 0.0035, farm 0.0001, CO2 sources 0.0079, Tier 1 CO2
-    -0.0050, Census HS mapping 0.0001, RoW rebuild -0.0044, international transport 0.0022; rounded sum -0.0028)
-    is sized to land on the net. Percentages are of the published CEDA v8.1 value, as on the slide."""
-    ceda, start, end = 0.6476, 0.5105, 0.5832
-    others = [("Country & sector\nspecific price index\nadjustments", 0.0098, METHOD),
-              ("Global electricity\ncorrection", 0.0656, METHOD)]
+    CEDA v8.1 0.6511, v1.0-rc1 step -0.1394 so rc1 = 0.5117, rc2 = 0.5527). Buckets: price index adjustments
+    (prices and FX +0.0112), global electricity correction (electricity split +0.0152), international transport
+    (+0.0023), and "Global data source improvements for the time series" (time-series update -0.0095, model fixes
+    0.0037, farm 0.0001, CO2 sources 0.0054, Tier 1 CO2 -0.0053, Census HS mapping 0.0000, RoW rebuild 0.0039,
+    waste -0.0042, import valuation 0.0183; rounded sum +0.0124). The slide's rounded steps sum to +0.0411 against
+    a +0.0410 net, so the data bucket is sized to land on the net.  Labels are absolute values, no percentages."""
+    ceda, start, end = 0.6511, 0.5117, 0.5527
+    others = [("Country & sector\nspecific price index\nadjustments", 0.0112, METHOD),
+              ("Global electricity\ncorrection", 0.0152, METHOD),
+              ("International\ntransport", 0.0023, METHOD)]
     bucket = round(end - start - sum(v for _, v, _ in others), 4)
     steps = [("Global data source\nimprovements for\nthe time series", bucket, DATA)] + others
-    ylim = (0.50, 0.60)
+    ylim = (0.50, 0.575)
     span = ylim[1] - ylim[0]
     fig, ax = plt.subplots(figsize=(8.4, 4.8), dpi=300)
     ax.bar(0, start - ylim[0], bottom=ylim[0], color=BASE, width=0.6, zorder=2)
@@ -202,7 +213,7 @@ def rc_to_final_global():
         new = level + d
         lo, hi = min(level, new), max(level, new)
         ax.bar(i, hi - lo, bottom=lo, color=colour, width=0.6, zorder=2)
-        ax.text(i, hi + span * 0.012, f"{d:+.4f}\n({d / ceda * 100:+.1f}%)".replace("-", "−"), ha="center",
+        ax.text(i, hi + span * 0.012, f"{d:+.4f}".replace("-", "−"), ha="center",
                 va="bottom", color=colour, fontweight="medium", linespacing=1.3)
         ax.plot([i - 0.7, i - 0.3], [level, level], color=BASE, lw=0.9, ls=(0, (3, 3)), zorder=1)
         level = new
@@ -211,7 +222,7 @@ def rc_to_final_global():
     n = len(steps) + 1
     ax.plot([n - 0.7, n - 0.3], [level, level], color=BASE, lw=0.9, ls=(0, (3, 3)), zorder=1)
     ax.bar(n, end - ylim[0], bottom=ylim[0], color=END, width=0.6, zorder=2)
-    ax.text(n, end + span * 0.012, f"{end:.4f}\n({(end - start) / ceda * 100:+.1f}% net)".replace("-", "−"),
+    ax.text(n, end + span * 0.012, f"{end:.4f}\n{end - start:+.4f} net".replace("-", "−"),
             ha="center", va="bottom", color=INK, fontweight="medium", linespacing=1.3)
     xs.append(n)
     labels.append("Cornerstone EEIO\nv1-2026")
