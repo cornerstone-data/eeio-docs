@@ -97,3 +97,10 @@ Every country's emissions go through the same steps, once for each model year fr
 
 See [Validation](#validation-hub).
 :::
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::

@@ -177,3 +177,10 @@ The release candidate's 2024, 2025, and 2026 factors are all built from the same
 | Viet Nam | VNM | 2 | ICIO, 2025 edition | 2020 | OECD GHG emissions for ICIO, 2025 edition | 2020 |
 
 <!-- END country-table -->
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::
