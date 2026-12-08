@@ -90,10 +90,3 @@ Each year has two sets of factors. The producer price factors value a good at wh
 The consulting example shows the last case. The management consulting factor for the United Kingdom is 0.0449 at both producer and purchaser price, because a service has no trade margin.
 
 For goods, the choice changes the result. The 2026 factor for computers in the United Kingdom is 0.0814 kg CO₂e per USD at producer price and 0.0539 at purchaser price. In pounds, that is 0.1096 and 0.0726 kg CO₂e per £, so £10,000 of spend gives about 1,096 kg CO₂e at producer price and 726 kg CO₂e at purchaser price, a difference of about a third. Match the factor to the price basis of your spend data: if your invoice is what you paid at retail, pair it with purchaser price.
-
-+++
-
-:::{div}
-:class: page-status
-Applies to: v1-2026-rc
-:::
