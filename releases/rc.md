@@ -44,21 +44,7 @@ Together these make the 2017–2026 time series possible.
 
 ## Why do these improvements matter?
 
-They translate real world changes to corporate footprints. Three examples show how:
-
-### New data for China
-
-Cornerstone adopts the most recent economic data released by the Chinese National Bureau of Statistics (2023 vs. 2020), which reflects methodology changes, changes in the economic structure, and sector-specific decarbonization.
-
-For example, China’s battery factor rises by ~30% driven by a change in the composition of battery production in China. From 2020 to 2023, battery production more than tripled, but more importantly it shifted to require more Lithium-ion and less Lead-acid as inputs. This is because the majority of the market growth in batteries are in EVs and grid storage that require lithium-ion. Lithium-ion needs lithium chemicals and power-hungry cell factories, being more carbon intensive per dollar than lead-acid batteries, driving the emission factor up.
-
-:::{figure} ../images/rc-china-battery.png
-:label: rc-china-battery
-:alt: Stacked bar chart of China battery production. In 2020, output was 382 GWh, mostly lead-acid. In 2023, output was 1,183 GWh, mostly lithium-ion.
-:width: 65%
-
-**China battery production, 2020 and 2023.** Output in GWh. The split by battery type is approximate. Sources: NBS input-output tables 2020 and 2023; MIIT; China lead-acid battery industry statistics.
-:::
+They translate real world changes to corporate footprints. Two examples show how:
 
 ### New data for Europe
 
