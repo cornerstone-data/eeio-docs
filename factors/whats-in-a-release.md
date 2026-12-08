@@ -58,3 +58,10 @@ The data dictionary and five other tabs support the data tabs. The data dictiona
 | Locations | Every location used in the model, with the columns Location, Location Name, Region, Region Name and Has Country EFs (whether the location has its own country factors). It lists 249 locations, 148 of which have country factors. |
 
 Read more about the update cadence of the model, including how long each version is supported, in [](update-cadence.md).
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::

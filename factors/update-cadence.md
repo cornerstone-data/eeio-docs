@@ -31,3 +31,10 @@ The science of emissions modeling keeps improving, and sometimes the best way to
 If you are setting targets or rebaselining, choose a version and stay with it for its 5 years of support, so your year-over-year changes reflect your business and not the model. When you are ready to benefit from the latest methods, move to the newest version, and use its time series back to 2017 to restate your baseline.
 
 To see what each release contains, go to the [releases](../releases/index.md) page. To see how a release is packaged, go to [](whats-in-a-release.md).
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::

@@ -108,3 +108,10 @@ Published factors are rounded to three significant figures. Total GHGs is rounde
 - How to choose between producer and purchaser price: [](user-guidance.md#choose-between-purchaser-and-producer-price)
 - What each published table contains: [](whats-in-a-release.md)
 :::
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::

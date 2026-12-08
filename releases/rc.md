@@ -102,3 +102,10 @@ We benchmarked the direct emission factor (`D`) of 88 sectors, chosen because th
 | **Insufficient data available to benchmark using the same scope.** These emission factors tend to be in poorly-studied sectors with no commonly used third-party data references such as waste water and grain farming. | **10** | **11%** | **2%** |
 
 A sector counts as manually reviewed when someone investigated its gap and reached one of the three outcomes in [](../benchmarking/index.md): a sharper benchmark, a model improvement, or a documented difference. Sectors within 25% of the benchmark were not all reviewed in this depth, because the gap gave no reason to.
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026-rc
+:::
