@@ -4,15 +4,15 @@ subtitle: "Cornerstone EEIO v1-2026 (final version)"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO v1-2026 is the continuation of CEDA 2025. For global factors, the net change is [To add] in kg CO₂e per 2024 USD (production-weighted), driven by a combination of data and methodology changes. [Confirm the net change and whether to describe it as a median.]
+Cornerstone EEIO v1-2026 is the continuation of CEDA 2025. For the published countries, the production-weighted average emission factor falls by 16.4%, from 0.6824 to 0.5706 kg CO₂e per 2024 USD. Methodology changes and bug fixes lower it by 21.9%. Data updates raise it by 5.5%.
 :::
 
 :::{figure} ../images/summary-vs-ceda-v1-2026.png
 :label: summary-vs-ceda-v1-2026
-:alt: Waterfall chart of the global emission factor. From CEDA 2025 at 0.6506, data updates add 8.4 percent and methodology changes remove 25.7 percent, ending at 0.5378 for Cornerstone EEIO v1-2026, 17.3 percent lower.
+:alt: Waterfall chart of the production-weighted emission factor for the 65 published countries. From CEDA 2025 at 0.6824, data updates add 5.5 percent and methodology changes and bug fixes remove 21.9 percent, ending at 0.5706 for Cornerstone EEIO v1-2026, 16.4 percent lower.
 :width: 80%
 
-**Cornerstone EEIO v1-2026 against CEDA 2025 (global).** Global production-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes.
+**Cornerstone EEIO v1-2026 against CEDA 2025.** Production-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes (with bug fixes). The average covers the 65 Tier 1 and Tier 2 countries, whose factors Cornerstone publishes. Both versions use the same weights, the published gross output of the final version. CEDA 2025 is 0.6824, the value in the diagnostics runs from CEDA 2025 to the v1-2026-rc. The v1-2026 runs report CEDA 2025 at 0.6781, 0.6% lower, likely because of updated price indexes.
 :::
 
 ::::{important} Your footprint may not follow the median
@@ -22,16 +22,16 @@ A company's change depends on which sectors and countries its spend falls in. A 
 
 ## What drives the change for CEDA users
 
-Three changes drive most of the impact: the global data update, an update in the structural reflection method (ABSR) and sector specific benchmark informed improvements.
+Two changes lower the factors most: the sector-specific and benchmark informed improvements, and the new structural reflection method (ABSR). The data updates, mostly China's 2023 data, raise them.
 
-The chart groups some changes. **Global data update** combines all data updates to the US, UK, China, Europe and other OECD countries. **Sector specific and benchmark informed improvements** combine improvements in the electricity sector, international transport and the fixes found by benchmarking with third party data.
+The chart groups some changes. **Model reconciliation** combines the US model changes (model reconciliation, nowcasting, facility-level data and transport GHG allocation), the rebuild of the rest of the world from its own tables, and the new valuation of US imports with the balance fixes. **Data updates** combines all data updates to the US, UK, China, Europe and other countries. **Bug fixes** combines the code fixes in the v1-2026-rc and the final version. **Sector-specific and benchmark informed improvements** combines the removal of the CEDA 2025 manual adjustments, the country fixes found by benchmarking with third-party data, the global electricity correction and the international transport harmonization.
 
 :::{figure} ../images/drivers-vs-ceda-v1-2026.png
 :label: drivers-vs-ceda-v1-2026
-:alt: Waterfall chart of the change in the global production-weighted emission factor from CEDA 2025 at 0.6506 to Cornerstone EEIO v1-2026 at 0.5378, 17.3 percent lower. Steps: US nowcasting and facility level data minus 1.4, bug fixes plus 0.8, global data update plus 8.4, country specific price index adjustments plus 1.7, ABSR minus 12.9, sector specific benchmark informed improvements minus 14.0.
+:alt: Waterfall chart of the change in the production-weighted emission factor for the 65 published countries, from CEDA 2025 at 0.6824 to Cornerstone EEIO v1-2026 at 0.5706, 16.4 percent lower. Steps, in percent of CEDA 2025: model reconciliation plus 2.4, data updates plus 5.5, bug fixes plus 0.3, ABSR minus 12.2, price indexes and exchange rates plus 1.6, sector-specific and benchmark informed improvements minus 14.1.
 :width: 100%
 
-**Change in the global production-weighted emission factor from CEDA 2025 to Cornerstone EEIO v1-2026, by driver.** Percentages are changes relative to the CEDA 2025 baseline.
+**Change in the production-weighted emission factor from CEDA 2025 to Cornerstone EEIO v1-2026, by driver.** Percentages are changes relative to the CEDA 2025 baseline. The average covers the 65 Tier 1 and Tier 2 countries, whose factors Cornerstone publishes. Both versions use the same weights, the published gross output of the final version. Each step is the difference between two cumulative model runs, so its size depends on its position in the sequence. CEDA 2025 is 0.6824, the value in the diagnostics runs from CEDA 2025 to the v1-2026-rc. The v1-2026 runs report CEDA 2025 at 0.6781, 0.6% lower, likely because of updated price indexes. In the sector-specific and benchmark informed step, the removal of the CEDA 2025 manual adjustments lowers the factor by 15.0%, and the global electricity correction raises it by 2.4%.
 :::
 
 ### Global data update
