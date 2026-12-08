@@ -3,6 +3,8 @@
 - summary-vs-ceda-v1-2026.png: CEDA 2025 to v1-2026, split into data updates and methodology changes.
 - drivers-vs-ceda-v1-2026.png: CEDA 2025 to v1-2026, by driver.
 - rc-to-final-global-v1-2026.png: v1-2026-rc to v1-2026, by driver.
+- summary-vs-useeio-v1-2026.png, drivers-vs-useeio-v1-2026.png: USEEIO v1.4 to v1-2026, US scope.
+- factor-comparison-v1-2026.png: the two summary charts side by side, for the release page.
 - rc-to-final-v1-2026.png: median customer footprint, RC to final (older slide values; not used on any page).
 
 The first three read data/v1_2026_ladder_levels.csv, written by v1_2026_ladder_levels.py (run in the ceda
@@ -28,6 +30,7 @@ INK, MUTED = "#2C2C2A", "#5F5E5A"
 BASE, END = "#B4B2A9", "#5F5E5A"
 DATA, METHOD = "#D85A30", "#1D9E75"
 COLOUR = {"d": DATA, "m": METHOD}
+BAND_COLOURS = ["#F1EEE8", "#E7EDEC"]
 plt.rcParams.update({"font.family": ["Helvetica", "Arial", "DejaVu Sans"], "font.size": 11})
 
 with open(ROOT / "data" / "v1_2026_ladder_levels.csv") as f:
@@ -45,6 +48,23 @@ CEDA_V10 = float(ROWS["g12"]["ceda2025_with_manual_adj"])
 STEP["manual_adj"] = CEDA_NO_MA - CEDA                          # removal of CEDA 2025's manual adjustments
 STEP["u2"] = N["u2"] - CEDA_NO_MA                               # US model reconciliation
 START_RC, FINAL = N["rc1"], N["g12"]
+
+# USEEIO view, US scope. Bedrock standalone rungs g1..g4 against USEEIO v1.4 (data/v1_2026_useeio_levels.csv),
+# then the ceda rungs' USA rows (N_usa). g4 is the US snapshot inside the final ceda run, so the global bars start
+# there. Benchmark informed = the USA-row change of the same ceda steps as the CEDA chart's sector-specific bar
+# (less the manual-adjustment removal, which only CEDA 2025 had). Trade impact = everything else global.
+with open(ROOT / "data" / "v1_2026_useeio_levels.csv") as f:
+    US = {r["run"]: float(r["N_usa"]) for r in csv.DictReader(f)}
+N_USA = {k: float(ROWS[k]["N_usa"]) for k in ORDER}
+USEEIO = US["useeio_v1_4"]
+US_BENCHMARK = sum(N_USA[b] - N_USA[a] for a, b in [("v07_g5", "v07_g6"), ("g6", "g7"), ("g7", "g8")])
+USEEIO_BARS = [
+    ("Model\nreconciliation", US["g1"] - USEEIO, "m"),
+    ("US data", US["g2"] - US["g1"], "d"),
+    ("Nowcasting and\nfacility reported\ndata", US["g4"] - US["g2"], "m"),
+    ("Trade impact", N_USA["g12"] - US["g4"] - US_BENCHMARK, "m"),
+    ("Benchmark\ninformed\nimprovements", US_BENCHMARK, "m"),
+]
 
 # Buckets. The RC chart uses the CEDA chart's buckets; ABSR has no bar there because it came before the RC.
 RC_BARS = [
@@ -71,12 +91,19 @@ def bars_of(spec):
     return [(label, sum(STEP[s] for s in steps), kind) for label, steps, kind in spec]
 
 
-def waterfall(path, start_label, start, bars, ylim, size, show_pct):
-    """Anchor bar, one floating bar per bucket, closing bar, dashed connectors."""
+def waterfall(path, start_label, start, bars, ylim, size, show_pct, bands=(), ylabel=None):
+    """Anchor bar, one floating bar per bucket, closing bar, dashed connectors.
+
+    bands: (label, first bar, last bar) shaded behind the floating bars, numbered from 1.
+    """
     end = start + sum(v for _, v, _ in bars)
     lo, hi = ylim
     span = hi - lo
     fig, ax = plt.subplots(figsize=size, dpi=300)
+    for (label, first, last), colour in zip(bands, BAND_COLOURS):
+        ax.axvspan(first - 0.48, last + 0.48, color=colour, zorder=0, lw=0)
+        ax.text((first + last) / 2, hi - span * 0.04, label.upper(), ha="center", va="top", color=MUTED,
+                fontsize=9, zorder=1)
     ax.bar(0, start - lo, bottom=lo, color=BASE, width=0.6, zorder=2)
     ax.text(0, start + span * 0.012, f"{start:.4f}", ha="center", va="bottom", color=INK, fontweight="medium")
     level, labels = start, [start_label]
@@ -97,7 +124,7 @@ def waterfall(path, start_label, start, bars, ylim, size, show_pct):
     ax.set_xticks(range(n + 1))
     ax.set_xticklabels(labels, fontsize=8.5)
     ax.set_ylim(lo, hi)
-    ax.set_ylabel("Weighted average emission factor,\nkg CO$_2$e per 2024 USD", color=MUTED)
+    ax.set_ylabel(ylabel or "Weighted average emission factor,\nkg CO$_2$e per 2024 USD", color=MUTED)
     ax.grid(axis="y", color="#E8E6DF", lw=0.8, zorder=0)
     ax.set_axisbelow(True)
     for s in ("top", "right", "left"):
@@ -106,7 +133,8 @@ def waterfall(path, start_label, start, bars, ylim, size, show_pct):
     ax.tick_params(axis="y", length=0, colors=MUTED)
     ax.tick_params(axis="x", length=0, colors=INK)
     handles = [Patch(color=DATA, label="Data update"), Patch(color=METHOD, label="Methodology")]
-    ax.legend(handles=handles, loc="upper left", ncol=len(handles), frameon=False, fontsize=10, labelcolor=INK)
+    where = {"loc": "lower right", "bbox_to_anchor": (1, 1.0)} if bands else {"loc": "upper left"}
+    ax.legend(handles=handles, ncol=len(handles), frameon=False, fontsize=10, labelcolor=INK, **where)
     fig.tight_layout()
     fig.savefig(OUT / path, facecolor="white", bbox_inches="tight")
     plt.close(fig)
@@ -177,6 +205,31 @@ def rc_to_final():
 
 
 summary()
+US_LABEL = "US weighted average emission factor,\nkg CO$_2$e per 2024 USD"
+waterfall("drivers-vs-useeio-v1-2026.png", "Baseline\nUSEEIO v1.4", USEEIO, USEEIO_BARS, (0.215, 0.262), (11, 5.4), True,
+          bands=[("US model", 1, 3), ("Global model (US portion)", 4, 5)], ylabel=US_LABEL)
+US_KIND = {k: sum(v for _, v, kind in USEEIO_BARS if kind == k) for k in ("d", "m")}
+waterfall("summary-vs-useeio-v1-2026.png", "Baseline\nUSEEIO v1.4", USEEIO,
+          [("Data\nupdates", US_KIND["d"], "d"), ("Methodology\nchanges", US_KIND["m"], "m")],
+          (0.215, 0.262), (7, 4.8), True, ylabel=US_LABEL)
 waterfall("drivers-vs-ceda-v1-2026.png", "CEDA\n2025", CEDA, bars_of(CEDA_BARS), (0.50, 0.77), (11, 5.4), True)
 waterfall("rc-to-final-global-v1-2026.png", "v1-2026-rc", START_RC, bars_of(RC_BARS), (0.50, 0.59), (10, 5.2), False)
 rc_to_final()
+
+
+def factor_comparison():
+    """The two summary charts side by side, for the release page."""
+    panels = [("Against CEDA 2025 (65 published countries)", "summary-vs-ceda-v1-2026.png"),
+              ("Against USEEIO v1.4 (US)", "summary-vs-useeio-v1-2026.png")]
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5.4), dpi=300)
+    for ax, (title, name) in zip(axes, panels):
+        ax.imshow(plt.imread(OUT / name))
+        ax.set_title(title, color=INK, fontsize=12, loc="left")
+        ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(OUT / "factor-comparison-v1-2026.png", facecolor="white", bbox_inches="tight")
+    plt.close(fig)
+    print("factor-comparison-v1-2026.png")
+
+
+factor_comparison()
