@@ -17,11 +17,11 @@ Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emis
 
 ::::{important} Your footprint may not follow the median
 :class: dropdown
-A company's change depends on which sectors and countries its spend falls in. A small median can hide large moves in individual sectors, in both directions. From a sample of 400 corporate footprints, the median company sees almost no change (a 0.1% decrease). 27 of the 400 companies (8%) change by more than 20% in either direction.
+A company's change depends on which sectors and countries its spend falls in. A small median can hide large moves in individual sectors, in both directions. From a sample of 400 corporate footprints, the median company sees almost no change (a 0.1% decrease).
 
 :::{figure} ../images/company-footprint-change-useeio-v1-2026.png
 :label: v1-2026-company-footprint-change
-:alt: Histogram of the change in the footprint of 400 companies against USEEIO v1.4. Most companies change by less than 20% in either direction, clustered around zero, with a median of a 0.1% decrease. 27 companies change by more than 20%.
+:alt: Histogram of the change in the footprint of 400 companies against USEEIO v1.4. Most companies change by less than 20% in either direction, clustered around zero, with a median of a 0.1% decrease.
 :width: 90%
 
 **Change in the footprint of 400 companies, Cornerstone EEIO v1-2026 against USEEIO v1.4.** Each bar groups companies by the percentage change in their total footprint, in 2.5-point bins. Bars outside the shaded ±20% band are in green.
