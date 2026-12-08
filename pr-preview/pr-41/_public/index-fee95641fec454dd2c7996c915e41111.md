@@ -223,3 +223,9 @@ The tiers here are rounds of suppliers in a supply chain. They are not the same 
 - Disaggregating IO tables with incomplete information [@lindnerDisaggregatingInputOutput2012]
 - How two global MRIO databases reach a common, detailed sector list: Eora [@lenzenBuildingEora2013] and EXIOBASE [@stadlerEXIOBASEDevelopingTime2018]
 
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::
