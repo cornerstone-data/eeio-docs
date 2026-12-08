@@ -52,7 +52,7 @@ For example, the UK released the most updated version of their input-output seri
   - Sector-specific and benchmark informed improvements
   -
     - **Global electricity correction.** Electricity emissions were split into generation and delivery (transmission and distribution) and allocated to different types of consumers (industrial, commercial and residential) based on physical consumption (kWh) rather than average price paid across Tier 0, 1 and 2 countries.
-    - **International transport method harmonization.** Harmonized international transportation emissions to consistently be accounted for using the residence principle. This added international air and water GHG emissions of resident operators to every country whose GHG emissions source is territorial such as the US and China. Countries whose source is residence-based (U.K., Japan, Korea, European FIGARO countries and the OECD-route countries) were not subject to this change.
+    - **International transport method harmonization.** Harmonized international transportation emissions to consistently be accounted for using the residence principle. This added international air and water transport GHG emissions of resident operators to every country whose GHG emissions source is territorial such as the US and China. Countries whose source is residence-based (U.K., Japan, Korea, European FIGARO countries and the OECD-route countries) were not subject to this change.
 ```
 
 Besides the data and methodology changes, between the release candidate and the final version, the Cornerstone EEIO had two changes in the sector schema:

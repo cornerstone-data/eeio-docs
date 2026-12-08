@@ -46,7 +46,7 @@ Yes, slightly. Cornerstone EEIO uses 405 sectors, based on the BEA input-output 
 
 Compared with the release candidate, customs duties (4200ID) is no longer a sector, and aggregated waste (562000) is a sector again.
 
-See the [model reconciliation](releases/change-log-v1-2026.md#change-log-v1-2026-model-reconciliation) section of the change log for all 18 differences.
+See the [model reconciliation](releases/change-log-v1-2026.md#change-log-v1-2026-model-reconciliation) section of the change log for all 17 differences.
 :::
 
 :::{dropdown} Did the file format change?

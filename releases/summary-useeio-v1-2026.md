@@ -42,7 +42,7 @@ The modeling of imports (trade impact) raises the US factors most. Benchmark inf
 
 ### Model reconciliation
 
-The USEEIO and CEDA teams reviewed 18 differences between the two models for the US. For each, they adopted one model's approach or proposed an improvement. The differences can be categorized into 3 types: sectors schema, treatment of economic data and GHG attribution. For details on the differences, see the [model reconciliation section](#change-log-model-reconciliation) of the change log.
+The USEEIO and CEDA teams reviewed 17 differences between the two models for the US. For each, they adopted one model's approach or proposed an improvement. The differences can be categorized into 3 types: sectors schema, treatment of economic data and GHG attribution. For details on the differences, see the [model reconciliation section](#change-log-model-reconciliation) of the change log.
 
 One example of these differences is using the BEA after redefinition input output tables instead of the before redefinition tables. A detailed explanation of why this is the approach can be found on GitHub [here](https://github.com/cornerstone-data/methods/discussions/3).
 
