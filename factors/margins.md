@@ -44,11 +44,11 @@ The total margin factor is the sum of the three types. Services and electricity 
 
 ### Each year
 
-The margin factors are prepared for each year of the release, 2024 to 2026. Each margin coefficient is re-priced from 2024 with the price index of its margin sector and the price index of the commodity:
+The margin factors are prepared for each year of the release, 2017 to 2026. Each year from 2017 to 2024 uses that year's own margins and factors. There are no margin data for 2025 and 2026, so each 2024 margin coefficient is re-priced with the price index of its margin sector and the price index of the commodity:
 
 `A_margin,t[i, j] = A_margin[i, j] × (PI_i(t) ÷ PI_i(2024)) ÷ (PI_j(t) ÷ PI_j(2024))`
 
-and the margin sectors' factors `N` for the same year are used, re-priced as described in [](calculation.md#reporting-years). Each margin sector is re-priced with its own index.
+and the margin sectors' 2024 factors `N` are re-priced to the same year, as described in [](calculation.md#reporting-years). Each margin sector is re-priced with its own index.
 
 ## How they are published
 
