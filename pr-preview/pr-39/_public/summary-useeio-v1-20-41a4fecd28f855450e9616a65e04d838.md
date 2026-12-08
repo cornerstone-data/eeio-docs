@@ -17,14 +17,14 @@ Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emis
 
 ::::{important} Your footprint may not follow the median
 :class: dropdown
-A company's change depends on which sectors and countries its spend falls in. A small median can hide large moves in individual sectors, in both directions. From a sample of 400 corporate footprints, the median company will experience a decrease of [1.3%]. [TO UPDATE for the final version.]
+A company's change depends on which sectors and countries its spend falls in. A small median can hide large moves in individual sectors, in both directions. From a sample of 355 corporate footprints, the median company sees almost no change (a 0.1% decrease). 27 of the 355 companies (8%) change by more than 20% in either direction.
 
-:::{figure} ../images/rc-company-footprint-change.png
+:::{figure} ../images/company-footprint-change-useeio-v1-2026.png
 :label: v1-2026-company-footprint-change
-:alt: Histogram of the change in the footprint of 400 companies against USEEIO. Most companies change by less than 20% in either direction, clustered around zero, with a median of a 1.3% decrease and a few companies changing by more than 20%.
+:alt: Histogram of the change in the footprint of 355 companies against USEEIO v1.4. Most companies change by less than 20% in either direction, clustered around zero, with a median of a 0.1% decrease. 27 companies change by more than 20%.
 :width: 90%
 
-**Change in the footprint of 400 companies, Cornerstone EEIO v1-2026 against USEEIO v1.4.** Each bar groups companies by the percentage change in their total footprint. Bars outside the shaded ±20% band are in green. Bar heights are approximate.
+**Change in the footprint of 355 companies, Cornerstone EEIO v1-2026 against USEEIO v1.4.** Each bar groups companies by the percentage change in their total footprint, in 2.5-point bins. Bars outside the shaded ±20% band are in green.
 :::
 ::::
 
@@ -52,19 +52,19 @@ BEA publishes detailed (about 400-sector) US input-output tables only every 5 ye
 
 Cornerstone EEIO also uses facility-level reported emissions data from the US EPA's Greenhouse Gas Reporting Program (GHGRP) where most of the facilities in a sector report them, in place of using estimates based on 4-yr frequency fuel use data. The 2024 data includes 6,127 facility reports across 84 industries. This improvement provides a more accurate picture of the US economy. For example, the US sector emissions now match the totals reported across 87 cement plants (61 MT) in 2024. USEEIO undercounted them by ~20%, driving an increase in emission factors in kg CO₂e/USD.
 
-:::{figure} ../images/rc-cement-ef.png
+:::{figure} ../images/cement-ef-v1-2026.png
 :label: v1-2026-cement-ef
-:alt: Bar chart of the cement sector emission factor in kg CO₂e per USD. USEEIO 4.35, Cornerstone 5.21.
+:alt: Bar chart of the cement sector emission factor in kg CO₂e per 2024 USD. USEEIO v1.4 4.35, Cornerstone EEIO v1-2026 5.27.
 :width: 60%
 
-**Cement sector emission factor, USEEIO v1.4 and Cornerstone EEIO v1-2026.** In kg CO₂e per USD.
+**Cement sector emission factor, USEEIO v1.4 and Cornerstone EEIO v1-2026.** In kg CO₂e per 2024 USD.
 :::
 
 ### Trade impact: modeling imports
 
 USEEIO treated the US as a closed economy: every product used in the US was assumed to be made in the US. Cornerstone uses trade data to model each import in the country that produced it. Many imports come from more emissions-intensive economies such as China and India, so many US factors rise. Across all US sectors, the trade impact raises the production-weighted average factor by 5.6%. This is the main upward pressure and the main reason for the change for USEEIO users.
 
-One example is light trucks and utility vehicles. The US factor rises by ~24%, mostly because many of their components are now modeled as imports from the countries that make them. Public data suggests that about 60% of the components of a US-assembled light truck are imported, with Mexico the largest source, followed by Europe and Canada (see {numref}`v1-2026-us-parts-imports`).
+One example is light trucks and utility vehicles. The US factor rises by ~22%, mostly because many of their components are now modeled as imports from the countries that make them. Public data suggests that about 60% of the components of a US-assembled light truck are imported, with Mexico the largest source, followed by Europe and Canada (see {numref}`v1-2026-us-parts-imports`).
 
 :::{figure} ../images/rc-us-parts-imports.png
 :label: v1-2026-us-parts-imports

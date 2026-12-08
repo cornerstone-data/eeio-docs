@@ -46,7 +46,7 @@ Yes, slightly. Cornerstone EEIO uses 405 sectors, based on the BEA input-output 
 
 Compared with the release candidate, customs duties (4200ID) is no longer a sector, and aggregated waste (562000) is a sector again.
 
-See the [model reconciliation](releases/change-log-v1-2026.md#change-log-v1-2026-model-reconciliation) section of the change log for all 17 differences.
+See the [model reconciliation](#change-log-v1-2026-model-reconciliation) section of the change log for all 17 differences.
 :::
 
 :::{dropdown} Did the file format change?
@@ -58,8 +58,8 @@ Yes. The new release is different from Open CEDA and from the USEEIO Supply Chai
 :::{dropdown} How much will my footprint change?
 It depends on which sectors and countries your spend falls in.
 
-- **Coming from CEDA 2025:** production-weighted factors for the 65 published countries fall by 16.4%. In a sample of 400 corporate footprints, the median company sees a 14% decrease. [TO UPDATE: median from the v1-2026-rc.]
-- **Coming from the USEEIO Supply Chain GHG Emission Factors v1.4:** US production-weighted factors rise by 2.9%. In the same sample, the median company sees a 1.3% decrease. [TO UPDATE: median from the v1-2026-rc.]
+- **Coming from CEDA 2025:** production-weighted factors for the 65 published countries fall by 16.4%. In a sample of 355 corporate footprints, the median company sees a 12% decrease.
+- **Coming from the USEEIO Supply Chain GHG Emission Factors v1.4:** US production-weighted factors rise by 2.9%. In the same sample, the median company sees almost no change (a 0.1% decrease).
 
 A small median can hide large moves in individual sectors, in both directions. See [](releases/2026.md#how-do-the-emission-factors-change), [](releases/summary-ceda-v1-2026.md) and [](releases/summary-useeio-v1-2026.md).
 :::

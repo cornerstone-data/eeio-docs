@@ -17,7 +17,15 @@ Cornerstone EEIO v1-2026 is the continuation of CEDA 2025. For the published cou
 
 ::::{important} Your footprint may not follow the median
 :class: dropdown
-A company's change depends on which sectors and countries its spend falls in. A small median can hide large moves in individual sectors, in both directions. [TO UPDATE: median change in a sample of 400 corporate footprints, and the histogram, for the final version.]
+A company's change depends on which sectors and countries its spend falls in. A small median can hide large moves in individual sectors, in both directions. From a sample of 355 corporate footprints, the median company will experience a decrease of 12%.
+
+:::{figure} ../images/company-footprint-change-ceda-v1-2026.png
+:label: v1-2026-company-footprint-change-ceda
+:alt: Histogram of the change in the footprint of 355 companies against CEDA 2025. Nearly all companies decrease, mostly between 0% and 30%, with a median of a 12% decrease. Three companies increase slightly.
+:width: 90%
+
+**Change in the footprint of 355 companies, Cornerstone EEIO v1-2026 against CEDA 2025.** Each bar groups companies by the percentage change in their total footprint, in 2.5-point bins. Bars outside the shaded ±20% band are in green.
+:::
 ::::
 
 ## What drives the change for CEDA users
@@ -40,14 +48,14 @@ The chart groups some changes. **Model reconciliation** combines the US model ch
 
 Cornerstone adopts the most recent release of FIGARO, Eurostat's official input-output and emissions dataset. FIGARO is more granular than the OECD dataset for Europe, is available as a time series through 2023, and is updated every year, matching Cornerstone's release cadence.
 
-This data update lowers European factors by about 20% in median. The most significant change is in electricity factors, which fall in every EU country. This change is driven by an increase in renewable energy and by an increase in energy prices due to the gas-supply shocks the Ukraine war has caused in Europe. For example, Germany's power factor fell by 60%, as renewables grew from 35% to over 50% of generation and wholesale power prices more than doubled.
+This data update lowers European factors by about 25% in median. The most significant change is in electricity factors, which fall in every EU country. This change is driven by an increase in renewable energy and by an increase in energy prices due to the gas-supply shocks the Ukraine war has caused in Europe. For example, Germany's power factor fell by 56%, as renewables grew from 35% to over 50% of generation and wholesale power prices more than doubled.
 
-:::{figure} ../images/rc-germany-power.png
+:::{figure} ../images/germany-power-v1-2026.png
 :label: v1-2026-germany-power
 :alt: Bar showing that about 25% of the fall in Germany's power emission factor comes from a cleaner grid and about 75% from higher prices.
 :width: 100%
 
-**Germany's power emission factor falls by 60%.** About 25% of the change comes from a cleaner grid, as renewables grew from 35% to over 50% of generation, and about 75% from higher prices, as wholesale power prices more than doubled, from about €44 to €95 per MWh. Sources: Ember, Öko-Institut, SMARD, Vattenfall.
+**The FIGARO update lowers Germany's power emission factor by 56%.** About 25% of the change comes from a cleaner grid, as renewables grew from 35% to over 50% of generation, and about 75% from higher prices, as wholesale power prices more than doubled, from about €44 to €95 per MWh. Sources: Ember, Öko-Institut, SMARD, Vattenfall.
 :::
 
 ### Auto-balanced structural reflection (ABSR)
