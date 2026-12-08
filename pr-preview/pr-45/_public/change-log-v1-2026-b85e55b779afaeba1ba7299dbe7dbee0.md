@@ -20,7 +20,7 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
   -
     - Updated the U.S. GHG emissions data (totals and by sector) to **2024**, mainly from the **University of Maryland Greenhouse Gas Inventory and Analysis (UMD GHGIA)** [(link)](https://ghgi.cgs.umd.edu/data.html). Power-sector emissions come from **EPA eGRID**, and agricultural soil N2O uses the EPA GHGI 2023 tables.
   -
-    - **vs. CEDA and RC:** Global data updates
+    - **vs. CEDA:** Global data updates
     - **vs. USEEIO:** US data
 * - Data update
   - UK data
@@ -28,7 +28,7 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
     - Updated the UK IO tables released by the **U.K. Office for National Statistics** [(link)](https://www.ons.gov.uk/economy/nationalaccounts/supplyandusetables/datasets/ukinputoutputanalyticaltablesdetailed) from **2022 to 2024**, incorporating the most recent benchmark IO tables and time series.
     - Updated the U.K. GHG emissions data released by the **U.K. Office for National Statistics** [(link)](https://www.ons.gov.uk/economy/environmentalaccounts/datasets/ukenvironmentalaccountsatmosphericemissionsgreenhousegasemissionsbyeconomicsectorandgasunitedkingdom) from **2022 to 2024**.
   -
-    - **vs. CEDA and RC:** Global data updates
+    - **vs. CEDA:** Global data updates
     - **vs. USEEIO:** Trade impact
 * - Data update
   - China data
@@ -36,7 +36,7 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
     - Updated the China IO tables released by the **National Bureau of Statistics of China (NBS)** [(link)](https://www.stats.gov.cn/sj/ndsj/2025/html/sm03.htm) from **2020 to 2023**, incorporating the most recent benchmark IO tables.
     - Updated the China GHG emissions data from **2020 to 2023**, based on China's first **Biennial Transparency Report (BTR1)** inventory and **NBS** energy statistics. CO2 by fuel comes from **Our World in Data (OWID)** [(link)](https://github.com/owid/co2-data), CH4 and N2O from the **Community Emissions Data System (CEDS)** [(link)](https://zenodo.org/records/15059443), and F-gases are projected from 2021 to 2023 with the **Emissions Database for Global Atmospheric Research (EDGAR)** [(link)](https://edgar.jrc.ec.europa.eu/dataset_ghg2024).
   -
-    - **vs. CEDA and RC:** Global data updates
+    - **vs. CEDA:** Global data updates
     - **vs. USEEIO:** Trade impact
 * - Data update
   - Europe & other global data
@@ -46,7 +46,7 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
     - Improved disaggregation of waste, oil and gas, farming and waste water industries by supplementing the model with more recent country and industry specific data.
     - Replaced EDGAR CO₂ with IEA and CEDS data, and used sector-level CO₂ data for China, Japan and Korea.
   -
-    - **vs. CEDA and RC:** Global data updates
+    - **vs. CEDA:** Global data updates
     - **vs. USEEIO:** Trade impact
 * - Data update
   - Global trade data
@@ -54,16 +54,14 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
     - Updated global trade data from **BACI**, built by **CEPII** from **UN Comtrade** data [(link)](https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html), from **2023 to 2024**.
     - Global trade data is supplemented with **FIGARO trade data** [(link)](https://ec.europa.eu/eurostat/en/web/esa-supply-use-input-tables/database), and **OECD ICIO trade data** where FIGARO has no data, for the sectors that BACI does not cover.
   -
-    - **vs. CEDA and RC:** Global data updates
+    - **vs. CEDA:** Global data updates
     - **vs. USEEIO:** Trade impact
 * - Methodology improvements
   - Model reconciliation
   -
     - USEEIO and CEDA teams reviewed 17 differences between the models for the US and either adopted one of the model's approaches or proposed an improvement. The differences can be categorized into 3 types: sectors schema, treatment of economic data and GHG attribution. For details on the differences, see the [model reconciliation section](#change-log-v1-2026-model-reconciliation) below.
-    - Rebuilt the rest of the world from its own input-output tables, and scaled gross output and final demand from each country's IO data year to 2024.
   -
     - **vs. CEDA:** Model reconciliation
-    - **vs. RC:** Global reconciliation
     - **vs. USEEIO:** Model reconciliation
 * - Methodology improvements
   - Auto-balancing structural reflection (ABSR)
@@ -71,7 +69,7 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
     - Improved disaggregation of non-US economic data into detailed sectors using a new block scaling method.
     - Kept the use of reflected rows inside each source-table sector when the model balances the disaggregated tables.
   -
-    - **vs. CEDA and RC:** ABSR
+    - **vs. CEDA:** ABSR
     - **vs. USEEIO:** Trade impact
 * - Methodology improvements
   - US nowcasting and facility reported data
@@ -89,14 +87,14 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
     - Corrected the AR5-to-AR6 conversion. It was applied twice for the OECD-route countries and was missing for SF6 and NF3 in China and Korea.
     - Fixed the price of heat in FIGARO countries.
   -
-    - **vs. CEDA and RC:** Bug fixes
+    - **vs. CEDA:** Bug fixes
     - **vs. USEEIO:** Trade impact
 * - Methodology improvements
   - Benchmark informed improvements
   -
     - Leveraged third-party benchmark data created with ~1,000 data sources to review key sectors that drive ~50% of global emissions, producing one of three outcomes: benchmark improvements, model improvements or documentation of known discrepancies. More on why we benchmark in [](../benchmarking/index.md).
   -
-    - **vs. CEDA and RC:** Sector-specific & benchmark informed improvements
+    - **vs. CEDA:** Sector-specific & benchmark informed improvements
     - **vs. USEEIO:** Sector-specific & benchmark informed improvements
 * - Methodology improvements
   - Price indexes and FX
@@ -110,23 +108,23 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
   -
     - Electricity emissions were split into generation and delivery (transmission and distribution). Emissions are allocated to consumers based on physical consumption (kWh) rather than average price paid. This applies to Tier 0 and Tier 1 countries and to the Tier 2 countries with electricity price data. In the US, consumers are industrial, commercial and residential; in other countries, households and business.
   -
-    - **vs. CEDA and RC:** Sector-specific & benchmark informed improvements
+    - **vs. CEDA:** Sector-specific & benchmark informed improvements
     - **vs. USEEIO:** Trade impact
 * - Methodology improvements
   - International transport method harmonization
   -
     - Harmonized international transportation emissions to consistently be accounted for using the residence principle. This added the international air and water CO₂ of resident operators, from the OECD, to every country whose GHG emissions source is territorial: the US (air and water), China (water), and the ten non-EU FIGARO countries (Argentina, Australia, Brazil, Canada, India, Indonesia, Mexico, Russia, Saudi Arabia, and South Africa), whose CO₂ is rebuilt from CEDS. Countries whose source is residence-based (the U.K., Japan, South Korea, the 30 European FIGARO countries, and the OECD-route countries) were not subject to this change.
   -
-    - **vs. CEDA and RC:** Sector-specific & benchmark informed improvements
+    - **vs. CEDA:** Sector-specific & benchmark informed improvements
     - **vs. USEEIO:** Trade impact
 * - Methodology improvements
-  - US import valuation
+  - Global reconciliation
   -
     - Removed import duties and freight and insurance charges from US imports, to match the duty-free value of foreign imports. The freight and insurance charges are not yet reassigned to transport sectors.
     - Removed the customs duties sector (4200ID) from the schema, because it is a valuation row, not a product.
+    - Rebuilt the rest of the world from its own input-output tables, and scaled gross output and final demand from each country's IO data year to 2024.
   -
     - **vs. CEDA:** Model reconciliation
-    - **vs. RC:** Global reconciliation
     - **vs. USEEIO:** Trade impact
 ```
 
