@@ -13,8 +13,8 @@ This release candidate will be superseded in December by the full 2026 release, 
 
 ### Spend-based GHG Emission Factors
 
-- **Main**: emission factors in producer and purchaser price. [Download from Zenodo](https://zenodo.org/records/23396891)
-- **US Margins**: margin emission factors for the US. [Download from Zenodo](https://zenodo.org/records/23396891)
+- **Main**: cradle-to-gate emission factors in producer and purchaser price, 2024–2026. [Download from Zenodo](https://zenodo.org/records/23396891)
+- **US Margins**: gate-to-shelf margin emission factors in purchaser price, 2024–2026. [Download from Zenodo](https://zenodo.org/records/23396891)
 
 :::{note} Why have a Release Candidate?
 :class: dropdown
