@@ -19,7 +19,7 @@ Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emis
 :class: dropdown
 A company's change depends on which sectors and countries its spend falls in. A small median can hide large moves in individual sectors, in both directions. From a sample of 400 corporate footprints, the median company will experience a decrease of [1.3%]. [TO UPDATE for the final version.]
 
-:::{figure} ../images/company-footprint-change.png
+:::{figure} ../images/rc-company-footprint-change.png
 :label: v1-2026-company-footprint-change
 :alt: Histogram of the change in the footprint of 400 companies against USEEIO. Most companies change by less than 20% in either direction, clustered around zero, with a median of a 1.3% decrease and a few companies changing by more than 20%.
 :width: 90%
@@ -52,7 +52,7 @@ BEA publishes detailed (about 400-sector) US input-output tables only every 5 ye
 
 Cornerstone EEIO also uses facility-level reported emissions data from the US EPA's Greenhouse Gas Reporting Program (GHGRP) where most of the facilities in a sector report them, in place of using estimates based on 4-yr frequency fuel use data. The 2024 data includes 6,127 facility reports across 84 industries. This improvement provides a more accurate picture of the US economy. For example, the US sector emissions now match the totals reported across 87 cement plants (61 MT) in 2024. USEEIO undercounted them by ~20%, driving an increase in emission factors in kg CO₂e/USD.
 
-:::{figure} ../images/cement-ef.png
+:::{figure} ../images/rc-cement-ef.png
 :label: v1-2026-cement-ef
 :alt: Bar chart of the cement sector emission factor in kg CO₂e per USD. USEEIO 4.35, Cornerstone 5.21.
 :width: 60%
