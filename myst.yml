@@ -9,13 +9,14 @@ project:
   github: https://github.com/cornerstone-data/eeio-docs
   bibliography:
     - references.bib
-  # OECD (403) and China NBS block CI link checkers; keep --strict for other URLs.
+  # OECD, CEPII and China NBS block CI link checkers; keep --strict for other URLs.
   error_rules:
     - rule: link-resolves
       severity: ignore
       keys:
         - 'https://www.oecd.org/**'
         - 'https://www.stats.gov.cn/**'
+        - 'https://www.cepii.fr/**'
   exclude:
     - README.md
     - CONTRIBUTING.md
