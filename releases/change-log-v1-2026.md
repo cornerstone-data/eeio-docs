@@ -33,7 +33,7 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
 * - Data update
   - China data
   -
-    - Updated the China IO tables released by the **National Bureau of Statistics of China (NBS)** [(link)](https://data.stats.gov.cn/ifnormal.htm?u=/files/html/quickSearch/trcc/trcc01.html&h=740) from **2020 to 2023**, incorporating the most recent benchmark IO tables.
+    - Updated the China IO tables released by the **National Bureau of Statistics of China (NBS)** [(link)](https://www.stats.gov.cn/sj/ndsj/2025/html/sm03.htm) from **2020 to 2023**, incorporating the most recent benchmark IO tables.
     - Updated the China GHG emissions data from **2020 to 2023**, based on China's first **Biennial Transparency Report (BTR1)** inventory and **NBS** energy statistics. CO2 by fuel comes from **Our World in Data (OWID)** [(link)](https://github.com/owid/co2-data), CH4 and N2O from the **Community Emissions Data System (CEDS)** [(link)](https://zenodo.org/records/15059443), and F-gases are projected from 2021 to 2023 with the **Emissions Database for Global Atmospheric Research (EDGAR)** [(link)](https://edgar.jrc.ec.europa.eu/dataset_ghg2024).
   -
     - **vs. CEDA and RC:** Global data updates
