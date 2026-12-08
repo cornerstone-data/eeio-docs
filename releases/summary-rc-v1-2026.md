@@ -29,7 +29,7 @@ For example, the UK released the most updated version of their input-output seri
   - Category
   - What changed?
 * - Methodology improvements
-  - Model reconciliation
+  - Global reconciliation
   -
     - Rebuilt the rest of the world from its own input-output tables, and scaled gross output and final demand from each country's IO data year to 2024.
     - Removed import duties and freight and insurance charges from US imports, to match the duty-free value of foreign imports.
