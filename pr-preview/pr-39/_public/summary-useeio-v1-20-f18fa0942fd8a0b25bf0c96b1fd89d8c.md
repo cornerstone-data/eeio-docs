@@ -4,15 +4,15 @@ subtitle: "Cornerstone EEIO v1-2026 (final version)"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emission Factors v1.4. For US factors, the net change is on median [−0.8%] in kg CO₂e per 2024 USD (production-weighted), driven by a combination of data and methodology changes.
+Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emission Factors v1.4. For US factors, the production-weighted average emission factor rises by 2.9%, from 0.2450 to 0.2522 kg CO₂e per 2024 USD. Methodology changes raise it by 2.3%. Data updates raise it by 0.6%.
 :::
 
-:::{figure} ../images/summary-vs-useeio.png
+:::{figure} ../images/summary-vs-useeio-v1-2026.png
 :label: v1-2026-summary-vs-useeio
-:alt: Waterfall chart of the US emission factor. From USEEIO v1.4 at 0.2474, data updates add 0.4% and methodology changes remove 1.2%, ending at 0.2454 for Cornerstone EEIO v1-2026, 0.8% lower.
+:alt: Waterfall chart of the US production-weighted emission factor. From USEEIO v1.4 at 0.2450, data updates add 0.6 percent and methodology changes add 2.3 percent, ending at 0.2522 for Cornerstone EEIO v1-2026, 2.9 percent higher.
 :width: 80%
 
-**Cornerstone EEIO v1-2026 against USEEIO v1.4 (US).** US production-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes.
+**Cornerstone EEIO v1-2026 against USEEIO v1.4 (US).** US production-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes. All values use the same weights: the published gross output of the final version, US sectors.
 :::
 
 ::::{important} Your footprint may not follow the median
@@ -30,14 +30,14 @@ A company's change depends on which sectors and countries its spend falls in. A 
 
 ## What drives the change for USEEIO users
 
-Three changes drive ~95% of the impact: model reconciliation, nowcasting and facility-reported data, and the modeling of imports. [TO CONFIRM for the final version, including whether the time-series update and other changes since the v1-2026-rc move these drivers.]
+The modeling of imports (trade impact) raises the US factors most. Benchmark informed improvements also raise them. Model reconciliation and nowcasting with facility-reported data lower them. The US data update changes them little.
 
-:::{figure} ../images/drivers-vs-useeio.png
+:::{figure} ../images/drivers-vs-useeio-v1-2026.png
 :label: v1-2026-drivers-vs-useeio
-:alt: Waterfall chart of the change in the US production-weighted emission factor from USEEIO v1.4 at 0.2474 to Cornerstone EEIO v1-2026 at 0.2454, 0.8 percent lower, by driver: model reconciliation, US data, nowcasting and facility data, trade impact and benchmark-informed improvements.
+:alt: Waterfall chart of the change in the US production-weighted emission factor from USEEIO v1.4 at 0.2450 to Cornerstone EEIO v1-2026 at 0.2522, 2.9 percent higher. Steps, in percent of USEEIO v1.4: in the US model, model reconciliation minus 3.2, US data plus 0.6, nowcasting and facility reported data minus 2.2; in the global model, trade impact plus 5.6, benchmark informed improvements plus 2.1.
 :width: 100%
 
-**Change in the US production-weighted emission factor from USEEIO v1.4 to Cornerstone EEIO v1-2026, by driver.** Percentages are changes relative to the USEEIO baseline. [TO UPDATE: chart is from the v1-2026-rc; replace with the final version drivers.]
+**Change in the US production-weighted emission factor from USEEIO v1.4 to Cornerstone EEIO v1-2026, by driver.** Percentages are changes relative to the USEEIO baseline. All values use the same weights: the published gross output of the final version, US sectors. The US model steps compare runs of the US model on its own with USEEIO v1.4. Each step is the difference between two cumulative runs, so its size depends on its position in the sequence. In the nowcasting and facility reported data step, nowcasting lowers the factor by 3.6% and facility reported data raise it by 1.4%. The global model steps start from the same US model inside the global model. Benchmark informed improvements are the country fixes from third-party benchmarks, the global electricity correction and the international transport harmonization. Trade impact is every other change from the global model: imports modeled in the countries that produce them, and the data and method changes of those countries.
 :::
 
 ### Model reconciliation
@@ -62,7 +62,7 @@ Cornerstone EEIO also uses facility-level reported emissions data from the US EP
 
 ### Trade impact: modeling imports
 
-USEEIO treated the US as a closed economy: every product used in the US was assumed to be made in the US. Cornerstone uses trade data to model each import in the country that produced it. Many imports come from more emissions-intensive economies such as China and India, so US factors tend to rise by 10 to 30% on average. This is the main upward pressure and the main reason for the change for USEEIO users.
+USEEIO treated the US as a closed economy: every product used in the US was assumed to be made in the US. Cornerstone uses trade data to model each import in the country that produced it. Many imports come from more emissions-intensive economies such as China and India, so many US factors rise. Across all US sectors, the trade impact raises the production-weighted average factor by 5.6%. This is the main upward pressure and the main reason for the change for USEEIO users.
 
 One example is light trucks and utility vehicles. The US factor rises by ~24%, mostly because many of their components are now modeled as imports from the countries that make them. Public data suggests that about 60% of the components of a US-assembled light truck are imported, with Mexico the largest source, followed by Europe and Canada (see {numref}`v1-2026-us-parts-imports`).
 
