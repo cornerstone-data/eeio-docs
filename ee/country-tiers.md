@@ -138,7 +138,7 @@ Tier 2 countries take their emissions from the same source as their IO table, so
 |  | FIGARO | ICIO |
 |---|---|---|
 | Publisher | Eurostat [@eurostatGreenhouseGasEmission2026] | OECD [@oecdGreenhouseGasFootprints2025; @yamanoCO2EmissionsEmbodied2020] |
-| Version | 2025 FIGARO tables | 2025 |
+| Version | 2026 edition | 2025 edition |
 | Data year | Each model year to 2023; 2023 for 2024 | Each model year to 2022; 2022 for 2023 and 2024 |
 | Sectors | 64 industries (NACE Rev. 2) | 50 industries (ISIC Rev. 4) |
 | Gases | CO₂, CH₄, N₂O, HFCs, PFCs, and SF₆ with NF₃ | Total CO₂e only |
@@ -157,10 +157,8 @@ For both groups, FIGARO's industries are first converted to products using FIGAR
 - **Electricity, gas, and heat** are separated using Eurostat energy balances [@eurostatCompleteEnergyBalances2026], published prices, and CEDS gas distribution methane. Electricity is then split into generation and delivery (see [](#electricity)).
 - **Water, sewerage, and waste** are separated, and waste is split over the seven waste sectors (see [](#waste-and-wastewater)).
 - **Agriculture** is split into farm sectors using FAOSTAT CH₄ and N₂O by animal and crop [@faoFAOSTATEmissionsTotals2025] and Eurostat agricultural accounts [@eurostatEconomicAccountsAgriculture2026]. Fertilizer N₂O follows each country's nitrogen use by crop from the IFA's Fertilizer Use by Crop survey [@ludemannGlobalDataFertilizer2022], where the country has one. Brazil's manure methane is split by animal.
-- **Mining** is split into coal, oil and gas, metal ores, quarrying, and support activities at national output shares, with CEDS fugitive emissions on their own slice. Fugitives on a slice with no output go to refining and gas supply. Indonesia's coal mining takes about 1 million tonnes of methane, the mean of four independent estimates including satellite measurements, in place of CEDS's 7.9, and the diesel burned at its mines; both move with coal output in other years.
+- **Mining** is split into coal, oil and gas, metal ores, quarrying, and support activities at national output shares, with CEDS fugitive emissions on their own slice. Fugitives on a slice with no output go to refining and gas supply. Indonesia's coal mining takes about 1 million tonnes of methane in place of CEDS's 7.9. That is the mean of four independent estimates: Ember's from company reports [@emberChasingVolumeLosing2025], a satellite inversion [@shenNationalQuantificationsMethane2023], Global Energy Monitor's mine tracker [@globalenergymonitorGlobalCoalMine2026], and Climate TRACE [@climatetraceGreenhouseGasEmissions2026]. It also takes the diesel burned at its mines. Both move with coal output in other years.
 - **Non-metallic minerals and basic metals** are split as in the IO table, at national output and emission shares.
-
-The emissions are built on the 2025 FIGARO tables, while the FIGARO IO tables are the 2026 edition. Only each country's direct emissions by industry are used, so the difference matters mainly for non-EU countries, where Eurostat estimates the emissions.
 
 The products are then mapped to the common sectors with {term}`ABSR`. The last gas group, SF₆ with NF₃, is split using the U.S. share of SF₆ in each sector.
 
@@ -182,7 +180,7 @@ Outside the U.S., sources give waste one sector, or one with water and sewerage.
 
   Where a country's inventory has no split for a gas, the median of countries in the same World Bank income group is used. On the FIGARO and ICIO routes, the inventories change how the source's waste total is shared, not the total.
 
-Landfill methane in national inventories, and in CEDS, is the methane given off in the year by waste landfilled in earlier years. It is used as reported.
+Landfill methane in national inventories, and in CEDS, is the methane given off in the year by waste landfilled in earlier years, as the IPCC first-order decay method estimates it. It is used as reported. So the landfilling sector's emissions in a year come mostly from waste put in the ground in earlier years, not from the waste it takes in that year, and its intensity per dollar reflects a country's landfilling history as well as its current practice. A country that has cut landfilling recently still shows the methane of the waste it landfilled before. China's landfill methane is estimated the same way, from city landfill tonnes, fit to its inventory (see [](#china-in-other-years)).
 
 (electricity)=
 ### Electricity
@@ -267,7 +265,6 @@ For the data year of each country's IO table, see [](../reference/methods-by-cou
 :::{seealso} Checks we run
 - Each country's total emissions are kept through splitting and allocation in its data year.
 - Fossil-only CO₂: each source's CO₂ is checked for biomass CO₂, and the UK's is taken out.
-- Power CO₂ in the UK and FIGARO countries is compared with direct CO₂ from Ember generation.
 - **U.S. facility floor and ceiling.** After the U.S. emissions are allocated, every industry's emissions are held at or above what its own facilities report to the {term}`GHGRP`, and industries whose facilities cover nearly all their combustion are held at or below it. U.S. national totals for each activity and gas are unchanged.
 
 See [Validation](#validation-hub).

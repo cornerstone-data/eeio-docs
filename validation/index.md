@@ -44,6 +44,7 @@ Data are checked when they arrive, as they move through each step of the build, 
 
 - **Other years of the same data.** Each data update is compared with the previous year of the same source, checking sector counts, totals, and which sectors move most. Over the U.S. time series from 2017 to 2024, changes in emissions are checked against changes in output, sector by sector.
 - **Other sources.** The model's U.S. emissions by sector are compared with facility totals from GHGRP. To choose the Tier 2 source, FIGARO and the OECD ICIO were compared cell by cell for 2020 across the 45 countries both cover, on common grids of 44 sector groups for the IO tables and 43 for emissions. FIGARO was chosen for the 40 Tier 2 countries it covers, and the ICIO is used for the other 20 (see [](../reference/methods-by-country.md)).
+- **Power CO₂.** Power CO₂ in the UK and the FIGARO countries is compared with direct CO₂ from Ember generation by fuel at IPCC emission factors [@emberYearlyElectricityData2026]. Where the two differ, the source and its sector mapping are checked.
 - **Gaps.** Coverage is checked for every country and sector. Where a country has no output or no emissions for a sector, its emission factor is filled from its region, as described in [](../factors/calculation.md#filling-missing-country-factors).
 
 ## 3. Model validation
