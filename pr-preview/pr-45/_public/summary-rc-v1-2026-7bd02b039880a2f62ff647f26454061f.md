@@ -4,7 +4,7 @@ subtitle: "Cornerstone EEIO v1-2026 (final version) against v1-2026-rc"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO v1-2026 builds on the v1-2026-rc (Release Candidate) published on October 27, 2026. For the published countries, the final version raises the production-weighted average emission factor by 8.0%, from 0.5285 to 0.5706 kg CO₂e per 2024 USD. Five groups of changes explain the difference: model reconciliation, data updates, bug fixes, price indexes and exchange rates, and sector-specific and benchmark informed improvements.
+Cornerstone EEIO v1-2026 builds on the v1-2026-rc (Release Candidate) published on October 27, 2026. For the published countries, the final version raises the production-weighted average emission factor by 8.0%. Five groups of changes explain the difference: global reconciliation, data updates, bug fixes, price indexes and exchange rates, and sector-specific and benchmark informed improvements.
 :::
 
 :::{figure} ../images/rc-to-final-global-v1-2026.png
