@@ -182,7 +182,7 @@ For more detail, or custom support on how the changes affect your footprint, you
 :::
 
 :::{dropdown} How do I report a possible error or ask a question?
-Post a comment in the [feedback discussion](https://github.com/orgs/cornerstone-data/discussions/7) on GitHub. Please include the sector code, the country, the year and the tab (`PRO` or `PUR`), so we can reproduce it. For additional support, enquire about the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
+Email [team@cornerstonedata.org](mailto:team@cornerstonedata.org?subject=%5Bv1-2026%20feedback%5D) with the subject "[v1-2026 feedback]". Please include the sector code, the country, the year and the tab (`PRO` or `PUR`), so we can reproduce it. For additional support, enquire about the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
 :::
 
 +++
