@@ -73,6 +73,7 @@ project:
         - file: reference/glossary.md
         - file: reference/notation.md
         - file: reference/methods-by-country.md
+        - file: reference/data-sources.md
 site:
   template: book-theme
   nav:
