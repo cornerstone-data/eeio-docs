@@ -12,8 +12,8 @@ The **Cornerstone EEIO model** is the multi-regional input-output model describe
 
 | Release | Type | Date | Data products |
 |---|---|---|---|
-| [v1-2026](2026.md) | Final version | December 8, 2026 | Spend-based GHG emission factors for 2017 to 2026, at producer and purchaser price. |
-| [v1-2026-rc](rc.md) | Release candidate | October 27, 2026 | Spend-based GHG emission factors for 2024, 2025 and 2026, at producer and purchaser price. Tentative to change until final version is released. |
+| [v1-2026](2026.md) | Final version | December 8, 2026 | Spend-based GHG emission factors for 2017 to 2026, at producer and purchaser price. US Margins Factors are provided separately. |
+| [v1-2026-rc](rc.md) | Release candidate | October 27, 2026 | Spend-based GHG emission factors for 2024, 2025 and 2026, at producer and purchaser price. US Margins Factors are provided separately. Superseded by final version. |
 
 For the files in each release and how they are organized, see [](../factors/whats-in-a-release.md).
 
