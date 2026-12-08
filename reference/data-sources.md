@@ -178,3 +178,10 @@ None of them changes a country's total emissions.
 | IMF, World Economic Outlook, October 2021 | 2018 GDP of Tier 3 countries, the base that their CO₂ per unit of GDP is moved from | Tier 3 | October 2021 | 2018 | To confirm | [@imfWorldEconomicOutlook2021] |
 | Standardized Emission and Waste Inventories (StEWI), Cornerstone fork | Reading GHGRP, NEI, and eGRID in one facility format, and matching facilities across them | Tier 0 | Pinned inventory and match-list versions | 2017–2024 | To confirm | [@cornerstoneStandardizedInventories2026] |
 | Cornerstone, NAICS year concordance and NAICS 2017 to BEA detail crosswalk | Placing facility records on BEA industries | Tier 0 | 2017 vintage | | To confirm | |
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::

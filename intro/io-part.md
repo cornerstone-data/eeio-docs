@@ -27,3 +27,10 @@ Plan §3.1.2 · target: **RC (Oct 27)**
 - **From the field:** *to be added*
 - **Cornerstone papers:** *to be added*
 - **Code:** *to be added*
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::

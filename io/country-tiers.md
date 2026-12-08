@@ -279,3 +279,9 @@ Coverage differs a lot between countries. Producer prices cover nearly every sec
 - **How it affects results:** Differences in industry structure between Tier 3 countries are not captured. Factors for these countries carry more uncertainty than those for Tiers 0 to 2.
 :::
 
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::
