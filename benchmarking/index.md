@@ -85,3 +85,10 @@ The goal is not an exact match to one external number. It is whether our estimat
 :::{seealso} Related
 Internal accounting checks live on [](../validation/index.md). Version-specific headlines appear in the [](../releases/index.md).
 :::
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::
