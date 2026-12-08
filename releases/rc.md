@@ -44,27 +44,13 @@ Together these make the 2017–2026 time series possible.
 
 ## Why do these improvements matter?
 
-They translate real world changes to corporate footprints. Three examples show how:
-
-### New data for China
-
-Cornerstone adopts the most recent economic data released by the Chinese National Bureau of Statistics (2023 vs. 2020), which reflects methodology changes, changes in the economic structure, and sector-specific decarbonization.
-
-For example, China’s battery factor rises by ~30% driven by a change in the composition of battery production in China. From 2020 to 2023, battery production more than tripled, but more importantly it shifted to require more Lithium-ion and less Lead-acid as inputs. This is because the majority of the market growth in batteries are in EVs and grid storage that require lithium-ion. Lithium-ion needs lithium chemicals and power-hungry cell factories, being more carbon intensive per dollar than lead-acid batteries, driving the emission factor up.
-
-:::{figure} ../images/rc-china-battery.png
-:label: rc-china-battery
-:alt: Stacked bar chart of China battery production. In 2020, output was 382 GWh, mostly lead-acid. In 2023, output was 1,183 GWh, mostly lithium-ion.
-:width: 65%
-
-**China battery production, 2020 and 2023.** Output in GWh. The split by battery type is approximate. Sources: NBS input-output tables 2020 and 2023; MIIT; China lead-acid battery industry statistics.
-:::
+They translate real world changes to corporate footprints. Two examples show how:
 
 ### New data for Europe
 
 Cornerstone adopts the most recent release of FIGARO, Eurostat’s official input-output and emissions dataset. FIGARO is more granular than the OECD dataset for Europe, is available as a time series through 2023, and is updated every year, matching Cornerstone’s release cadence.
 
-This data update lowers European factors by about 4% in median. The most significant change is in electricity factors, which fall in every EU country. This change is driven by an increase in renewable energy and by an increase in energy prices due to the gas-supply shocks the Ukraine war has caused in Europe. For example, Germany’s power factor fell by 60%, as renewables grew from 35% to over 50% of generation and wholesale power prices more than doubled.
+This data update lowers European factors across the board, with the most significant change in electricity which falls in every EU country. This change is driven by an increase in renewable energy and by an increase in energy prices due to the gas-supply shocks the Ukraine war has caused in Europe. For example, Germany’s power factor fell by 60%, as renewables grew from 35% to over 50% of generation and wholesale power prices more than doubled.
 
 :::{figure} ../images/rc-germany-power.png
 :label: rc-germany-power
@@ -76,7 +62,7 @@ This data update lowers European factors by about 4% in median. The most signifi
 
 ### Incorporation of imports in the US
 
-USEEIO treated the US as a closed economy: every product used in the US was assumed to be made in the US. Cornerstone uses trade data to model each import in the country that produced it. Many imports come from more emissions-intensive economies such as China and India, so US factors tend to rise by 10 to 30% on average. This is the main upward pressure and the main reason for the change for USEEIO users. One example is light trucks and utility vehicles. The US factor rises by ~24%, mostly because many of their components are now modeled as imports from the countries that make them. Public data suggests that about 60% of the components of a US-assembled light truck are imported, with Mexico the largest source, followed by Europe and Canada (see {numref}`rc-us-parts-imports`).
+USEEIO treated the US as a closed economy: every product used in the US was assumed to be made in the US. Cornerstone uses trade data to model each import in the country that produced it. Many imports come from more emissions-intensive economies such as China and India, so US factors tend to rise by 10 to 30% on average. This is the main upward pressure and the main reason for the change for USEEIO users. One example is light trucks and utility vehicles. The US factor rises by ~50%, mostly because many of their components are now modeled as imports from the countries that make them. Public data suggests that about 60% of the components of a US-assembled light truck are imported, with Mexico the largest source, followed by Europe and Canada (see {numref}`rc-us-parts-imports`).
 
 :::{figure} ../images/rc-us-parts-imports.png
 :label: rc-us-parts-imports
@@ -116,10 +102,3 @@ We benchmarked the direct emission factor (`D`) of 88 sectors, chosen because th
 | **Insufficient data available to benchmark using the same scope.** These emission factors tend to be in poorly-studied sectors with no commonly used third-party data references such as waste water and grain farming. | **10** | **11%** | **2%** |
 
 A sector counts as manually reviewed when someone investigated its gap and reached one of the three outcomes in [](../benchmarking/index.md): a sharper benchmark, a model improvement, or a documented difference. Sectors within 25% of the benchmark were not all reviewed in this depth, because the gap gave no reason to.
-
-+++
-
-:::{div}
-:class: page-status
-Applies to: v1-2026-rc
-:::

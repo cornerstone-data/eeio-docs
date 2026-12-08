@@ -95,10 +95,3 @@ The USEEIO Supply Chain GHG Emission Factors were published per purchaser dollar
 - How the purchaser-price factors are calculated: [](calculation.md#purchaser-price)
 - How to choose between producer and purchaser price: [](user-guidance.md#choose-between-purchaser-and-producer-price)
 :::
-
-+++
-
-:::{div}
-:class: page-status
-Applies to: v1-2026-rc
-:::
