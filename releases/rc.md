@@ -7,9 +7,14 @@ subtitle: "Release note · Release date: October 27, 2026"
 The v1-2026-rc (Release Candidate) is the first stage of a phased approach to releasing Cornerstone EEIO v1-2026, the successor of USEEIO and CEDA. It publishes the model's primary data product: spend-based GHG emission factors, in kg CO₂e per USD, for 405 sectors across 148 countries, plus 21 regional averages and one global average. The factors are cradle-to-gate, use 2024 as the base year, and are available for 2024, 2025 and 2026 measurements.
 
 This release candidate will be superseded in December by the full 2026 release, which will include a time series of emission factors from 2017 to 2026 and will be accompanied by the model matrices, in a format still to be decided.
-
-Download this release on [Zenodo](https://zenodo.org/doi/10.5281/zenodo.23396891) here.
 :::
+
+## Data products
+
+### Spend-based GHG Emission Factors
+
+- **Main**: emission factors in producer and purchaser price. [Download from Zenodo](https://zenodo.org/records/23396891)
+- **US Margins**: margin emission factors for the US. [Download from Zenodo](https://zenodo.org/records/23396891)
 
 :::{note} Why have a Release Candidate?
 :class: dropdown
