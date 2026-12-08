@@ -113,7 +113,7 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
 * - Methodology improvements
   - International transport method harmonization
   -
-    - Harmonized international transportation emissions to consistently be accounted for using the residence principle. This added the international air and water transport CO2 emissions of resident operators to every country whose GHG emissions source is territorial, such as the US. China received the water transport addition only; its aviation emissions use a separate residence-based correction. The 10 FIGARO countries built from CEDS data (Argentina, Australia, Brazil, Canada, Indonesia, India, Mexico, Russia, Saudi Arabia and South Africa) also received this change. Countries whose source is residence-based (U.K., Japan, Korea, European FIGARO countries and the OECD-route countries) were not subject to this change.
+    - Harmonized international transportation emissions to consistently be accounted for using the residence principle. This added the international air and water CO₂ of resident operators, from the OECD, to every country whose GHG emissions source is territorial: the US (air and water), China (water), and the ten non-EU FIGARO countries (Argentina, Australia, Brazil, Canada, India, Indonesia, Mexico, Russia, Saudi Arabia, and South Africa), whose CO₂ is rebuilt from CEDS. Countries whose source is residence-based (the U.K., Japan, South Korea, the 30 European FIGARO countries, and the OECD-route countries) were not subject to this change.
   -
     - **vs. CEDA and RC:** Sector-specific & benchmark informed improvements
     - **vs. USEEIO:** Trade impact
