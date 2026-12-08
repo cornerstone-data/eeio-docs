@@ -27,7 +27,7 @@ Both. Data updates reflect real-world change, such as new economic, trade and em
 :::
 
 :::{dropdown} I used the release candidate (v1-2026-rc). What changed in the final version?
-The final version (v1-2026), released on December 8, 2026, supersedes the release candidate published on October 27, 2026. It adds the 2017–2026 time series and raises the global weighted average emission factor, mainly because of a global electricity correction, global data source improvements for the time series and country and sector specific price index adjustments. If you reported with the release candidate, use the final version to calculate and compare your years. See [](releases/summary-rc-v1-2026.md) for the size of each change and [](releases/2026.md).
+The final version (v1-2026), released on December 8, 2026, supersedes the release candidate published on October 27, 2026. It adds the 2017–2026 time series and raises the global weighted average emission factor by 8%. Five groups of changes explain the difference: model reconciliation, global data updates, bug fixes, price indexes and exchange rates, and sector-specific and benchmark informed improvements, which include the global electricity correction and the international transport harmonization. If you reported with the release candidate, use the final version to calculate and compare your years. See [](releases/summary-rc-v1-2026.md) for the size of each change and [](releases/2026.md).
 :::
 
 :::{dropdown} When is the next update?
@@ -106,7 +106,7 @@ The factors cover upstream emissions up to the point of purchase, so they apply 
 :::
 
 :::{dropdown} Why does the same sector have very different factors in different countries?
-Three reasons: the emissions intensity of each country (for example its electricity grid), the economic structure of the sector in that country, and the trade structure, meaning where its inputs are imported from. Factors for a sector in countries with detailed data differ for real reasons, but see the tier question below for countries with less data. For worked examples, see [](releases/2026.md#new-data-for-china) and [](releases/2026.md#new-data-for-europe).
+Three reasons: the emissions intensity of each country (for example its electricity grid), the economic structure of the sector in that country, and the trade structure, meaning where its inputs are imported from. Factors for a sector in countries with detailed data differ for real reasons, but see the tier question below for countries with less data. For worked examples, see [](releases/2026.md#new-data-for-europe) and [](releases/2026.md#incorporation-of-imports-in-the-us).
 :::
 
 ## Boundaries and reporting
