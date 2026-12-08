@@ -168,9 +168,3 @@ For the summaries of these changes, see [](summary-useeio-v1-2026.md) and [](sum
 
 For even additional details or custom support on how to navigate the changes in your footprint, sign up for a demo of the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
 
-+++
-
-:::{div}
-:class: page-status
-Applies to: v1-2026
-:::
