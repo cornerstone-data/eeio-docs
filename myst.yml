@@ -17,15 +17,6 @@ project:
         - 'https://www.oecd.org/**'
         - 'https://www.stats.gov.cn/**'
         - 'https://www.cepii.fr/**'
-        # TEMPORARY: remove these and the doi-link-valid rule once Zenodo 24951731 is published.
-        - 'https://doi.org/10.5281/zenodo.24951731'
-        - 'https://zenodo.org/doi/10.5281/zenodo.24951731'
-        - 'https://zenodo.org/records/24951731'
-    - rule: doi-link-valid
-      severity: ignore
-      keys:
-        - 'https://doi.org/10.5281/zenodo.24951731'
-        - '10.5281/zenodo.24951731'
   exclude:
     - README.md
     - CONTRIBUTING.md
