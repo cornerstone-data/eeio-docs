@@ -15,3 +15,10 @@ Plan §3.8 · target: **RC (Oct 27)**
 
 - Table of every IO, trade, price, and GHG source by tier, with vintage and link
 :::
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::
