@@ -44,6 +44,7 @@ Data are checked when they arrive, as they move through each step of the build, 
 
 - **Other years of the same data.** Each data update is compared with the previous year of the same source, checking sector counts, totals, and which sectors move most. Over the U.S. time series from 2017 to 2024, changes in emissions are checked against changes in output, sector by sector.
 - **Other sources.** The model's U.S. emissions by sector are compared with facility totals from GHGRP. To choose the Tier 2 source, FIGARO and the OECD ICIO were compared cell by cell for 2020 across the 45 countries both cover, on common grids of 44 sector groups for the IO tables and 43 for emissions. FIGARO was chosen for the 40 Tier 2 countries it covers, and the ICIO is used for the other 20 (see [](../reference/methods-by-country.md)).
+- **Power CO₂.** Power CO₂ in the UK and the FIGARO countries is compared with direct CO₂ from Ember generation by fuel at IPCC emission factors [@emberYearlyElectricityData2026]. Where the two differ, the source and its sector mapping are checked.
 - **Gaps.** Coverage is checked for every country and sector. Where a country has no output or no emissions for a sector, its emission factor is filled from its region, as described in [](../factors/calculation.md#filling-missing-country-factors).
 
 ## 3. Model validation
@@ -69,8 +70,8 @@ The U.S. tables are also checked on their own:
 
 ### Comparing with previous results
 
-- **Previous models.** Every release is compared with the models it replaces, sector by sector and country by country. For Cornerstone EEIO 2026 these are CEDA 2025 and the USEEIO Supply Chain GHG Emission Factors v1.4 (see [](../releases/summary-ceda.md) and [](../releases/summary-useeio.md)). During development, the U.S. part of the model is also compared with the USEEIO v2.6 model.
-- **Step by step.** Changes are added to the model one at a time with the factors recalculated after each step. As a result, every change in the results can be traced to the data update or method change that caused it. These steps are the drivers shown in the release summaries and listed in the [](../releases/change-log.md).
+- **Previous models.** Every release is compared with the models it replaces, sector by sector and country by country. For Cornerstone EEIO v1-2026 these are CEDA 2025 and the USEEIO Supply Chain GHG Emission Factors v1.4 (see [](../releases/summary-ceda-v1-2026.md) and [](../releases/summary-useeio-v1-2026.md)). During development, the U.S. part of the model is also compared with the USEEIO v2.6 model.
+- **Step by step.** Changes are added to the model one at a time with the factors recalculated after each step. As a result, every change in the results can be traced to the data update or method change that caused it. These steps are the drivers shown in the release summaries and listed in the [](../releases/change-log-v1-2026.md).
 - **Large moves.** Sectors and countries whose factors move most are reviewed individually. Each large move must be explained by a real change in the data or modeling approach.
 - **Reproducibility.** The release build is pinned, and rebuilding it reproduces the published results.
 
@@ -86,5 +87,5 @@ Validation shows that the model was built as designed. Whether the results agree
 
 :::{div}
 :class: page-status
-Applies to: 2026-rc
+Applies to: v1-2026
 :::

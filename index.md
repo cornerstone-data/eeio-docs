@@ -6,9 +6,9 @@ site:
 
 The Cornerstone EEIO model is a multi-regional environmentally-extended input-output model. It links countries' economies through international trade and attaches greenhouse gas emissions to every sector. Cornerstone EEIO is the successor of the USEEIO and CEDA models; see [](intro/cornerstone-eeio-history.md).
 
-Cornerstone EEIO 2026 was developed to produce cradle-to-gate emission factors for the goods and services that organizations commonly buy. These **emission factors are the primary data product** of the 2026 release: spend-based factors, in kg CO₂e per USD, for 405 sectors across 148 countries, 21 regional averages and one global average. They are most commonly used for Scope 3 measurements in corporate inventories and for academic and policy research.
+Cornerstone EEIO v1-2026 was developed to produce cradle-to-gate emission factors for the goods and services that organizations commonly buy. These **emission factors are the primary data product** of the v1-2026 release: spend-based factors, in kg CO₂e per USD, for 405 sectors across 148 countries, 21 regional averages and one global average. They are most commonly used for Scope 3 measurements in corporate inventories and for academic and policy research.
 
-The [2026-rc release](releases/rc.md) publishes the spend-based GHG emission factors. The full 2026 release adds a 2017–2026 time series and will be accompanied by the model matrices, in a format still to be decided.
+The [v1-2026 release](releases/2026.md) publishes the spend-based GHG emission factors as a 2017–2026 time series, with separate US margins factors. The US matrices are coming soon.
 
 :::{card} Understand EEIO
 :link: intro/what-is-eeio.md
@@ -71,9 +71,14 @@ What each release contains and how it differs from USEEIO and CEDA.
 ::::{grid} 1 2 2 3
 :class: track-releases
 
-:::{card} 2026-rc release note
+:::{card} v1-2026 release note
+:link: releases/2026.md
+The final version, with the 2017–2026 spend-based emission factors.
+:::
+
+:::{card} v1-2026-rc release note
 :link: releases/rc.md
-The first release candidate, with the spend-based emission factors.
+The release candidate, superseded by v1-2026.
 :::
 
 ::::

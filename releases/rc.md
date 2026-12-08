@@ -1,15 +1,20 @@
 ---
-title: "2026-rc (Release Candidate)"
+title: "v1-2026-rc (Release Candidate)"
 subtitle: "Release note · Release date: October 27, 2026"
 ---
 
 :::{tip} Summary
-The 2026-rc (Release Candidate) is the first stage of a phased approach to releasing Cornerstone EEIO 2026, the successor of USEEIO and CEDA. It publishes the model's primary data product: spend-based GHG emission factors, in kg CO₂e per USD, for 405 sectors across 148 countries, plus 21 regional averages and one global average. The factors are cradle-to-gate, use 2024 as the base year, and are available for 2024, 2025 and 2026 measurements.
+The v1-2026-rc (Release Candidate) is the first stage of a phased approach to releasing Cornerstone EEIO v1-2026, the successor of USEEIO and CEDA. It publishes the model's primary data product: spend-based GHG emission factors, in kg CO₂e per USD, for 405 sectors across 148 countries, plus 21 regional averages and one global average. The factors are cradle-to-gate, use 2024 as the base year, and are available for 2024, 2025 and 2026 measurements.
 
 This release candidate will be superseded in December by the full 2026 release, which will include a time series of emission factors from 2017 to 2026 and will be accompanied by the model matrices, in a format still to be decided.
-
-Download this release on [Zenodo](https://zenodo.org/doi/10.5281/zenodo.23396891) here.
 :::
+
+## Data products
+
+### Spend-based GHG Emission Factors
+
+- **Main**: cradle-to-gate emission factors in producer and purchaser price, 2024–2026. [Download from Zenodo](https://zenodo.org/records/23396891)
+- **US Margins**: gate-to-shelf margin emission factors in purchaser price, 2024–2026. [Download from Zenodo](https://zenodo.org/records/23396891)
 
 :::{note} Why have a Release Candidate?
 :class: dropdown
@@ -25,64 +30,32 @@ We do not foresee significant changes, but some sector-country combinations coul
 :class: dropdown
 The time series (2017-2026) will use the same methodology for all years and only change the underlying data that represents each country’s economic structure and emissions data. For example, in the US each year of the dataset will use the US electricity grid emissivity for each year, capturing any decarbonization on this sector year over year.
 
-This is the first time that either USEEIO or CEDA releases a time series built this way. In the past CEDA has released a time series built with inflation adjustments for years prior and after the base year. Moving forward the Cornerstone EEIO will only apply inflation adjustments to the years after the base year, for which there is no reported data (e.g. 2025 and 2026 are inflation adjusted from the 2024 base year).
+This is the first time that either USEEIO or CEDA releases a time series built this way. In the past CEDA has released a time series built with inflation adjustments for years prior and after the base year. Cornerstone EEIO will use the economic and emission data for every year from 2017 up to 2024 and will only apply inflation adjustments to the last two years of the time series (2025 and 2026), for which there is no sufficient reported data.
 
 To learn more about the methodology behind Cornerstone EEIO refer to [the IO model](../io/index.md), [the GHG extension](../ee/index.md) and [](../factors/calculation.md).
 :::
 
 ## What changed
 
-Cornerstone EEIO 2026 combines USEEIO’s detailed picture of the US economy with CEDA’s global coverage and trade modeling, representing a step change improvement to both models.
+Cornerstone EEIO v1-2026 combines USEEIO’s detailed picture of the US economy with CEDA’s global coverage and trade modeling, representing a step change improvement to both models.
 
 Three groups of improvements sit behind the changes.
 
 1. **A more current picture of the US economy that accounts for imports**. US input-output tables are rebuilt for every year from 2017 to 2024, manufacturing uses facility-reported emissions, and imports are modeled where they are made.
-2. **Newer data for Europe, the UK and China, and better gap-filling for the rest.** Europe moves from the OECD’s ICIO tables to Eurostat’s FIGARO (through 2023). China moves to the latest National Bureau of Statistics tables (through 2023), with more sectors. Countries without data are filled with the auto-balanced structural reflection method.
+2. **Newer data for Europe, the UK and China, and better gap-filling for the rest.** Europe moves from the OECD’s ICIO tables to Eurostat’s FIGARO (through 2023). China moves to the latest National Bureau of Statistics tables (through 2023), with more sectors. The auto-balanced structural reflection (ABSR) method brings countries with coarser tables to the same 405 sectors and keeps each economy balanced.
 3. **A validation process that feeds back into the model.** Third-party benchmarks review the sectors behind about 50% of global emissions. Gaps are traced and fixed in the data or the method and documented when unresolved.
 
 Together these make the 2017–2026 time series possible.
 
-## Benchmarking results
-
-:::{figure} ../figures/diagrams/benchmark-2026-rc.png
-:label: fig-benchmark-2026-rc
-:alt: Donut chart titled How Cornerstone compares to third-party references. 69 percent of the 88 benchmarked sectors fall within 25 percent of the benchmark; 20 percent have a 25 to 50 percent gap; 10 percent have a gap of 50 percent or more.
-Share of the 88 benchmarked sectors. 69% fall within 25% of the benchmark; the rest have larger gaps.
-:::
-
-We benchmarked the direct emission factor (`D`) of 88 sectors, chosen because they drive a large share of emissions. Together they account for about 52% of global direct emissions in the model.
-
-| Measure | Sectors | Share of the 88 sectors | Share of global direct emissions |
-|---|---|---|---|
-| Within 25% of the benchmark | 61 | 69% | 46% |
-| Manually reviewed | 47 | 53% | 36% |
-| Manually reviewed, or within 25% of the benchmark | 78 | 89% | 50% |
-
-A sector counts as manually reviewed when someone investigated its gap and reached one of the three outcomes in [](../benchmarking/index.md): a sharper benchmark, a model improvement, or a documented difference. Sectors within 25% of the benchmark were not all reviewed in this depth, because the gap gave no reason to.
-
 ## Why do these improvements matter?
 
-They translate real world changes to corporate footprints. Three examples show how:
-
-### New data for China
-
-Cornerstone adopts the most recent economic data released by the Chinese National Bureau of Statistics (2023 vs. 2020), which reflects methodology changes, changes in the economic structure, and sector-specific decarbonization.
-
-For example, China’s battery factor rises by ~30% driven by a change in the composition of battery production in China. From 2020 to 2023, battery production more than tripled, but more importantly it shifted to require more Lithium-ion and less Lead-acid as inputs. This is because the majority of the market growth in batteries are in EVs and grid storage that require lithium-ion. Lithium-ion needs lithium chemicals and power-hungry cell factories, being more carbon intensive per dollar than lead-acid batteries, driving the emission factor up.
-
-:::{figure} ../images/rc-china-battery.png
-:label: rc-china-battery
-:alt: Stacked bar chart of China battery production. In 2020, output was 382 GWh, mostly lead-acid. In 2023, output was 1,183 GWh, mostly lithium-ion.
-:width: 65%
-
-**China battery production, 2020 and 2023.** Output in GWh. The split by battery type is approximate. Sources: NBS input-output tables 2020 and 2023; MIIT; China lead-acid battery industry statistics.
-:::
+They translate real world changes to corporate footprints. Two examples show how:
 
 ### New data for Europe
 
 Cornerstone adopts the most recent release of FIGARO, Eurostat’s official input-output and emissions dataset. FIGARO is more granular than the OECD dataset for Europe, is available as a time series through 2023, and is updated every year, matching Cornerstone’s release cadence.
 
-This data update lowers European factors by about 4% in median. The most significant change is in electricity factors, which fall in every EU country. This change is driven by an increase in renewable energy and by an increase in energy prices due to the gas-supply shocks the Ukraine war has caused in Europe. For example, Germany’s power factor fell by 60%, as renewables grew from 35% to over 50% of generation and wholesale power prices more than doubled.
+This data update lowers European factors across the board, with the most significant change in electricity which falls in every EU country. This change is driven by an increase in renewable energy and by an increase in energy prices due to the gas-supply shocks the Ukraine war has caused in Europe. For example, Germany’s power factor fell by 60%, as renewables grew from 35% to over 50% of generation and wholesale power prices more than doubled.
 
 :::{figure} ../images/rc-germany-power.png
 :label: rc-germany-power
@@ -122,9 +95,16 @@ A company’s change depends on which sectors and countries its spend falls in. 
 
 For a more detailed summary of the changes against USEEIO or CEDA, please refer to [](summary-useeio.md) and [](summary-ceda.md). The full list of data and methodology changes is in the [](change-log.md). For even additional details or custom support on how to navigate the changes in your footprint, sign up for a demo of the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
 
-+++
+## Benchmarking results
 
-:::{div}
-:class: page-status
-Applies to: 2026-rc
-:::
+We benchmarked the direct emission factor (`D`) of 88 sectors, chosen because they drive a large share of emissions. Together they account for about 52% of global direct emissions in the model.
+
+| Measure | Sectors | Share of the 88 sectors | Share of global direct emissions |
+|---|---|---|---|
+| **Emission factors are either within 25% of the benchmark or manually reviewed.** These emission factors tend to be in well-studied and reported sectors such as electricity, iron and steel and aviation. | **78** | **89%** | **50%** |
+| &nbsp;&nbsp;&nbsp;↳ Within 25% of the benchmark | 61 | 69% | 46% |
+| &nbsp;&nbsp;&nbsp;↳ Higher than 25% of the benchmark but manually reviewed to document a known discrepancy in the industry | 17 | 19% | 4% |
+| **Insufficient data available to benchmark using the same scope.** These emission factors tend to be in poorly-studied sectors with no commonly used third-party data references such as waste water and grain farming. | **10** | **11%** | **2%** |
+
+A sector counts as manually reviewed when someone investigated its gap and reached one of the three outcomes in [](../benchmarking/index.md): a sharper benchmark, a model improvement, or a documented difference. Sectors within 25% of the benchmark were not all reviewed in this depth, because the gap gave no reason to.
+

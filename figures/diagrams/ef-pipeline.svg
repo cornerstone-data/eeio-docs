@@ -56,7 +56,7 @@
   <line x1="683" y1="56" x2="683" y2="118" stroke="#6a727c" stroke-width="1.5" marker-end="url(#arrow)"/>
 
   <!-- notes -->
-  <text x="148" y="150" font-size="11" fill="#6a727c">Steps 1 and 2 are in 2024 U.S. dollars at producer price, by country of production.</text>
-  <text x="148" y="166" font-size="11" fill="#6a727c">Step 3 uses U.S. price indexes; step 4 uses U.S. trade and transport margins.</text>
+  <text x="148" y="150" font-size="11" fill="#6a727c">Steps 1 and 2 are in U.S. dollars of the model year at producer price, by country of production.</text>
+  <text x="148" y="166" font-size="11" fill="#6a727c">Step 3 uses each country's price index; step 4 uses U.S. trade and transport margins.</text>
   <text x="148" y="190" font-size="11" fill="#6a727c">Emissions of the margin services themselves are published separately as margin emission factors.</text>
 </svg>

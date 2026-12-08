@@ -3,7 +3,7 @@ title: "Change log"
 ---
 
 :::{tip} Summary
-This table summarizes all the data and methodology changes behind Cornerstone EEIO 2026, compared to both USEEIO v1.4 and CEDA 2025.
+This table summarizes all the data and methodology changes behind Cornerstone EEIO v1-2026, compared to both USEEIO v1.4 and CEDA 2025.
 :::
 
 ```{list-table}
@@ -40,7 +40,7 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
 * - Methodology improvements
   - Model reconciliation
   -
-    - USEEIO and CEDA teams reviewed 18 differences between the models for the US and either adopted one of the model's approaches or proposed an improvement. The differences can be categorized into 3 types: sectors schema, treatment of economic data and GHG attribution. For details on the differences, see the [model reconciliation section](#change-log-model-reconciliation) below.
+    - USEEIO and CEDA teams reviewed 17 differences between the models for the US and either adopted one of the model's approaches or proposed an improvement. The differences can be categorized into 3 types: sectors schema, treatment of economic data and GHG attribution. For details on the differences, see the [model reconciliation section](#change-log-model-reconciliation) below.
 * - Methodology improvements
   - Auto-balancing structural reflection (ABSR)
   -
@@ -65,7 +65,7 @@ This table summarizes all the data and methodology changes behind Cornerstone EE
 (change-log-model-reconciliation)=
 ## Model reconciliation
 
-The USEEIO and the US portion of CEDA had 18 methodological differences. Cornerstone EEIO adopted either one of the approaches for each difference or improved the approach. For more details on each topic, see our open discussions on [GitHub](https://github.com/cornerstone-data/methods/discussions).
+The USEEIO and the US portion of CEDA had 17 methodological differences. Cornerstone EEIO adopted either one of the approaches for each difference or improved the approach. For more details on each topic, see our open discussions on [GitHub](https://github.com/cornerstone-data/methods/discussions).
 
 ### Sectors schema
 
@@ -100,9 +100,3 @@ For the summaries of these changes, see [](summary-useeio.md) and [](summary-ced
 
 For even additional details or custom support on how to navigate the changes in your footprint, sign up for a demo of the enterprise product [here](https://watershed.com/en-GB/solutions/ceda).
 
-+++
-
-:::{div}
-:class: page-status
-Applies to: 2026-rc
-:::
