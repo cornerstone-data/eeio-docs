@@ -4,15 +4,15 @@ subtitle: "Cornerstone EEIO v1-2026 (final version) against v1-2026-rc"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO v1-2026 builds on the v1-2026-rc (Release Candidate) published on October 27, 2026. For global factors, the final version raises the global weighted average emission factor by 8.0%, from 0.5117 to 0.5527 kg CO₂e per 2024 USD. Four changes explain the difference: global data source improvements for the time series, country and sector specific price index adjustments, global electricity correction and the international transport method harmonization.
+Cornerstone EEIO v1-2026 builds on the v1-2026-rc (Release Candidate) published on October 27, 2026. For the published countries, the final version raises the weighted average emission factor by 8.0%, from 0.5285 to 0.5706 kg CO₂e per 2024 USD. Five groups of changes explain the difference: model reconciliation, data updates, bug fixes, price indexes and exchange rates, and sector-specific and benchmark informed improvements.
 :::
 
 :::{figure} ../images/rc-to-final-global-v1-2026.png
 :label: summary-rc-to-final-global-v1-2026
-:alt: Waterfall chart of the global weighted average emission factor. From 0.5117 for the v1-2026-rc, global data source improvements for the time series add 0.0123, country and sector specific price index adjustments add 0.0112, global electricity correction adds 0.0152 and international transport adds 0.0023, ending at 0.5527 for Cornerstone EEIO v1-2026.
+:alt: Waterfall chart of the weighted average emission factor for the 65 published countries. From 0.5285 for the v1-2026-rc, model reconciliation adds 0.0216, data updates subtract 0.0134, bug fixes add 0.0041, price indexes and exchange rates add 0.0112, and sector-specific and benchmark informed improvements add 0.0187, ending at 0.5706 for Cornerstone EEIO v1-2026, 8.0 percent higher.
 :width: 100%
 
-**Global weighted average emission factor, v1-2026-rc to v1-2026.** kg CO₂e per 2024 USD. The first step is sized so that the steps add up to the net change, because the individual steps are rounded.
+**Weighted average emission factor, v1-2026-rc to v1-2026.** kg CO₂e per 2024 USD. The average covers the 65 Tier 1 and Tier 2 countries, whose factors Cornerstone publishes. Both versions use the same weights, the published gross output of the final version. Thus each step shows only the change in emission factors.
 :::
 
 ## What drives the change from the Release Candidate
@@ -28,23 +28,31 @@ For example, the UK released the most updated version of their input-output seri
 * - Type of change
   - Category
   - What changed?
+* - Methodology improvements
+  - Model reconciliation
+  -
+    - Rebuilt the rest of the world from its own input-output tables, and scaled gross output and final demand from each country's IO data year to 2024.
+    - Removed import duties and freight and insurance charges from US imports, to match the duty-free value of foreign imports.
+    - Kept the use of reflected rows inside each source-table sector when the model balances the disaggregated tables (ABSR).
 * - Data update
-  - Global data source improvements
+  - Data updates (US and non-US)
   -
     - Updated the UK IO tables released by the **U.K. Office for National Statistics** from **2023 to 2024**, incorporating the most recent benchmark IO tables and time series.
     - Improved disaggregation of waste, oil and gas, farming and waste water industries by supplementing the model with more recent country and industry specific data.
+    - Replaced EDGAR CO₂ with IEA and CEDS data, and used sector-level CO₂ data for China, Japan and Korea.
+* - Bug fix
+  - Bug fixes
+  -
+    - Fixed errors found in the v1-2026-rc, including the price of heat in FIGARO countries and the mapping of US Census trade codes to Cornerstone sectors.
 * - Methodology improvements
-  - Country and sector-specific price index adjustments
+  - Price indexes and FX
   -
     - Incorporated country and sector-specific price index adjustments from various sources such as Eurostat, OECD, DEFRA and FAOSTAT to the global model instead of relying on US data.
 * - Methodology improvements
-  - Global electricity correction
+  - Sector-specific and benchmark informed improvements
   -
-    - Electricity emissions were split into generation and delivery (transmission and distribution) and allocated to different types of consumers (industrial, commercial and residential) based on physical consumption (kWh) rather than average price paid across Tier 0, 1 and 2 countries.
-* - Methodology improvements
-  - International transport method harmonization
-  -
-    - Harmonized international transportation emissions to consistently be accounted for using the residence principle. This added international air and water GHG emissions of resident operators to every country whose GHG emissions source is territorial such as the US and China. Countries whose source is residence-based (U.K., Japan, Korea, European FIGARO countries and the OECD-route countries) were not subject to this change.
+    - **Global electricity correction.** Electricity emissions were split into generation and delivery (transmission and distribution) and allocated to different types of consumers (industrial, commercial and residential) based on physical consumption (kWh) rather than average price paid across Tier 0, 1 and 2 countries.
+    - **International transport method harmonization.** Harmonized international transportation emissions to consistently be accounted for using the residence principle. This added international air and water GHG emissions of resident operators to every country whose GHG emissions source is territorial such as the US and China. Countries whose source is residence-based (U.K., Japan, Korea, European FIGARO countries and the OECD-route countries) were not subject to this change.
 ```
 
 Besides the data and methodology changes, between the release candidate and the final version, the Cornerstone EEIO had two changes in the sector schema:

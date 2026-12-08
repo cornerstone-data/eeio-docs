@@ -55,16 +55,16 @@ const D = {
            ["Benchmark-<br>informed",-17.2,"m","Fixes found by reviewing key sectors against about 1,000 third-party sources."]]
   },
   ceda2026: {
-    base:["CEDA<br>2025", 0.6511], end:0.5527, net:"−15.1%", lo:0.50, hi:0.73, force:true,
+    base:["CEDA<br>2025", 0.6506], end:0.5378, net:"−17.3%", lo:0.50, hi:0.73, force:true,
     endLab:"Cornerstone EEIO<br>v1-2026", endName:"Cornerstone EEIO v1-2026",
     note:"kg CO₂e per 2024 USD, global production-weighted average.",
     bands:[],
-    steps:[["Global data<br>update",10.26,"d","UK 2023 tables, BACI 2024 trade data, China 2023 input-output tables and emissions, FIGARO 2023 where available (otherwise OECD 2020), updated CO₂ sources and Tier 1 CO₂ volumes, waste data and import valuation."],
-           ["Sector-specific & benchmark<br>informed improvements",-13.84,"m","Electricity split, international transport and fixes found by reviewing key sectors against about 1,000 third-party sources. Sized so the total lands on the net change."],
-           ["ABSR",-12.67,"m","Auto-balanced structural reflection: disaggregates each country's economy into the same 405 sectors and balances it in money and emissions."],
-           ["Country specific<br>price index<br>adjustments",1.72,"m","Methodology change."],
-           ["US nowcasting &<br>facility level data",-1.46,"m","Annual 2017–2024 US tables, the time-series update and EPA GHGRP facility-reported emissions."],
-           ["Bug<br>fixes",0.88,"m","Model fixes, farm, Census HS mapping, RoW rebuild, AR5 to AR6 conversion and UK table loading."]]
+    steps:[["US nowcasting &<br>facility level data",-1.43,"m","Annual 2017–2024 US tables, the time-series update and EPA GHGRP facility-reported emissions."],
+           ["Bug<br>fixes",0.80,"m","Model fixes, farm, Census HS mapping, RoW rebuild, AR5 to AR6 conversion and UK table loading."],
+           ["Global data<br>update",8.41,"d","UK 2023 tables, BACI 2024 trade data, China 2023 input-output tables and emissions, and FIGARO 2023 where available (otherwise OECD 2020), plus updated CO₂ sources and Tier 1 CO₂ volumes."],
+           ["Country specific<br>price index<br>adjustments",1.71,"m","Methodology change."],
+           ["ABSR",-12.86,"m","Auto-balanced structural reflection: disaggregates each country's economy into the same 405 sectors and balances it in money and emissions."],
+           ["Sector specific benchmark<br>informed improvements",-13.96,"m","Electricity split, international transport and fixes found by reviewing key sectors against about 1,000 third-party sources. Sized so the total lands on the net change."]]
   }
 };
 const svg =document.getElementById("chart"), tip = document.getElementById("tip"), NS = "http://www.w3.org/2000/svg";
