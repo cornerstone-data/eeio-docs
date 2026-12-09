@@ -3,7 +3,7 @@ title: "Summary of changes vs. USEEIO"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emission Factors v1.4. For US factors, the net change is on median −0.8% in kg CO₂e per 2024 USD (production-weighted), driven by a combination of data and methodology changes.
+Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emission Factors v1.4. For US factors, the net change is on median −0.8% in kg CO₂e per 2024 USD (output-weighted), driven by a combination of data and methodology changes.
 :::
 
 :::{figure} ../images/rc-summary-vs-useeio.png
@@ -11,7 +11,7 @@ Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emis
 :alt: Waterfall chart of the US emission factor. From USEEIO v1.4 at 0.2474, data updates add 0.4% and methodology changes remove 1.2%, ending at 0.2454 for Cornerstone 2026, 0.8% lower.
 :width: 80%
 
-**Cornerstone 2026 against USEEIO v1.4 (US).** US production-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes.
+**Cornerstone 2026 against USEEIO v1.4 (US).** US output-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes.
 :::
 
 ::::{important} Your footprint may not follow the median
@@ -35,7 +35,7 @@ Three changes drive ~95% of the impact: model reconciliation, nowcasting and fac
 :label: drivers-vs-useeio
 :width: 100%
 
-**Change in the US production-weighted emission factor from USEEIO v1.4 to Cornerstone 2026, by driver.** Percentages are changes relative to the USEEIO baseline. Hover over a bar for details. The vertical axis does not start at zero.
+**Change in the US output-weighted emission factor from USEEIO v1.4 to Cornerstone 2026, by driver.** Percentages are changes relative to the USEEIO baseline. Hover over a bar for details. The vertical axis does not start at zero.
 :::
 
 ### Model reconciliation
