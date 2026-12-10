@@ -4,15 +4,15 @@ subtitle: "Cornerstone EEIO v1-2026 (final version) against v1-2026-rc"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO v1-2026 builds on the v1-2026-rc (Release Candidate) published on October 27, 2026. For the published countries, the final version raises the production-weighted average emission factor by 8.0%. Five groups of changes explain the difference: global reconciliation, data updates, bug fixes, price indexes and exchange rates, and sector-specific and benchmark informed improvements.
+Cornerstone EEIO v1-2026 builds on the v1-2026-rc (Release Candidate) published on October 27, 2026. For the published countries, the final version raises the output-weighted average emission factor by 8.0%. Five groups of changes explain the difference: global reconciliation, data updates, bug fixes, price indexes and exchange rates, and sector-specific and benchmark informed improvements.
 :::
 
 :::{figure} ../images/rc-to-final-global-v1-2026.png
 :label: summary-rc-to-final-global-v1-2026
-:alt: Waterfall chart of the production-weighted average emission factor for the 65 published countries. From 0.5285 for the v1-2026-rc, global reconciliation adds 0.0216, global data updates subtract 0.0134, bug fixes add 0.0041, price indexes and exchange rates add 0.0112, and sector-specific and benchmark informed improvements add 0.0187, ending at 0.5706 for Cornerstone EEIO v1-2026, 8.0 percent higher.
+:alt: Waterfall chart of the output-weighted average emission factor for the 65 published countries. From 0.5285 for the v1-2026-rc, global reconciliation adds 0.0216, global data updates subtract 0.0134, bug fixes add 0.0041, price indexes and exchange rates add 0.0112, and sector-specific and benchmark informed improvements add 0.0187, ending at 0.5706 for Cornerstone EEIO v1-2026, 8.0 percent higher.
 :width: 100%
 
-**Global production-weighted average emission factor, v1-2026-rc to v1-2026.** kg CO₂e per 2024 USD. The global average covers the 65 Tiers 0, 1 and 2 countries.
+**Global output-weighted average emission factor, v1-2026-rc to v1-2026.** kg CO₂e per 2024 USD. The global average covers the 65 Tiers 0, 1 and 2 countries.
 :::
 
 ## What drives the change from the Release Candidate

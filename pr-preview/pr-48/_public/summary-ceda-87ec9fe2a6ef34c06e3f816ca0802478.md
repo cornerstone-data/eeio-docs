@@ -3,7 +3,7 @@ title: "Summary of changes vs. CEDA"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO v1-2026 is the continuation of CEDA 2025. For global factors, the net change is on median −23.3% in kg CO₂e per 2024 USD (production-weighted), driven by a combination of data and methodology changes.
+Cornerstone EEIO v1-2026 is the continuation of CEDA 2025. For global factors, the net change is on median −23.3% in kg CO₂e per 2024 USD (output-weighted), driven by a combination of data and methodology changes.
 :::
 
 :::{figure} ../images/rc-summary-vs-ceda.png
@@ -11,7 +11,7 @@ Cornerstone EEIO v1-2026 is the continuation of CEDA 2025. For global factors, t
 :alt: Waterfall chart of the global emission factor. From CEDA 2025 at 0.6942, data updates add 5.8% and methodology changes remove 27.5%, ending at 0.5324 for Cornerstone 2026, 23.3% lower.
 :width: 80%
 
-**Cornerstone 2026 against CEDA 2025 (global).** Global production-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes.
+**Cornerstone 2026 against CEDA 2025 (global).** Global output-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes.
 :::
 
 ::::{important} Your footprint may not follow the median
@@ -35,7 +35,7 @@ Four changes drive ~95% of the impact: China data, Europe and global data, ABSR 
 :label: drivers-vs-ceda
 :width: 100%
 
-**Change in the global production-weighted emission factor from CEDA 2025 to Cornerstone 2026, by driver.** Percentages are changes relative to the CEDA 2025 baseline. Hover over a bar for details. The vertical axis does not start at zero.
+**Change in the global output-weighted emission factor from CEDA 2025 to Cornerstone 2026, by driver.** Percentages are changes relative to the CEDA 2025 baseline. Hover over a bar for details. The vertical axis does not start at zero.
 :::
 
 ### New data for Europe

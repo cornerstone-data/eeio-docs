@@ -4,15 +4,15 @@ subtitle: "Cornerstone EEIO v1-2026 (final version)"
 ---
 
 :::{tip} Summary
-Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emission Factors v1.4. For US factors, the production-weighted average emission factor rises by 2.9%, driven by data and methodology changes.
+Cornerstone EEIO v1-2026 is the continuation of the USEEIO Supply Chain GHG Emission Factors v1.4. For US factors, the output-weighted average emission factor rises by 2.9%, driven by data and methodology changes.
 :::
 
 :::{figure} ../images/summary-vs-useeio-v1-2026.png
 :label: v1-2026-summary-vs-useeio
-:alt: Waterfall chart of the US production-weighted emission factor. From USEEIO v1.4 at 0.2450, data updates add 0.6 percent and methodology changes add 2.3 percent, ending at 0.2522 for Cornerstone EEIO v1-2026, 2.9 percent higher.
+:alt: Waterfall chart of the US output-weighted emission factor. From USEEIO v1.4 at 0.2450, data updates add 0.6 percent and methodology changes add 2.3 percent, ending at 0.2522 for Cornerstone EEIO v1-2026, 2.9 percent higher.
 :width: 80%
 
-**Cornerstone EEIO v1-2026 against USEEIO v1.4 (US).** US production-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes. All values use the same weights: the published gross output of the final version, US sectors.
+**Cornerstone EEIO v1-2026 against USEEIO v1.4 (US).** US output-weighted total emission factor, in kg CO₂e per 2024 USD, split into data updates and methodology changes. All values use the same weights: the published gross output of the final version, US sectors.
 :::
 
 ::::{important} Your footprint may not follow the median
@@ -34,10 +34,10 @@ Three changes drive about 90% of the impact: model reconciliation, nowcasting an
 
 :::{figure} ../images/drivers-vs-useeio-v1-2026.png
 :label: v1-2026-drivers-vs-useeio
-:alt: Waterfall chart of the change in the US production-weighted emission factor from USEEIO v1.4 at 0.2450 to Cornerstone EEIO v1-2026 at 0.2522, 2.9 percent higher. Steps, in percent of USEEIO v1.4: in the US model, model reconciliation minus 3.2, US data plus 0.6, nowcasting and facility reported data minus 2.2; in the global model, trade impact plus 7.6, sector-specific and benchmark informed improvements plus 0.2.
+:alt: Waterfall chart of the change in the US output-weighted emission factor from USEEIO v1.4 at 0.2450 to Cornerstone EEIO v1-2026 at 0.2522, 2.9 percent higher. Steps, in percent of USEEIO v1.4: in the US model, model reconciliation minus 3.2, US data plus 0.6, nowcasting and facility reported data minus 2.2; in the global model, trade impact plus 7.6, sector-specific and benchmark informed improvements plus 0.2.
 :width: 100%
 
-**Change in the US production-weighted emission factor from USEEIO v1.4 to Cornerstone EEIO v1-2026, by driver.** Percentages are changes relative to the USEEIO baseline.
+**Change in the US output-weighted emission factor from USEEIO v1.4 to Cornerstone EEIO v1-2026, by driver.** Percentages are changes relative to the USEEIO baseline.
 :::
 
 ### Model reconciliation
@@ -62,7 +62,7 @@ Cornerstone EEIO also uses facility-level reported emissions data from the US EP
 
 ### Trade impact: modeling imports
 
-USEEIO treated the US as a closed economy: every product used in the US was assumed to be made in the US. Cornerstone uses trade data to model each import in the country that produced it. Many imports come from more emissions-intensive economies such as China and India, so many US factors rise. Across all US sectors, the trade impact raises the production-weighted average factor by 7.6%. This is the main upward pressure and the main reason for the change for USEEIO users.
+USEEIO treated the US as a closed economy: every product used in the US was assumed to be made in the US. Cornerstone uses trade data to model each import in the country that produced it. Many imports come from more emissions-intensive economies such as China and India, so many US factors rise. Across all US sectors, the trade impact raises the output-weighted average factor by 7.6%. This is the main upward pressure and the main reason for the change for USEEIO users.
 
 One example is light trucks and utility vehicles. The US factor rises by ~22%, mostly because many of their components are now modeled as imports from the countries that make them. Public data suggests that about 60% of the components of a US-assembled light truck are imported, with Mexico the largest source, followed by Europe and Canada (see {numref}`v1-2026-us-parts-imports`).
 
