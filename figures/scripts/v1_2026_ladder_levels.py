@@ -1,4 +1,4 @@
-"""Compute the global production-weighted average emission factor (N) for every rung behind the v1-2026 waterfalls.
+"""Compute the global output-weighted average emission factor (N) for every rung behind the v1-2026 waterfalls.
 
 Writes data/v1_2026_ladder_levels.csv and data/v1_2026_useeio_levels.csv, which
 final_summary_figures.py reads.

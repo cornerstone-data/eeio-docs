@@ -129,7 +129,7 @@ def waterfall(path, start_label, start, bars, ylim, size, show_pct, bands=(), yl
     ax.set_xticks(range(n + 1))
     ax.set_xticklabels(labels, fontsize=8.5)
     ax.set_ylim(lo, hi)
-    ax.set_ylabel(ylabel or "Production-weighted average emission factor,\nkg CO$_2$e per 2024 USD", color=MUTED)
+    ax.set_ylabel(ylabel or "Output-weighted average emission factor,\nkg CO$_2$e per 2024 USD", color=MUTED)
     ax.grid(axis="y", color="#E8E6DF", lw=0.8, zorder=0)
     ax.set_axisbelow(True)
     for s in ("top", "right", "left"):
@@ -210,7 +210,7 @@ def rc_to_final():
 
 
 summary()
-US_LABEL = "US production-weighted average emission factor,\nkg CO$_2$e per 2024 USD"
+US_LABEL = "US output-weighted average emission factor,\nkg CO$_2$e per 2024 USD"
 waterfall("drivers-vs-useeio-v1-2026.png", "Baseline\nUSEEIO v1.4", USEEIO, USEEIO_BARS, (0.215, 0.262), (11, 5.4), True,
           bands=[("US model", 1, 3), ("Global model (US portion)", 4, 5)], ylabel=US_LABEL)
 US_KIND = {k: sum(v for _, v, kind in USEEIO_BARS if kind == k) for k in ("d", "m")}
