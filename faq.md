@@ -97,6 +97,10 @@ For numbers you can cite, see [What changed](releases/2026.md#what-changed) in t
 The producer price is what the producer receives. The purchaser price adds trade and transport margins, and is what you pay for a ready-to-buy product. If you're unsure, use producer prices, which are more conservative. If you're confident your spend includes typical margins, for example buying off-the-shelf goods at retail, use purchaser prices. See [](factors/user-guidance.md#choose-between-purchaser-and-producer-price).
 :::
 
+:::{dropdown} Should I include VAT in my total spend to calculate emissions?
+No. Exclude VAT from your total spend. VAT is treated as non-emissive spend and is not part of the EEIO model.
+:::
+
 :::{dropdown} How do I use the factors for goods bought from, or made in, another country?
 Choose the country where the product was produced. If you don't know it, use this order, from most to least relevant:
 
