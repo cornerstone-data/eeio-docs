@@ -3,7 +3,7 @@ title: "User guidance"
 ---
 
 :::{tip} Summary
-This guidance walks you through how to apply the emission factors to your corporate carbon footprint. The factors are cradle-to-gate: they cover the emissions of producing a good or service up to the point where you buy it. They apply to the upstream Scope 3 categories: purchased goods and services (1), capital goods (2), upstream transportation and distribution (4), waste generated in operations (5), business travel (6), and upstream leased assets (8), as well as the upstream part of category 3. They don't cover downstream emissions (categories 9–15).
+This guidance walks you through how to apply the emission factors to your corporate carbon footprint. The factors are cradle-to-gate: they cover the emissions of producing a good or service up to the point where you buy it. They apply to the upstream Scope 3 categories: purchased goods and services (1), capital goods (2), upstream transportation and distribution (4), waste generated in operations (5), business travel (6), and upstream leased assets (8), as well as the upstream part of category 3. They don't cover downstream emissions (categories 9–14). They are also widely used for category 15, investments, to estimate financed emissions.
 :::
 
 This user guidance covers two topics:
