@@ -117,7 +117,7 @@ Use the factor for the region it belongs to, or the global average if the region
 :::
 
 :::{dropdown} What do the Scope 3 categories cover?
-The factors cover upstream emissions up to the point of purchase, so they apply to the upstream categories: purchased goods and services (1), capital goods (2), upstream transportation and distribution (4), waste generated in operations (5), business travel (6), and upstream leased assets (8), as well as the upstream part of category 3. They don't cover downstream emissions (categories 9–15). See [](factors/user-guidance.md).
+The factors cover upstream emissions up to the point of purchase, so they apply to the upstream categories: purchased goods and services (1), capital goods (2), upstream transportation and distribution (4), waste generated in operations (5), business travel (6), and upstream leased assets (8), as well as the upstream part of category 3. They don't cover downstream emissions (categories 9–14). They are also widely used for category 15, investments, to estimate financed emissions. See [](factors/user-guidance.md).
 :::
 
 :::{dropdown} Why does the same sector have very different factors in different countries?
