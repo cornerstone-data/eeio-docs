@@ -34,7 +34,7 @@ Use the location where the good or service was produced. When you do not know it
 
 If a country has no factor of its own for that sector, use the regional factor for the country's region, and use the global average only when neither is available.
 
-**Why country matters.** The same sector can have very different emissions per dollar in different places, because of each country's energy mix, the structure of its economy and its trade. The chart shows the 2026 producer-price factor for management consulting in six locations.
+**Why country matters.** The same sector can have very different emissions per dollar in different places, because of each country's energy mix, the structure of its economy and its trade. The chart shows the 2026 producer-price factor for management consulting in six locations, from Cornerstone EEIO v1-2026, the version released in December 2026.
 
 :::{figure} ../images/user-guidance-ef-by-country.png
 :label: user-guidance-ef-by-country
@@ -62,7 +62,7 @@ Use the rate for the year of the spend, not the rate on the day you do the calcu
 
 ### Worked example: consulting services in the United Kingdom
 
-A company paid £10,000 for management consulting services from a UK supplier in 2026. The 2026 factor for management consulting in the United Kingdom is 0.0529 kg CO₂e per USD, and the 2026 exchange rate is 0.74283 pounds per US dollar.
+This example uses factors from Cornerstone EEIO v1-2026, the version released in December 2026. A company paid £10,000 for management consulting services from a UK supplier in 2026. The 2026 factor for management consulting in the United Kingdom is 0.0529 kg CO₂e per USD, and the 2026 exchange rate is 0.74283 pounds per US dollar.
 
 :::{figure} ../images/user-guidance-worked-example.png
 :label: user-guidance-worked-example
@@ -89,7 +89,7 @@ Each year has two sets of factors. The producer price factors value a good at wh
 
 The consulting example shows the last case. The management consulting factor for the United Kingdom is 0.0529 at both producer and purchaser price, because a service has no trade margin.
 
-For goods, the choice changes the result. The 2026 factor for computers in the United Kingdom is 0.0340 kg CO₂e per USD at producer price and 0.0223 at purchaser price. In pounds, that is 0.0458 and 0.0300 kg CO₂e per £, so £10,000 of spend gives about 458 kg CO₂e at producer price and 300 kg CO₂e at purchaser price, a difference of about a third. Match the factor to the price basis of your spend data: if your invoice is what you paid at retail, pair it with purchaser price.
+For goods, the choice changes the result. In Cornerstone EEIO v1-2026, released in December 2026, the 2026 factor for computers in the United Kingdom is 0.0340 kg CO₂e per USD at producer price and 0.0223 at purchaser price. In pounds, that is 0.0458 and 0.0300 kg CO₂e per £, so £10,000 of spend gives about 458 kg CO₂e at producer price and 300 kg CO₂e at purchaser price, a difference of about a third. Match the factor to the price basis of your spend data: if your invoice is what you paid at retail, pair it with purchaser price.
 
 +++
 
