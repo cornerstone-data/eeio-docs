@@ -1,9 +1,9 @@
 """Write the two graphics on the User guidance page to images/.
 
 - user-guidance-ef-by-country.png: 2026 producer-price factor for management consulting (sector 541610)
-  in six locations, kg CO2e per USD, from the v1-2026-rc release workbook.
+  in six locations, kg CO2e per USD, from the v1-2026 (final) release workbook.
 - user-guidance-worked-example.png: GBP 10,000 of UK management consulting taken to kg CO2e, using the
-  0.0449 kg CO2e per USD factor and the 2026 rate of 0.74283 GBP per USD (0.0449 / 0.74283 = 0.0604).
+  0.0529 kg CO2e per USD factor and the 2026 rate of 0.74283 GBP per USD (0.0529 / 0.74283 = 0.0712).
 
 Run from the repo root (needs matplotlib):
     uv run --with matplotlib python figures/scripts/user_guidance_figures.py
@@ -21,15 +21,15 @@ BASE, HI = "#A9BFCC", "#1F5F8B"
 plt.rcParams["font.family"] = "DejaVu Sans"
 
 # Chart 1: EF by location
-data = [("China", 0.315), ("India", 0.137), ("Global average", 0.0948),
-        ("United Kingdom", 0.0449), ("United States", 0.0391), ("France", 0.0390)]
+data = [("China", 0.418), ("India", 0.202), ("Global average", 0.112),
+        ("United Kingdom", 0.0529), ("France", 0.0416), ("United States", 0.0397)]
 fig, ax = plt.subplots(figsize=(8, 3.6), dpi=200)
 labels = [d[0] for d in data][::-1]; vals = [d[1] for d in data][::-1]
 cols = [HI if l == "United Kingdom" else BASE for l in labels]
 bars = ax.barh(labels, vals, color=cols, height=0.62)
 for b, v in zip(bars, vals):
     ax.text(v + 0.006, b.get_y() + b.get_height()/2, f"{v:.3g}" if v>=0.1 else f"{v:.4f}".rstrip("0") if False else (f"{v:.3f}" if v>=0.1 else f"{v:.4f}"), va="center", fontsize=10, color=INK)
-ax.set_xlim(0, 0.36)
+ax.set_xlim(0, 0.48)
 ax.set_xlabel("kg CO₂e per USD (2026, producer price)", fontsize=9, color=MUTED)
 ax.xaxis.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
 for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
@@ -43,9 +43,9 @@ fig, ax = plt.subplots(figsize=(10, 2.7), dpi=200)
 ax.set_xlim(0, 101); ax.set_ylim(0, 27); ax.axis("off")
 boxes = [
     ("£10,000", "Management consulting,\nUnited Kingdom, 2026", "Your spend", BASE, INK),
-    ("0.0449", "kg CO₂e per USD", "Emission factor", BASE, INK),
-    ("0.0604", "kg CO₂e per £\n(0.0449 ÷ 0.74283)", "Factor in pounds", BASE, INK),
-    ("604 kg", "CO₂e\n(0.60 t)", "Emissions", HI, "white"),
+    ("0.0529", "kg CO₂e per USD", "Emission factor", BASE, INK),
+    ("0.0712", "kg CO₂e per £\n(0.0529 ÷ 0.74283)", "Factor in pounds", BASE, INK),
+    ("712 kg", "CO₂e\n(0.71 t)", "Emissions", HI, "white"),
 ]
 w, gap, x = 18, 9.2, 1
 for i, (big, small, tag, fc, tc) in enumerate(boxes):
