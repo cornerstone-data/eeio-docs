@@ -130,7 +130,7 @@ Each release is checked before it is written:
 
 ## What's in the release
 
-Each workbook covers one model year. All values are in U.S. dollars of the model year.
+Each workbook covers one model year (2017 to 2024); the release also includes a single Parquet file with every year's matrices and vectors in long form (`year`, `matrix`, `row`, `column`, `value`), along with a shared metadata JSON file. All values are in U.S. dollars of the model year.
 
 | Sheet | Symbol | Rows × columns | Unit | Valuation |
 |---|---|---|---|---|
