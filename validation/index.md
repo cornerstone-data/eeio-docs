@@ -9,7 +9,7 @@ Validation asks "did we build the model correctly?" It checks the code that buil
 
 :::{figure} ../figures/diagrams/quality-pipeline.svg
 :label: fig-quality-pipeline
-:alt: Five boxes in a row show the build: acquire source data, transform (map, split, balance), build the model (A, L, B, D), calculate the emission factors, and publish the release files. Below them, a data validation band spans acquire and transform, a model validation band spans build, calculate and publish, and a code validation band spans all five steps.
+:alt: Five boxes in a row show the build: acquire source data, transform (map, split, balance), build the model (A, L, B, d), calculate the emission factors, and publish the release files. Below them, a data validation band spans acquire and transform, a model validation band spans build, calculate and publish, and a code validation band spans all five steps.
 Where each kind of validation runs in the build. Code validation covers every step; data validation follows the data in; model validation checks what comes out. Benchmarking against independent evidence follows the build and feeds the next release (see [](../benchmarking/index.md)).
 :::
 
@@ -18,7 +18,7 @@ Where each kind of validation runs in the build. Code validation covers every st
 
 The model is built by two code pipelines, described in [](../code/index.md), and every change to that code is tested before it is merged.
 
-- **Unit tests.** About 2,900 automated tests check individual steps against known answers. They include tests of the core formulas, such as `N = D × L`, and of the conservation rules the methods rely on: when emissions or output are split, mapped or reallocated, the totals before and after must match. Small worked examples, including a toy model of {term}`ABSR` and of {term}`RAS` balancing, are solved by hand and checked against the code.
+- **Unit tests.** About 2,900 automated tests check individual steps against known answers. They include tests of the core formulas, such as `n = d × L`, and of the conservation rules the methods rely on: when emissions or output are split, mapped or reallocated, the totals before and after must match. Small worked examples, including a toy model of {term}`ABSR` and of {term}`RAS` balancing, are solved by hand and checked against the code.
 - **Schema checks.** The main tables are checked for their structure every time they are built: the full list of 405 sectors in the right order, every country present, no duplicates, and no missing values. Final demand and exports must not be negative.
 - **Integration and regression tests.** Larger tests rebuild whole parts of the model, such as the U.S. tables, the GHG extension, and the global `B` and `M` matrices, and compare them with a pinned reference result from the release build. A change that moves any value by more than 0.01% fails the test, so every change to the results is deliberate and reviewed. The longest of these tests run on a schedule every weekday.
 - **Code quality.** Each proposed change is checked automatically for formatting, coding errors and type consistency before the tests run.
@@ -55,9 +55,9 @@ The model as a whole is checked by asking whether it reproduces the data it was 
 
 An input-output model should recalculate the emissions it was built from. Running the final demand of every country (`y`) through the model gives the output needed to meet it (`L × y`), and multiplying by the direct emission factors gives the emissions of producing it:
 
-`E_model = diag(D) × L × y`
+`E_model = diag(d) × L × y`
 
-Summed over the world, this equals `N × y`, the emissions embodied in all final demand. Summed over each country's own sectors, it gives the emissions produced in that country. Two checks follow:
+Summed over the world, this equals `n × y`, the emissions embodied in all final demand. Summed over each country's own sectors, it gives the emissions produced in that country. Two checks follow:
 
 - **Against the source data.** Each country's recalculated emissions are compared with its source emissions: the national inventory for the U.S. and the Tier 1 countries, and the FIGARO or OECD totals for Tier 2. A difference points to a problem in balancing or in how emissions were attached to sectors.
 - **Against the model's own output.** The same emissions calculated from output directly, `B × q`, must match the result from final demand. Any gap between the two is a balance residual, which should be close to zero.

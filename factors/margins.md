@@ -22,10 +22,10 @@ The [purchaser-price factors](calculation.md#purchaser-price) spread the emissio
 
 For each U.S. commodity `j` and each margin type, the margin emission factor adds up, over the margin sectors `i` of that type, the margin paid to each sector times that sector's total emission factor:
 
-`Margin EF[j] = φ[j] × Σ N[i] × A_margin[i, j]`
+`Margin EF[j] = φ[j] × Σ n[i] × A_margin[i, j]`
 
 - `A_margin[i, j]` is the margin paid to margin sector `i` per dollar of commodity `j` at producer price.
-- `N[i]` is the U.S. total emission factor of margin sector `i` at producer price, the same factor published in the PRO table. It includes the margin sector's whole supply chain, such as the fuel a truck burns and the electricity a store uses.
+- `n[i]` is the U.S. total emission factor of margin sector `i` at producer price, the same factor published in the PRO table. It includes the margin sector's whole supply chain, such as the fuel a truck burns and the electricity a store uses.
 - `φ[j]` is the producer share of the purchaser price of `j` (see [](calculation.md#purchaser-price)). It converts the result from per producer dollar to per purchaser dollar, so the margin factor is on the same basis as the purchaser-price factor it is added to.
 
 The margin sectors are grouped into three types:
@@ -48,7 +48,7 @@ The margin factors are prepared for each year of the release, 2017 to 2026. Each
 
 `A_margin,t[i, j] = A_margin[i, j] × (PI_i(t) ÷ PI_i(2024)) ÷ (PI_j(t) ÷ PI_j(2024))`
 
-and the margin sectors' 2024 factors `N` are re-priced to the same year, as described in [](calculation.md#reporting-years). Each margin sector is re-priced with its own index.
+and the margin sectors' 2024 factors `n` are re-priced to the same year, as described in [](calculation.md#reporting-years). Each margin sector is re-priced with its own index.
 
 ## How they are published
 

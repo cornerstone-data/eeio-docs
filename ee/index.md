@@ -21,7 +21,7 @@ The IO model traces the dollars that flow through supply chains. The GHG extensi
 
 `B` holds direct emissions only: what the sector emits from its own fuel use, processes, and other activities. Emissions from the sector's suppliers come in through the supply chain ([`L`](../io/index.md#total-requirements)), not through `B`. For example, the emissions from generating electricity stay with power generation, and other sectors' purchased electricity reaches them through `L`. Where electricity is split into generation and delivery (transmission, distribution, and retail supply), the emissions stay with generation; delivery carries no emissions of fuel burned to make power.
 
-Each gas is weighted by its global warming potential as its emissions enter the model, so `E` and `B` are already in CO₂-equivalent and no separate weighting step is needed. Adding up the gases in `B` gives the direct emission factors `D` (see [](../reference/notation.md)).
+Each gas is weighted by its global warming potential as its emissions enter the model, so `E` and `B` are already in CO₂-equivalent and no separate weighting step is needed. Adding up the gases in `B` gives the direct emission factors `d` (see [](../reference/notation.md)).
 
 ## Gases and global warming potentials
 

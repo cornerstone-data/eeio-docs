@@ -1,0 +1,187 @@
+---
+title: "Single-region U.S. matrices"
+---
+
+:::{tip} Summary
+The U.S. matrices are a single-region version of the U.S. part of the multi-region model, for each model year. They have one row and column per U.S. commodity, like a national EEIO model, but imported inputs carry the emissions of the countries they come from. This page shows how each matrix in the U.S. Matrices release is derived from the multi-region model.
+:::
+
+The multi-region model links the supply chains of every country in one table (see [](../io/index.md#from-single-country-tables-to-the-multi-region-model)). Its total emission factors for U.S. commodities follow U.S. purchases across every border. Many users, though, want a model the size of the U.S. economy: 405 commodities, with domestic and imported inputs shown apart, as in earlier U.S. models. The U.S. matrices give that view. They keep the U.S. economy whole and fold the rest of the world into two things: how much each U.S. commodity imports, and the emissions per dollar of those imports.
+
+In this page, `A_mrio`, `L_mrio` and `M_mrio` are the matrices of the multi-region model, with a row and column for each country–commodity pair. `US` labels the U.S. rows or columns, and `c` any other country.
+
+## Direct and total requirements
+
+The domestic direct requirements `Adom` are the U.S.-to-U.S. block of the multi-region table:
+
+$$
+A_{\mathrm{dom}} = A_{\mathrm{mrio}}[\mathrm{US}, \mathrm{US}]
+$$ (eq-adom)
+
+The import direct requirements `Aimp` add up, for each U.S. commodity `j`, the inputs of product `i` it buys from every other country:
+
+$$
+A_{\mathrm{imp}}[i, j] = \frac{\sum_{c} A_{\mathrm{mrio}}[(c, i), (\mathrm{US}, j)]}{1 - t_i - f_i}
+$$ (eq-aimp)
+
+In the multi-region table, imports are valued without customs duties, freight and insurance, on the same basis as the exporter's producer price (see [](../io/country-tiers.md)). The denominator moves `Aimp` to U.S. port value, the value of the imports when they reach the United States: `t_i` is the share of customs duties and `f_i` the share of freight and insurance in U.S. imports of product `i`. [](#eq-mimp) moves the import emission factors the other way, so their product is unchanged.
+
+The domestic total requirements are the Leontief inverse of `Adom`:
+
+$$
+L_{\mathrm{dom}} = (I - A_{\mathrm{dom}})^{-1}
+$$ (eq-ldom)
+
+A column of `Ldom` is the output of U.S. producers, direct and indirect, needed for \$1 of final demand for one U.S. commodity.
+
+The release also includes the total direct requirements `A = Adom + Aimp` and their inverse `L = (I - A)^-1`. `L` treats imports as if they were made like U.S. goods, as earlier U.S. models did. It is there for comparison only: none of the emission factors below uses it.
+
+## Emission factors by gas
+
+The direct emission intensities `B` are the U.S. columns of the GHG extension: the emissions of each gas by U.S. producers per dollar of each commodity they make (see [](../ee/index.md)). They include U.S. carriers' international air and water CO₂.
+
+### Domestic emissions
+
+Multiplying `B` by `Ldom` gives the emissions in the United States across the domestic supply chain:
+
+$$
+M_{\mathrm{dom}} = B \, L_{\mathrm{dom}}
+$$ (eq-mdom)
+
+### Import emission factors
+
+The import emission factors `Mimp` are the emissions abroad per dollar of each imported product. For product `j`, they average the total emission factors of every country that supplies it, weighted by each country's share of U.S. imports of `j`:
+
+$$
+M_{\mathrm{imp}}[:, j] = (1 - t_j - f_j) \sum_{c} w_{cj} \, M_{\mathrm{mrio}}[:, (c, j)]
+$$ (eq-mimp)
+
+- `w_cj` is country `c`'s share of U.S. industries' imports of `j`. The shares of each product add up to 1.
+- `M_mrio[:, (c, j)]` is the total emission factor by gas of `j` made in country `c`. It covers that country's whole supply chain, including any inputs it buys from other countries and from the United States.
+- `(1 - t_j - f_j)` moves the factor from per dollar at the exporter's price to per dollar at U.S. port value, the same basis as `Aimp`.
+
+`Mimp_fd` is the same calculation with `w_cj` replaced by each country's share of imports bought by U.S. final users. Final users and industries buy some products from a different mix of countries, so the two can differ.
+
+### Total emissions
+
+The total emission factors by gas `M` add the emissions of imported inputs to the domestic ones:
+
+$$
+M = M_{\mathrm{dom}} + M_{\mathrm{imp}} \, A_{\mathrm{imp}} \, L_{\mathrm{dom}}
+$$ (eq-m)
+
+Reading the second term from the right: `Ldom` gives the U.S. output needed per dollar of final demand, `Aimp` the imports that output buys, and `Mimp` the emissions abroad per dollar of those imports.
+
+[](#eq-m) gives the same result as the U.S. columns of `M_mrio`. Splitting the multi-region inverse into its U.S. and foreign blocks gives
+
+$$
+M_{\mathrm{mrio}}[:, \mathrm{US}] = B \, L_{\mathrm{dom}} + \sum_{c} M_{\mathrm{mrio}}[:, c] \, A_{\mathrm{mrio}}[c, \mathrm{US}] \, L_{\mathrm{dom}}
+$$ (eq-m-mrio)
+
+and the second term equals `Mimp Aimp Ldom` because every U.S. industry buys each product from the same mix of countries (see [](../io/index.md#from-single-country-tables-to-the-multi-region-model)). The import emission factors carry the multi-region supply chains, so `M` keeps every border crossing while the matrices stay U.S.-sized.
+
+## Total GHGs
+
+Each matrix by gas is already in kg CO₂e, so adding up its rows gives one row of Total GHGs:
+
+$$
+d = \mathbf{1}^\top B, \qquad n_{\mathrm{dom}} = \mathbf{1}^\top M_{\mathrm{dom}}, \qquad n = \mathbf{1}^\top M, \qquad n_{\mathrm{imp}} = \mathbf{1}^\top M_{\mathrm{imp}}
+$$ (eq-totals)
+
+and in the same way `nimp_fd` from `Mimp_fd`. `n` matches the U.S. total emission factors of the multi-region model for the model year (see [](calculation.md)).
+
+The margin emission factors per producer dollar multiply the total emission factors of the margin sectors by the margins paid to them:
+
+$$
+n_{\mathrm{margin}} = n \, A_{\mathrm{margin}}
+$$ (eq-nmargin)
+
+`A_margin[i, j]` is the margin paid to margin sector `i` per dollar of commodity `j` at producer price. `n + n_margin` gives the emissions per producer dollar including the trade and transport services that deliver the good. This is [the margin emission factor](margins.md) before it is moved to purchaser price.
+
+## Output, final demand and emissions
+
+Final demand on U.S. producers `ynab` is U.S. final users' purchases from U.S. producers, `ydom`, plus exports (see [](../io/index.md#final-demand-for-the-national-accounting-balance)). Purchases of imports by final users are `yimp`. Exports in the release are `ynab - ydom`, as balanced in the multi-region model.
+
+Running `ynab` through the domestic supply chain gives commodity output:
+
+$$
+q = L_{\mathrm{dom}} \, y_{\mathrm{nab}}
+$$ (eq-q)
+
+and the emissions by gas and commodity follow from `B`:
+
+$$
+E = B \, \hat{q}
+$$ (eq-e)
+
+where `q̂` is `q` on the diagonal of a matrix. `E` is the emissions of U.S. producers, by the commodity they make. Emissions of final users themselves, such as from household vehicles, home heating, septic systems and refrigerants, are not made by any producer and are not in `E`. They are given separately as `e_fd`.
+
+## Import shares
+
+The import shares give where U.S. imports of each commodity come from: each country's share of U.S. imports of the commodity, for industry and final use together. They add up to 1 for each commodity. They are the weights behind `Mimp` and `Mimp_fd`, combined over both uses.
+
+## Checks
+
+Each release is checked before it is written:
+
+- `M` is at least `Mdom` in every cell, since imports can only add emissions.
+- `M` equals `Mdom + Mimp Aimp Ldom` ([](#eq-m)), computed from the matrices as published.
+- `Ldom ynab` gives back `q`, which checks that `Adom` and `ynab` are consistent (see [](../io/index.md#final-demand-for-the-national-accounting-balance)).
+
+## What's in the release
+
+Each workbook covers one model year. All values are in U.S. dollars of the model year.
+
+| Sheet | Symbol | Rows × columns | Unit | Valuation |
+|---|---|---|---|---|
+| `Adom` | $A_{\mathrm{dom}}$ | commodity × commodity | \$ / \$ | producer |
+| `Aimp` | $A_{\mathrm{imp}}$ | commodity × commodity | \$ / \$ | U.S. port value |
+| `A` | $A$ | commodity × commodity | \$ / \$ | producer |
+| `Ldom` | $L_{\mathrm{dom}}$ | commodity × commodity | \$ / \$ | producer |
+| `L` | $L$ | commodity × commodity | \$ / \$ | producer |
+| `A_margin` | $A_{\mathrm{margin}}$ | commodity × commodity | \$ / \$ | producer |
+| `B` | $B$ | gas × commodity | kg CO₂e / \$ | producer |
+| `Mdom` | $M_{\mathrm{dom}}$ | gas × commodity | kg CO₂e / \$ | producer |
+| `M` | $M$ | gas × commodity | kg CO₂e / \$ | producer |
+| `Mimp` | $M_{\mathrm{imp}}$ | gas × commodity | kg CO₂e / \$ | U.S. port value |
+| `Mimp_fd` | $M_{\mathrm{imp,fd}}$ | gas × commodity | kg CO₂e / \$ | U.S. port value |
+| `d`, `ndom`, `n` | $d$, $n_{\mathrm{dom}}$, $n$ | Total GHGs × commodity | kg CO₂e / \$ | producer |
+| `nimp`, `nimp_fd` | $n_{\mathrm{imp}}$, $n_{\mathrm{imp,fd}}$ | Total GHGs × commodity | kg CO₂e / \$ | U.S. port value |
+| `n_margin` | $n_{\mathrm{margin}}$ | Total GHGs × commodity | kg CO₂e / \$ | producer |
+| `E` | $E$ | gas × commodity | kg CO₂e | |
+| `e_fd` | $e_{\mathrm{fd}}$ | gas | kg CO₂e | |
+| `q` | $q$ | commodity | \$ | producer |
+| `ydom`, `ynab`, `exports` | $y_{\mathrm{dom}}$, $y_{\mathrm{nab}}$ | commodity | \$ | producer |
+| `yimp` | $y_{\mathrm{imp}}$ | commodity | \$ | U.S. port value |
+| `import_shares` | | commodity, country, share | share | U.S. port value |
+
+Row vectors such as `n` are shown as columns in the workbook, for readability. The workbook's Contents sheet gives the same list with each formula, and its Data Dictionary sheet defines the fields of the tables.
+
+:::{dropdown} Key assumptions
+**Imported products are made the way the multi-region model makes them**
+
+- **Assumption:** The emissions of an imported product are the total emission factors of the countries that supply it, averaged by their share of U.S. imports of that product.
+- **Why we make it:** It keeps the supply chains of the multi-region model while giving a matrix the size of the U.S. economy.
+- **How it affects results:** All U.S. industries are taken to buy a product from the same mix of countries, as in the multi-region model. Where one industry really buys from a cleaner or dirtier supplier than the average, its factor is off by that difference.
+
+**`L` is for comparison only**
+
+- **Assumption:** None of the published emission factors uses `L`.
+- **Why we make it:** `L` treats imports as if made with U.S. technology and U.S. emissions per dollar, which the multi-region model replaces with each country's own.
+- **How it affects results:** Multiplying `B` by `L` gives a domestic-technology footprint like earlier U.S. models, not `M`.
+:::
+
+:::{seealso} Learn more
+- How the multi-region model links countries: [](../io/index.md#from-single-country-tables-to-the-multi-region-model)
+- How the published total emission factors are calculated: [](calculation.md)
+- Margin emission factors: [](margins.md)
+- The symbols used here: [](../reference/notation.md)
+- The standard textbook on IO analysis, including multi-region models [@millerInputoutputAnalysisFoundations2022]
+:::
+
++++
+
+:::{div}
+:class: page-status
+Applies to: v1-2026
+:::

@@ -13,12 +13,12 @@ Plan §3.1.5 · target: **RC (Oct 27)**
 
 **Planned content**
 
-- Introduce the key variables by name: `D`, the gases in `B` (already in CO₂e) added up (direct emission factors), and `N = D × L` (total emission factors)
+- Introduce the key variables by name: `d`, the gases in `B` (already in CO₂e) added up (direct emission factors), and `n = d × L` (total emission factors)
 - Worked toy example with real-looking numbers you can follow by hand
 
 **Key visuals**
 
-- 🖼 Matrix "shape" diagram (D × L = N), color-coded
+- 🖼 Matrix "shape" diagram (d × L = n), color-coded
 - 🖼 Stacked bar for one real sector: direct, domestic supply chain, imported supply chain by region
 :::
 

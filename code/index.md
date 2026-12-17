@@ -13,7 +13,7 @@ Cornerstone EEIO is built by two code pipelines. The open-source `bedrock` pipel
 | U.S. trade and transport margins (`A_margin`) and price indexes | `bedrock` |
 | IO tables and emissions for all other countries (Tiers 1 to 3) | `ceda` |
 | Trade linking, balancing and the multi-regional total requirements (`L`) | `ceda` |
-| Emission factors (`M`, `N`), regional averages, price-year and purchaser-price adjustments, margin emission factors | `ceda` |
+| Emission factors (`M`, `n`), regional averages, price-year and purchaser-price adjustments, margin emission factors | `ceda` |
 | Published release files | `ceda` |
 
 ## bedrock: the U.S. model

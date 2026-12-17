@@ -46,6 +46,7 @@ project:
           children:
             - file: factors/calculation.md
             - file: factors/margins.md
+            - file: factors/single-region.md
         - file: code/index.md
         - file: validation/index.md
         - file: benchmarking/index.md

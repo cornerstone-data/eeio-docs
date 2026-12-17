@@ -8,7 +8,7 @@ An environmentally-extended input-output ({term}`EEIO`) model combines data of h
 
 :::{figure} ../figures/diagrams/eeio-overview.svg
 :label: fig-eeio-overview
-:alt: Two grey boxes on the left feed arrows into a central box labeled EEIO model. The upper box, input-output tables, shows a small grid of cells and is described as dollars flowing between sectors and to final users, with the letters V, U, A, and L. The lower box, environmental extension, shows a row of shaded cells labeled CO₂, CH₄, and so on, and is described as greenhouse gases emitted by each sector, with the letters E, B, and C. The EEIO model traces emissions through every round of suppliers. An arrow from it leads to a highlighted box, emission factors D and N, in kilograms of CO₂e per dollar of purchases, by sector and country.
+:alt: Two grey boxes on the left feed arrows into a central box labeled EEIO model. The upper box, input-output tables, shows a small grid of cells and is described as dollars flowing between sectors and to final users, with the letters V, U, A, and L. The lower box, environmental extension, shows a row of shaded cells labeled CO₂, CH₄, and so on, and is described as greenhouse gases emitted by each sector, with the letters E, B, and C. The EEIO model traces emissions through every round of suppliers. An arrow from it leads to a highlighted box, emission factors d and n, in kilograms of CO₂e per dollar of purchases, by sector and country.
 An EEIO model combines input-output tables with an environmental extension to produce emission factors.
 :::
 
@@ -22,7 +22,7 @@ Each data component is put into a matrix, named by a letter that is common in in
 
 - **Input-output tables.** The supply (`V`) and use (`U`) tables record which sectors produce which products, and which products each sector and final user buys. From them come the direct requirements (`A`), the inputs a sector buys per dollar of its output, and the total requirements (`L`, the Leontief inverse), which add up the purchases through every round of suppliers. See [](../io/index.md).
 - **Environmental extension.** Emissions of each gas by each sector (`E`), weighted by each gas's global warming potential to give CO₂-equivalent and divided by the sector's output, give the direct emission intensities (`B`). See [](../ee/index.md).
-- **Emission factors.** Adding up the gases in `B` gives the direct emission factors (`D`), for what a sector emits itself. Combining them with the IO tables gives the total emission factors, `N = D × L`, for what is emitted across its whole supply chain.
+- **Emission factors.** Adding up the gases in `B` gives the direct emission factors (`d`), for what a sector emits itself. Combining them with the IO tables gives the total emission factors, `n = d × L`, for what is emitted across its whole supply chain.
 
 ## EEIO and life cycle assessment
 
