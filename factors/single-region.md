@@ -116,6 +116,8 @@ $$ (eq-e)
 
 where `q̂` is `q` on the diagonal of a matrix. `E` is the emissions of U.S. producers, by the commodity they make. Emissions of final users themselves, such as from household vehicles, home heating, septic systems and refrigerants, are not made by any producer and are not in `E`. They are given separately as `e_fd`.
 
+Together, these give the U.S. consumption-based GHG footprint by gas: `M ydom + Mimp_fd yimp + e_fd`, where `M ydom + Mimp_fd yimp` reproduces the multi-region model's U.S. consumption footprint (which excludes final users' direct emissions `e_fd`).
+
 ## Import shares
 
 The import shares give where U.S. imports of each commodity come from: each country's share of U.S. imports of the commodity, for industry and final use together. They add up to 1 for each commodity. They are the weights behind `Mimp` and `Mimp_fd`, combined over both uses.
