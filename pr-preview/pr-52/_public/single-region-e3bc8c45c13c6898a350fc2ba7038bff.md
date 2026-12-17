@@ -1,5 +1,5 @@
 ---
-title: "Single-region U.S. matrices"
+title: "US Matrices"
 ---
 
 :::{tip} Summary
