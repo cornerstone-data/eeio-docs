@@ -100,7 +100,7 @@ $$ (eq-nmargin)
 
 ## Output, final demand and emissions
 
-Final demand on U.S. producers `ynab` is U.S. final users' purchases from U.S. producers, `ydom`, plus exports (see [](../io/index.md#final-demand-for-the-national-accounting-balance)). Purchases of imports by final users are `yimp`. Exports in the release are `ynab - ydom`, as balanced in the multi-region model.
+Final demand on U.S. producers `ynab` is U.S. final users' purchases from U.S. producers, `ydom`, plus exports (see [](../io/index.md#final-demand-for-the-national-accounting-balance)). Purchases of imports by final users are `yimp`, moved from the multi-region model to U.S. port value by dividing by `(1 - t_i - f_i)`, just as in [](#eq-aimp). Exports in the release are `ynab - ydom`, covering both intermediate and final exports as balanced in the multi-region model.
 
 Running `ynab` through the domestic supply chain gives commodity output:
 
