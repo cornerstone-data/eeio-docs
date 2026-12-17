@@ -8,7 +8,7 @@ The U.S. matrices are a single-region version of the U.S. part of the multi-regi
 
 The multi-region model links the supply chains of every country in one table (see [](../io/index.md#from-single-country-tables-to-the-multi-region-model)). Its total emission factors for U.S. commodities follow U.S. purchases across every border. Many users, though, want a model the size of the U.S. economy: 405 commodities, with domestic and imported inputs shown apart, as in earlier U.S. models. The U.S. matrices give that view. They keep the U.S. economy whole and fold the rest of the world into two things: how much each U.S. commodity imports, and the emissions per dollar of those imports.
 
-In this page, `A_mrio`, `L_mrio` and `M_mrio` are the matrices of the multi-region model, with a row and column for each country–commodity pair. `US` labels the U.S. rows or columns, and `c` any other country.
+In this page, `A_mrio` and `M_mrio` are the matrices of the multi-region model, with a row and column for each country–commodity pair. `US` labels the U.S. rows or columns, and `c` any other country.
 
 ## Direct and total requirements
 
