@@ -159,6 +159,87 @@ Each workbook covers one model year (2017 to 2024); the release also includes a 
 
 Row vectors such as `n` are shown as columns in the workbook, for readability. The workbook's Contents sheet gives the same list with each formula, and its Data Dictionary sheet defines the fields of the tables.
 
+## Reading the matrices efficiently in code
+
+For work in code, use the Parquet file, `Cornerstone_EEIO_v1_0_US.parquet`, rather than the workbooks. It holds every year's matrices and vectors, one row per cell:
+
+| Column | Holds |
+|---|---|
+| `year` | Model year |
+| `matrix` | The sheet name, such as `Ldom`, `M`, `n` or `import_shares` |
+| `row` | Commodity code, gas, or `Total GHGs` |
+| `column` | Commodity code, or a country for `import_shares`; null for a column vector (`q`, `ydom`, `yimp`, `ynab`, `exports`, `e_fd`) |
+| `value` | The value, in the unit given in the table above |
+
+Zeros are kept, so a missing cell never stands for a zero, except in `import_shares`, which has a cell only for each country a commodity is imported from. The metadata file, `Cornerstone_EEIO_v1_0_US_metadata.json`, holds everything else: titles, units and formulas (`contents`), the commodity names (`dimensions`), and the build of each year (`years`).
+
+Parquet readers can filter on `year` and `matrix` while reading, so getting one matrix does not load the rest of the file. In Python with pandas, read the cells of one matrix, then pivot them into a matrix:
+
+```{code-block} python
+:caption: Python (pandas): read one matrix
+
+import json
+import pandas as pd
+
+PARQUET = 'Cornerstone_EEIO_v1_0_US.parquet'
+meta = json.load(open('Cornerstone_EEIO_v1_0_US_metadata.json'))
+codes = [c['Code'] for c in meta['dimensions']['commodities_meta']]
+
+
+def read(name, year):
+    """One matrix as a table, or a column vector as a series."""
+    cells = pd.read_parquet(
+        PARQUET, filters=[('year', '=', year), ('matrix', '=', name)]
+    )
+    if cells['column'].isna().all():  # a column vector
+        return cells.set_index('row')['value']
+    return cells.pivot(index='row', columns='column', values='value')
+
+
+Ldom = read('Ldom', 2024).reindex(index=codes, columns=codes)
+ynab = read('ynab', 2024).reindex(codes)
+M = read('M', 2024)[codes]  # gas x commodity
+```
+
+`pivot` sorts the labels, so `reindex` puts the commodities back in the order of the metadata's commodity list. The result is a labelled table; `.to_numpy()` gives the bare matrix for linear algebra, in that same order:
+
+```{code-block} python
+:caption: Python: use it as a matrix
+
+q = Ldom.to_numpy() @ ynab.to_numpy()  # commodity output, q = Ldom ynab
+n = M.sum(axis=0)                      # total emission factors, n
+names = pd.DataFrame(meta['dimensions']['commodities_meta']).set_index('Code')['Name']
+n.rename(index=names).sort_values(ascending=False).head(10)
+```
+
+For `import_shares`, `read('import_shares', 2024).fillna(0.0)` gives a commodity × country matrix of shares.
+
+The same filters work in other tools that read Parquet. In SQL with DuckDB, the file can be queried directly:
+
+```{code-block} sql
+:caption: SQL (DuckDB)
+
+SELECT "column" AS commodity, value
+FROM 'Cornerstone_EEIO_v1_0_US.parquet'
+WHERE year = 2024 AND matrix = 'n'
+ORDER BY value DESC
+LIMIT 10;
+```
+
+In R with the arrow package:
+
+```{code-block} r
+:caption: R (arrow)
+
+library(arrow); library(dplyr); library(tidyr)
+Ldom <- open_dataset("Cornerstone_EEIO_v1_0_US.parquet") |>
+  filter(year == 2024, matrix == "Ldom") |>
+  collect() |>
+  pivot_wider(names_from = column, values_from = value)
+```
+
+Polars, a Python library built for large tables, reads the file the same way with `pl.scan_parquet(...).filter(...)`.
+
 :::{dropdown} Key assumptions
 **Imported products are made the way the multi-region model makes them**
 
