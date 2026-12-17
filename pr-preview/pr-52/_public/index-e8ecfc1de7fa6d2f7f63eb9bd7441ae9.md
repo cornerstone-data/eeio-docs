@@ -12,6 +12,7 @@ The **Cornerstone EEIO model** is the multi-regional input-output model describe
 
 | Release | Type | Date | Data products |
 |---|---|---|---|
+| [v1-2026 (US Matrices)](2026.md#us-matrices) | Final version | December 17, 2026 | [US Matrices](https://doi.org/10.5281/zenodo.25261443) for 2017 to 2024: single-region U.S. input-output and GHG matrices with multi-region import emission factors ([documentation](../factors/single-region.md)). |
 | [v1-2026](2026.md) | Final version | December 8, 2026 | Spend-based GHG emission factors for 2017 to 2026, at producer and purchaser price. US Margins Factors are provided separately. |
 | [v1-2026-rc](rc.md) | Release candidate | October 27, 2026 | Spend-based GHG emission factors for 2024, 2025 and 2026, at producer and purchaser price. US Margins Factors are provided separately. Superseded by final version. |
 
