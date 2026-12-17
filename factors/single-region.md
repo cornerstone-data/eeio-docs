@@ -126,13 +126,19 @@ The import shares give where U.S. imports of each commodity come from: each coun
 
 Each release is checked before it is written:
 
+- `M`, computed as `Mdom + Mimp Aimp Ldom` ([](#eq-m)), equals the U.S. columns of `M_mrio` for every gas and commodity.
+- `M` equals `Mdom + Mimp Aimp Ldom` again when computed from the matrices as published.
 - `M` is at least `Mdom` in every cell, since imports can only add emissions.
-- `M` equals `Mdom + Mimp Aimp Ldom` ([](#eq-m)), computed from the matrices as published.
-- `Ldom ynab` gives back `q`, which checks that `Adom` and `ynab` are consistent (see [](../io/index.md#final-demand-for-the-national-accounting-balance)).
+- `M ydom + Mimp_fd yimp` equals the multi-region model's U.S. consumption-based GHG footprint for every gas.
+
+For 2017 to 2024, `M` and `n` also match the U.S. producer-price factors in the [published emission factors](../releases/2026.md#spend-based-ghg-emission-factors), for every gas and commodity, to the three significant figures they are published at. Two commodities differ by design:
+
+- **Electricity.** The published factors give one factor per dollar of electricity bill, under `221100`, which combines generation and delivery (see [](../io/country-tiers.md#electricity-generation-and-delivery)). The U.S. matrices keep them apart: `221100` is generation and `42ELEC` is delivery.
+- **Waste.** The published factors also give `562000`, the seven waste sectors combined (see the sector question in [](../faq.md)). The U.S. matrices give the seven sectors only.
 
 ## What's in the release
 
-Each workbook covers one model year (2017 to 2024); the release also includes a single Parquet file with every year's matrices and vectors in long form (`year`, `matrix`, `row`, `column`, `value`), along with a shared metadata JSON file. All values are in U.S. dollars of the model year.
+[Download from Zenodo](https://doi.org/10.5281/zenodo.25261443). Each workbook covers one model year (2017 to 2024); the release also includes a single Parquet file with every year's matrices and vectors in long form (`year`, `matrix`, `row`, `column`, `value`), along with a shared metadata JSON file. All values are in U.S. dollars of the model year.
 
 | Sheet | Symbol | Rows × columns | Unit | Valuation |
 |---|---|---|---|---|
