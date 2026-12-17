@@ -34,7 +34,7 @@ $$ (eq-ldom)
 
 A column of `Ldom` is the output of U.S. producers, direct and indirect, needed for \$1 of final demand for one U.S. commodity.
 
-The release also includes the total direct requirements `A = Adom + Aimp` and their inverse `L = (I - A)^-1`. `L` treats imports as if they were made like U.S. goods, as earlier U.S. models did. It is there for comparison only: none of the emission factors below uses it.
+The release also includes the total direct requirements `A = Adom + Aimp` and their inverse `L = (I − A)⁻¹`. `L` treats imports as if they were made like U.S. goods, as earlier U.S. models did. It is there for comparison only: none of the emission factors below uses it.
 
 ## Emission factors by gas
 
