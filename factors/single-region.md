@@ -122,14 +122,24 @@ Together, these give the U.S. consumption-based GHG footprint by gas: `M ydom + 
 
 The import shares give where U.S. imports of each commodity come from: each country's share of U.S. imports of the commodity, for industry and final use together. They add up to 1 for each commodity. They are the weights behind `Mimp` and `Mimp_fd`, combined over both uses.
 
+## Small negative values
+
+Balancing the multi-region table can leave a few coefficients slightly below zero. In the 2024 release, 19 cells of `Adom` in the column for water, wastewater treatment, and heat (`221300`) are between −0.0000007 and 0 dollars per dollar. Final demand `ynab` and exports also have a few values a fraction of a cent below zero. Before the release is written:
+
+- negative coefficients in `Adom` and `Aimp` down to −0.000001 are set to 0;
+- negative values of `ynab` and exports down to −\$1 are set to 0;
+- anything more negative stops the release, as an error to fix rather than round.
+
+Every matrix that uses them, `A`, `Ldom`, `L`, `Mdom`, `M`, `q` and `E`, is computed from the values after this step. This removes all negative values from the release. In 2024 it changes `M` by at most 0.0003% in any cell.
+
 ## Checks
 
 Each release is checked before it is written:
 
-- `M`, computed as `Mdom + Mimp Aimp Ldom` ([](#eq-m)), equals the U.S. columns of `M_mrio` for every gas and commodity.
+- `M`, computed as `Mdom + Mimp Aimp Ldom` ([](#eq-m)) before small negatives are set to 0, equals the U.S. columns of `M_mrio` for every gas and commodity. So does `M ydom + Mimp_fd yimp` with the multi-region model's U.S. consumption-based GHG footprint for every gas.
+- After small negatives are set to 0, every cell of the published `M` is within 0.001% of the U.S. columns of `M_mrio`.
 - `M` equals `Mdom + Mimp Aimp Ldom` again when computed from the matrices as published.
 - `M` is at least `Mdom` in every cell, since imports can only add emissions.
-- `M ydom + Mimp_fd yimp` equals the multi-region model's U.S. consumption-based GHG footprint for every gas.
 
 For 2017 to 2024, `M` and `n` also match the U.S. producer-price factors in the [published emission factors](../releases/2026.md#spend-based-ghg-emission-factors), for every gas and commodity, to the three significant figures they are published at. Two commodities differ by design:
 
@@ -179,17 +189,32 @@ For work in code, use the Parquet file, `Cornerstone_EEIO_v1_0_US.parquet`, rath
 
 Zeros are kept, so a missing cell never stands for a zero, except in `import_shares`, which has a cell only for each country a commodity is imported from. The metadata file, `Cornerstone_EEIO_v1_0_US_metadata.json`, holds everything else: titles, units and formulas (`contents`), the commodity names (`dimensions`), and the build of each year (`years`).
 
-Parquet readers can filter on `year` and `matrix` while reading, so getting one matrix does not load the rest of the file. In Python with pandas, read the cells of one matrix, then pivot them into a matrix:
+Parquet readers can filter on `year` and `matrix` while reading, so getting one matrix does not load the rest of the file. In Python, pandas reads Parquet files through the pyarrow package, which must be installed alongside it:
+
+```{code-block} bash
+:caption: Install pandas and pyarrow
+
+pip install pandas pyarrow
+```
+
+Then read the cells of one matrix and pivot them into a matrix. Set `FOLDER` to the folder you downloaded the Parquet and metadata files to:
 
 ```{code-block} python
 :caption: Python (pandas): read one matrix
 
 import json
+from pathlib import Path
+
 import pandas as pd
 
-PARQUET = 'Cornerstone_EEIO_v1_0_US.parquet'
-meta = json.load(open('Cornerstone_EEIO_v1_0_US_metadata.json'))
+FOLDER = Path('path/to/your/download')  # the folder holding both files
+PARQUET = FOLDER / 'Cornerstone_EEIO_v1_0_US.parquet'
+with open(FOLDER / 'Cornerstone_EEIO_v1_0_US_metadata.json', encoding='utf-8') as f:
+    meta = json.load(f)
 codes = [c['Code'] for c in meta['dimensions']['commodities_meta']]
+
+# The names of the matrices and vectors in the file, spelled as `read` expects them
+print(sorted(pd.read_parquet(PARQUET, columns=['matrix'])['matrix'].unique()))
 
 
 def read(name, year):
@@ -220,7 +245,7 @@ n.rename(index=names).sort_values(ascending=False).head(10)
 
 For `import_shares`, `read('import_shares', 2024).fillna(0.0)` gives a commodity × country matrix of shares.
 
-The same filters work in other tools that read Parquet. In SQL with DuckDB, the file can be queried directly:
+The same filters work in other tools that read Parquet. In SQL with DuckDB, the file can be queried directly, by its path or from the folder that holds it:
 
 ```{code-block} sql
 :caption: SQL (DuckDB)
@@ -237,8 +262,9 @@ In R with the arrow package:
 ```{code-block} r
 :caption: R (arrow)
 
+# install.packages(c("arrow", "dplyr", "tidyr")) the first time
 library(arrow); library(dplyr); library(tidyr)
-Ldom <- open_dataset("Cornerstone_EEIO_v1_0_US.parquet") |>
+Ldom <- open_dataset("path/to/your/download/Cornerstone_EEIO_v1_0_US.parquet") |>
   filter(year == 2024, matrix == "Ldom") |>
   collect() |>
   pivot_wider(names_from = column, values_from = value)
