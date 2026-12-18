@@ -8,7 +8,7 @@ The Cornerstone EEIO model is a multi-regional environmentally-extended input-ou
 
 Cornerstone EEIO v1-2026 was developed to produce cradle-to-gate emission factors for the goods and services that organizations commonly buy. These **emission factors are the primary data product** of the v1-2026 release: spend-based factors, in kg CO₂e per USD, for 405 sectors across 148 countries, 21 regional averages and one global average. They are most commonly used for Scope 3 measurements in corporate inventories and for academic and policy research.
 
-The [v1-2026 release](releases/2026.md) publishes the spend-based GHG emission factors as a 2017–2026 time series, with separate US margins factors. The US matrices are coming soon.
+The [v1-2026 release](releases/2026.md) publishes the spend-based GHG emission factors as a 2017–2026 time series, with separate US margins factors. The [US Matrices](factors/single-region.md) give a single-region U.S. version of the model for 2017–2024, with multi-region import emission factors.
 
 :::{card} Understand EEIO
 :link: intro/what-is-eeio.md
@@ -40,6 +40,11 @@ From the model matrices to published factors, including price-year and purchaser
 :::{card} Margin emission factors
 :link: factors/margins.md
 How the emission factors of trade and transport margins are prepared.
+:::
+
+:::{card} US Matrices
+:link: factors/single-region.md
+A single-region U.S. version of the model, with imports carrying the emissions of the countries they come from.
 :::
 
 :::{card} The code

@@ -14,7 +14,7 @@ Both [](../validation/index.md) and benchmarking feed the same loop into the nex
 To benchmark our model, we compare direct emission factors to independent sources. We usually do not benchmark full supply chain (cradle-to-gate) factors as matching scope across sources is much harder.
 
 :::{important} Direct factors, not full supply chains
-The comparisons on this page are about what each sector emits itself (`D`), not the full upstream intensity (`N`).
+The comparisons on this page are about what each sector emits itself (`d`), not the full upstream intensity (`n`).
 :::
 
 ## Kinds of sources we compare against

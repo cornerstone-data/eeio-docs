@@ -8,7 +8,7 @@
 
   <!-- Inputs: D/B and L -->
   <rect x="14" y="20" width="110" height="36" rx="4" fill="#d4edf7" stroke="#29a7d5" stroke-width="1.5"/>
-  <text x="69" y="37" text-anchor="middle" font-weight="700">D and B</text>
+  <text x="69" y="37" text-anchor="middle" font-weight="700">d and B</text>
   <text x="69" y="50" text-anchor="middle" font-size="10" fill="#6a727c">kg CO₂e per $</text>
   <rect x="14" y="64" width="110" height="36" rx="4" fill="#d4edf7" stroke="#29a7d5" stroke-width="1.5"/>
   <text x="69" y="87" text-anchor="middle" font-weight="700">L</text>
@@ -20,7 +20,7 @@
   <text x="156" y="36" font-size="10" fill="#6a727c">1</text>
   <text x="214" y="50" text-anchor="middle" font-weight="700">Total emission</text>
   <text x="214" y="66" text-anchor="middle" font-weight="700">factors</text>
-  <text x="214" y="81" text-anchor="middle" font-size="10" fill="#6a727c">N = D × L</text>
+  <text x="214" y="81" text-anchor="middle" font-size="10" fill="#6a727c">n = d × L</text>
   <text x="214" y="93" text-anchor="middle" font-size="10" fill="#6a727c">by gas, M = B × L</text>
 
   <!-- 2 Regions and fill -->
