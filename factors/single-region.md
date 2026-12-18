@@ -24,7 +24,7 @@ $$
 A_{\mathrm{imp}}[i, j] = \frac{\sum_{c} A_{\mathrm{mrio}}[(c, i), (\mathrm{US}, j)]}{1 - t_i - f_i}
 $$ (eq-aimp)
 
-In the multi-region table, imports are valued without customs duties, freight and insurance, on the same basis as the exporter's producer price (see [](../io/country-tiers.md)). The denominator moves `Aimp` to U.S. port value, the value of the imports when they reach the United States: `t_i` is the share of customs duties and `f_i` the share of freight and insurance in U.S. imports of product `i`. [](#eq-mimp) moves the import emission factors the other way, so their product is unchanged.
+In the multi-region table, imports are valued without customs duties, freight and insurance, on the same basis as the exporter's producer price (see [](../io/country-tiers.md)). `A_mrio` is the balanced multi-region table. Balancing moves U.S. imports, so the U.S. import matrix the multi-region model starts from does not give the same `Aimp`. The denominator moves `Aimp` to U.S. port value, the value of the imports when they reach the United States: `t_i` is the share of customs duties and `f_i` the share of freight and insurance in U.S. imports of product `i`. It scales the value of each import; it does not show freight, insurance and duty as purchases from transport, insurance or government. [](#eq-mimp) moves the import emission factors the other way, so their product is unchanged.
 
 The domestic total requirements are the Leontief inverse of `Adom`:
 
@@ -34,7 +34,7 @@ $$ (eq-ldom)
 
 A column of `Ldom` is the output of U.S. producers, direct and indirect, needed for \$1 of final demand for one U.S. commodity.
 
-The release also includes the total direct requirements `A = Adom + Aimp` and their inverse `L = (I − A)⁻¹`. `L` treats imports as if they were made like U.S. goods, as earlier U.S. models did. It is there for comparison only: none of the emission factors below uses it.
+The release also includes the total direct requirements `A = Adom + Aimp` and their inverse `L = (I − A)⁻¹`. U.S. port value is to an import what producer price is to a U.S. product: the price before U.S. trade and transport margins, as in BEA's Use tables. So `Adom` and `Aimp` add up on one basis. `L` treats imports as if they were made like U.S. goods, as earlier U.S. models did. It is there for comparison only: none of the emission factors below uses it.
 
 ## Emission factors by gas
 
@@ -48,6 +48,7 @@ $$
 M_{\mathrm{dom}} = B \, L_{\mathrm{dom}}
 $$ (eq-mdom)
 
+(us-import-emission-factors)=
 ### Import emission factors
 
 The import emission factors `Mimp` are the emissions abroad per dollar of each imported product. For product `j`, they average the total emission factors of every country that supplies it, weighted by each country's share of U.S. imports of `j`:
@@ -60,7 +61,7 @@ $$ (eq-mimp)
 - `M_mrio[:, (c, j)]` is the total emission factor by gas of `j` made in country `c`. It covers that country's whole supply chain, including any inputs it buys from other countries and from the United States.
 - `(1 - t_j - f_j)` moves the factor from per dollar at the exporter's price to per dollar at U.S. port value, the same basis as `Aimp`.
 
-`Mimp_fd` is the same calculation with `w_cj` replaced by each country's share of imports bought by U.S. final users. Final users and industries buy some products from a different mix of countries, so the two can differ.
+`Mimp_fd` is the same calculation with `w_cj` replaced by each country's share of imports bought by U.S. final users. The two differ only in these weights. Where a product is imported by both industries and final users, the two factors are within 5% of each other in every year, except for insurance (`5241XX`), 7% to 22% lower for final users, and air transportation (`481000`), 6% lower in 2023 and 2024. Where a product is imported for only one of the two uses, both factors use the weights of that use, so they are equal. Products the United States does not import at all have an average country mix in both; it multiplies no imports.
 
 ### Total emissions
 
@@ -93,10 +94,18 @@ and in the same way `nimp_fd` from `Mimp_fd`. `n` matches the U.S. total emissio
 The margin emission factors per producer dollar multiply the total emission factors of the margin sectors by the margins paid to them:
 
 $$
-n_{\mathrm{margin}} = n \, A_{\mathrm{margin}}
+n_{\mathrm{margin}} = n_{\mathrm{dm}} \, A_{\mathrm{margin}}
 $$ (eq-nmargin)
 
-`A_margin[i, j]` is the margin paid to margin sector `i` per dollar of commodity `j` at producer price. `n + n_margin` gives the emissions per producer dollar including the trade and transport services that deliver the good. This is [the margin emission factor](margins.md) before it is moved to purchaser price.
+`A_margin[i, j]` is the margin paid to margin sector `i` per dollar of commodity `j` at producer price. `n_dm` is `n` calculated without U.S. carriers' international air and water CO₂, which `B` includes but which serves no domestic margin. So `n_margin` covers domestic margins only, including the emissions abroad in the supply chains of the margin services. `n + n_margin` gives the emissions per producer dollar including the trade and transport services that deliver the good.
+
+The producer share of the purchaser price, `phi`, moves a factor from per producer dollar to per purchaser dollar:
+
+$$
+\varphi_j = \frac{1}{1 + \sum_i A_{\mathrm{margin}}[i, j]}
+$$ (eq-phi)
+
+`phi × n_margin` is [the margin emission factor](margins.md), and `phi × n` the U.S. [purchaser-price factor](calculation.md#purchaser-price). Electricity is the exception. In the release, its delivery is a separate commodity, `42ELEC`, so for electricity (`221100`) `n_margin` is the emissions of delivery and `phi` is below 1. The published factors put delivery inside the electricity factor instead (see [](#us-matrices-checks)).
 
 ## Output, final demand and emissions
 
@@ -120,7 +129,7 @@ Together, these give the U.S. consumption-based GHG footprint by gas: `M ydom + 
 
 ## Import shares
 
-The import shares give where U.S. imports of each commodity come from: each country's share of U.S. imports of the commodity, for industry and final use together. They add up to 1 for each commodity. They are the weights behind `Mimp` and `Mimp_fd`, combined over both uses.
+The import shares give where U.S. imports of each commodity come from: each country's share of U.S. imports of the commodity, for industry and final use together. They add up to 1 for each commodity. They are the same at the exporter's price and at U.S. port value, since the port conversion is the same for every country a product comes from. `Mimp` and `Mimp_fd` each use the shares of their own use, which differ for only a few products (see [](#us-import-emission-factors)).
 
 ## Small negative values
 
@@ -132,6 +141,7 @@ Balancing the multi-region table can leave a few coefficients slightly below zer
 
 Every matrix that uses them, `A`, `Ldom`, `L`, `Mdom`, `M`, `q` and `E`, is computed from the values after this step. This removes all negative values from the release. In 2024 it changes `M` by at most 0.0003% in any cell.
 
+(us-matrices-checks)=
 ## Checks
 
 Each release is checked before it is written:
@@ -141,9 +151,9 @@ Each release is checked before it is written:
 - `M` equals `Mdom + Mimp Aimp Ldom` again when computed from the matrices as published.
 - `M` is at least `Mdom` in every cell, since imports can only add emissions.
 
-For 2017 to 2024, `M` and `n` also match the U.S. producer-price factors in the [published emission factors](../releases/2026.md#spend-based-ghg-emission-factors), for every gas and commodity, to the three significant figures they are published at. Two commodities differ by design:
+For 2017 to 2024, `M` and `n` also match the U.S. producer-price factors in the [published emission factors](../releases/2026.md#spend-based-ghg-emission-factors), for every gas and commodity, to the three significant figures they are published at. `phi × n` matches the U.S. purchaser-price factors and `phi × n_margin` the [margin emission factors](margins.md) in the same way, apart from a few values a year that sit on a rounding boundary and differ by one in the third digit. Two commodities differ by design:
 
-- **Electricity.** The published factors give one factor per dollar of electricity bill, under `221100`, which combines generation and delivery (see [](../io/country-tiers.md#electricity-generation-and-delivery)). The U.S. matrices keep them apart: `221100` is generation and `42ELEC` is delivery.
+- **Electricity.** The published factors give one factor per dollar of electricity bill, under `221100`, which combines generation and delivery (see [](../io/country-tiers.md#electricity-generation-and-delivery)). The U.S. matrices keep them apart: `221100` is generation and `42ELEC` is delivery, which is a margin on `221100` in `A_margin`. The published margin factor of electricity is 0.
 - **Waste.** The published factors also give `562000`, the seven waste sectors combined (see the sector question in [](../faq.md)). The U.S. matrices give the seven sectors only.
 
 ## What's in the release
@@ -166,12 +176,13 @@ For 2017 to 2024, `M` and `n` also match the U.S. producer-price factors in the 
 | `d`, `ndom`, `n` | $d$, $n_{\mathrm{dom}}$, $n$ | Total GHGs × commodity | kg CO₂e / \$ | producer |
 | `nimp`, `nimp_fd` | $n_{\mathrm{imp}}$, $n_{\mathrm{imp,fd}}$ | Total GHGs × commodity | kg CO₂e / \$ | U.S. port value |
 | `n_margin` | $n_{\mathrm{margin}}$ | Total GHGs × commodity | kg CO₂e / \$ | producer |
+| `phi` | $\varphi$ | commodity | \$ / \$ | producer / purchaser |
 | `E` | $E$ | gas × commodity | kg CO₂e | |
 | `e_fd` | $e_{\mathrm{fd}}$ | gas | kg CO₂e | |
 | `q` | $q$ | commodity | \$ | producer |
 | `ydom`, `ynab`, `exports` | $y_{\mathrm{dom}}$, $y_{\mathrm{nab}}$ | commodity | \$ | producer |
 | `yimp` | $y_{\mathrm{imp}}$ | commodity | \$ | U.S. port value |
-| `import_shares` | | commodity, country, share | share | U.S. port value |
+| `import_shares` | | commodity, country, share | share | |
 
 Row vectors such as `n` are shown as columns in the workbook, for readability. The workbook's Contents sheet gives the same list with each formula, and its Data Dictionary sheet defines the fields of the tables.
 

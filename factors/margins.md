@@ -25,7 +25,7 @@ For each U.S. commodity `j` and each margin type, the margin emission factor add
 `Margin EF[j] = φ[j] × Σ n[i] × A_margin[i, j]`
 
 - `A_margin[i, j]` is the margin paid to margin sector `i` per dollar of commodity `j` at producer price.
-- `n[i]` is the U.S. total emission factor of margin sector `i` at producer price, the same factor published in the PRO table. It includes the margin sector's whole supply chain, such as the fuel a truck burns and the electricity a store uses.
+- `n[i]` is the U.S. total emission factor of margin sector `i` at producer price, the same factor published in the PRO table except for air (481000) and water (483000) transportation: their margin factors leave out U.S. carriers' CO₂ on international routes, which serves no domestic margin. It includes the margin sector's whole supply chain, such as the fuel a truck burns and the electricity a store uses.
 - `φ[j]` is the producer share of the purchaser price of `j` (see [](calculation.md#purchaser-price)). It converts the result from per producer dollar to per purchaser dollar, so the margin factor is on the same basis as the purchaser-price factor it is added to.
 
 The margin sectors are grouped into three types:
